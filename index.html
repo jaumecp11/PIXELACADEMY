@@ -9251,7 +9251,7 @@ PA.skillActivities = PA.skillActivities || {};
   /* ---------- 3 · Set the Clock! ---------- */
   PA.skillActivities["u2-set-clock"] = {
     title: "Set the Clock!", kind: "setclock",
-    instruction: "Read and listen. Set the clock!",
+    instruction: "Read. Set the clock!",
     stars: [2, 4, 6],
     items: [[4, 0], [7, 30], [11, 0], [2, 30], [6, 0], [10, 30]].map(function (t) {
       return { h: t[0], m: t[1], target: its(t[0], t[1]), say: its(t[0], t[1]) };
@@ -9642,7 +9642,7 @@ PA.kiteGames = PA.kiteGames || {};
   PA.packGames = PA.packGames || {};
   PA.packGames["u4-pack-the-bag"] = {
     title: "Pack the Bag",
-    prompt: "Listen to Pix. Drag the things he needs into his bag!",
+    prompt: "Read Pix's plan. Drag the things he needs into his bag!",
     room: K + "pb-room", roomAlt: "A colourful bedroom with a bed, a shelf, a toy box, a desk and an open blue backpack.",
     folder: K + "pb/",
     bag: { x: 80, y: 68, w: 17, h: 29 },
@@ -10208,8 +10208,8 @@ PA.callGames["3r-u4-l4"] = {
       sat: ["racket", "camera"], sun: ["basket", "guitar"], no: ["skateboard", "controller"] },
     { text: "Guess what! On Saturday, I paint and I swap cards with my friends. On Sunday, I play chess and I play football.",
       sat: ["palette", "cards"], sun: ["chess", "football"], no: ["drumsticks", "basketball"] },
-    { text: "Hi, it is Emma again! On Saturday, I skateboard and I play the drums. On Sunday, I play computer games and I play basketball.",
-      sat: ["skateboard", "drumsticks"], sun: ["controller", "basketball"], no: ["kite", "camera"] }
+    { text: "Hi, it is Emma again! On Saturday, I play basketball and I read comics. On Sunday, I take photos and I listen to music.",
+      sat: ["basketball", "comic"], sun: ["camera", "headphones"], no: ["drumsticks", "controller"] }
   ]
 };
 PA.getCallGame = function (id) { return PA.callGames[id] || null; };
@@ -16443,7 +16443,7 @@ PA.views.packBag = (function () {
     function newGame() {
       S = { state: "start", order: shuffle(game.rounds), ri: -1, mistakes: 0, roundMistakes: 0, perfect: 0 };
       results.hidden = true; play.hidden = false; overlay.hidden = false;
-      overlayText.textContent = game.prompt || "Listen to Pix. Drag the things he needs into his bag!";
+      overlayText.textContent = game.prompt || "Read Pix's plan. Drag the things he needs into his bag!";
       countEl.textContent = ""; planEl.textContent = ""; say.textContent = "";
       reset();
     }
@@ -16669,7 +16669,7 @@ PA.views.talentShow = (function () {
       if (picked) picked.classList.add(ok ? "is-ok" : "is-no");
       if (!ok) right.classList.add(picked ? "is-answer" : "is-ok");
       var line = a.who + (a.can ? " can " : " can't ") + a.act + ".";
-      say.textContent = (yes === null ? "Time's up! " : ok ? "Yes! " : "Oops! ") + line;
+      say.textContent = (yes === null ? "Time is up! " : ok ? "Yes! " : "Oops! ") + line;
       speak(line);
       timer = setTimeout(next, 2300);
     }
@@ -17125,7 +17125,7 @@ PA.views.musicalStatues = (function () {
         if (c.id === r.card) c.el.classList.add(ok ? "is-ok" : (el ? "is-answer" : "is-ok"));
       });
       if (el && !ok) el.classList.add("is-no");
-      say.textContent = (id === null ? "Time's up! " : ok ? "Yes! " : "Oops! ") + r.say;
+      say.textContent = (id === null ? "Time is up! " : ok ? "Yes! " : "Oops! ") + r.say;
       statusEl.textContent = ok ? "Great listening!" : "Look: this one!";
       timer = setTimeout(next, ok ? 2200 : 3000);
     }
