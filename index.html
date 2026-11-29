@@ -6964,12 +6964,12 @@ PA.mapScenes = {
     height: 1060,
     nodeWidth: 11,                     /* amplada de cada casella, en % del mapa */
     goal: { label: "Rescue Centre", position: { x: 91, y: 7 } }, /* indicador de recorregut completat */
-    slots: [                           /* centre de cada casella (Grammar), de la porta al Rescue Centre */
-      { x: 31, y: 84 },
-      { x: 41, y: 62 },
-      { x: 66, y: 52 },
-      { x: 53, y: 33 },
-      { x: 80, y: 19 }
+    slots: [                           /* centre de cada casella (Grammar), repartides pel centre del camí */
+      { x: 32.0, y: 83.0 },
+      { x: 53.7, y: 62.1 },
+      { x: 61.6, y: 44.3 },
+      { x: 56.0, y: 27.8 },
+      { x: 83.8, y: 21.7 }
     ]
   }
 };
@@ -7007,16 +7007,16 @@ PA.maps = {
     numbered: true,
     stages: [
       /* 29-11 (mestre): un Secret Signs després de CADA llibret; les caselles d'abans conserven l'accés (keepUnlocked) */
-      { id: "stage-1", type: "theory",    label: "Park Field Guide", activity: "zoo-field-guide",  position: { x: 31, y: 84 } },
-      { id: "stage-3", type: "exercise",  label: "Secret Park Signs", activity: "zoo-secret-signs", keepUnlocked: true, position: { x: 36, y: 71 } },
-      { id: "stage-2", type: "game",      label: "Safari Snap!",     activity: "zoo-safari-snap",  keepUnlocked: true, position: { x: 44, y: 58 } },
-      { id: "stage-actions-theory", type: "theory", label: "Animal Actions · Theory", activity: "animal-actions", keepUnlocked: true, position: { x: 60, y: 54.5 } },
-      { id: "stage-action-signs",   type: "exercise", label: "Secret Action Signs",   activity: "u1-action-signs", position: { x: 69, y: 45 } },
-      { id: "stage-find-action",    type: "game",   label: "Find the Action!",        activity: "find-the-action", keepUnlocked: true, position: { x: 55, y: 36 } },
+      { id: "stage-1", type: "theory",    label: "Park Field Guide", activity: "zoo-field-guide",  position: { x: 32.0, y: 83.0 } },
+      { id: "stage-3", type: "exercise",  label: "Secret Park Signs", activity: "zoo-secret-signs", keepUnlocked: true, position: { x: 41.8, y: 65.8 } },
+      { id: "stage-2", type: "game",      label: "Safari Snap!",     activity: "zoo-safari-snap",  keepUnlocked: true, position: { x: 57.7, y: 61.1 } },
+      { id: "stage-actions-theory", type: "theory", label: "Animal Actions · Theory", activity: "animal-actions", keepUnlocked: true, position: { x: 68.3, y: 49.7 } },
+      { id: "stage-action-signs",   type: "exercise", label: "Secret Action Signs",   activity: "u1-action-signs", position: { x: 53.7, y: 41.4 } },
+      { id: "stage-find-action",    type: "game",   label: "Find the Action!",        activity: "find-the-action", keepUnlocked: true, position: { x: 52.0, y: 29.0 } },
       /* Zoo Express s'obre amb Find the Action!; qui ja el tenia obert (quan
          depenia de Secret Zoo Signs) el conserva */
-      { id: "stage-4", type: "game",      label: "Park Express",     activity: "zoo-express",      keepUnlocked: true, position: { x: 63, y: 22.5 } },
-      { id: "stage-5", type: "challenge", label: "Open the Rescue Centre!", activity: "open-the-zoo",     position: { x: 81, y: 18.5 } }
+      { id: "stage-4", type: "game",      label: "Park Express",     activity: "zoo-express",      keepUnlocked: true, position: { x: 68.1, y: 26.1 } },
+      { id: "stage-5", type: "challenge", label: "Open the Rescue Centre!", activity: "open-the-zoo",     position: { x: 83.8, y: 21.7 } }
     ]
   }),
 
