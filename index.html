@@ -3652,6 +3652,44 @@ span.letter-slot.is-filled {
 .tb-plot.wd-house.is-found .tb-building { translate: 0 6%; }
 .tb-plot.wd-house.is-empty .tb-building { opacity: .45; filter: grayscale(.8); }
 .tb-plot.wd-house.is-empty { animation: tb-shake .4s steps(4, end); cursor: default; }
+/* PIXEL ACADEMY — Shadow Detective (3r · Unit 6 · Vocabulary 6, 29-11-2026)
+   Un tauler fosc de detectius amb un llum; les cartes es veuen com a ombres fins que es toquen. */
+.sd-banner { grid-template-columns: auto 1fr auto; }
+.sd-q { margin: 0; text-align: center; font-weight: 700; color: #0b1460; font-size: clamp(1.15rem, 2.1vw, 1.8rem); }
+.sd-streak { font-weight: 700; color: #b47a00; min-width: 6ch; text-align: right; }
+.sd-streak.is-pop { animation: sd-pop .5s steps(3, end); }
+@keyframes sd-pop { 0% { scale: 1.6; } 100% { scale: 1; } }
+.sd-board {
+  position: relative; overflow: clip; container-type: inline-size; user-select: none;
+  width: min(100%, calc((100vh - var(--inner-hero-h) - 115px) * 16 / 9)); aspect-ratio: 16 / 9;
+  display: grid; grid-template-rows: 1fr auto; align-items: center; justify-items: center; padding: 3cqw 3cqw 7cqw;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 8%, rgba(255, 236, 160, .38), rgba(255, 236, 160, 0) 70%),
+    repeating-linear-gradient(90deg, #6b4423 0 2px, #7a4f2a 2px 46px),
+    #7a4f2a;
+  box-shadow: 0 0 0 var(--px) var(--outline), 0 calc(var(--px) * 2.5) 0 0 var(--shadow), inset 0 0 0 1.4cqw #4a2c14;
+}
+.sd-lamp { position: absolute; top: 0; left: 50%; translate: -50% 0; width: 10cqw; height: 3cqw; background: #2b2b3a; box-shadow: 0 1cqw 0 0 #f2d66b; border-radius: 0 0 1cqw 1cqw; }
+.sd-shadows { display: flex; gap: 2.4cqw; justify-content: center; align-items: center; width: 100%; }
+.px-btn.sk-option.sd-shadow { width: 19cqw; aspect-ratio: 1; padding: 1cqw; display: flex; align-items: center; justify-content: center; }
+.px-btn.sk-option.sd-shadow.is-big { width: 30cqw; }
+.px-btn.sk-option.sd-shadow:disabled { opacity: 1; background: #fff; filter: none; }
+.px-btn.sk-option.sd-shadow.is-ok:disabled { background: #bff0c8; }
+.sd-shadow__img { display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; pointer-events: none;
+  filter: grayscale(1) brightness(.32) contrast(1.6); transition: filter .35s; }   /* ombra amb una mica de detall (les cases totes negres eren iguals) */
+.sd-shadow.is-lit .sd-shadow__img { filter: none; }
+.px-btn.sk-option.sd-shadow.is-wrong { animation: sd-shake .4s steps(4, end); opacity: .6; }
+@keyframes sd-shake { 25% { translate: -6px 0; } 75% { translate: 6px 0; } }
+.sd-words { display: flex; gap: 1.6cqw; justify-content: center; flex-wrap: wrap; }
+.sd-words:empty { display: none; }
+.px-btn.sk-option.sd-word { font-size: 2.4cqw; padding: .4em 1em; }
+.px-btn.sk-option.sd-word.is-wrong { opacity: .5; }
+.sd-overlay { z-index: 6; }
+.sd-say {
+  position: absolute; z-index: 5; left: 50%; bottom: 2%; translate: -50% 0; margin: 0; padding: .2em .8em; white-space: nowrap;
+  background: #fff; box-shadow: 0 0 0 .35cqw #0b1460; font-weight: 700; color: #0b1460; font-size: 2.2cqw; pointer-events: none;
+}
+.sd-say:empty { display: none; }
 /* PIXEL ACADEMY — Pizza Maker! (3r · Unit 3 · Vocabulary, repte final) */
 .pm-page { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 1.6vh, 18px); }
 .pm-play { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 1.8vh, 20px); width: min(100%, 1180px); }
@@ -6893,15 +6931,16 @@ PA.maps = {
 
   "pebble-bay-vocabulary": PA.mapItinerary("pebble-bay", {
     numbered: true,
-    /* teoria abans dels exercicis que la necessiten (norma del mestre, U5) */
+    /* 8 caselles (mestre 29-11, 18:45); teoria abans dels exercicis; posicions pròpies al llarg del camí */
     stages: [
-      { id: "stage-1", type: "theory",    label: "Pebble Bay Places", activity: "u6-places" },
-      { id: "stage-2", type: "exercise",  label: "Secret Town Signs", activity: "u6-town-signs" },
-      { id: "stage-3", type: "theory",    label: "Detective Kit",     activity: "u6-detective-kit" },
-      { id: "stage-4", type: "game",      label: "Magnifying Glass Hunt", activity: "u6-magnify-hunt" },
-      { id: "stage-5", type: "theory",    label: "Town Extras",       activity: "u6-town-extras" },
-      { id: "stage-6", type: "game",      label: "Footprint Trail",   activity: "u6-footprint-trail" },
-      { id: "stage-7", type: "challenge", label: "Light the Way!",    activity: "u6-light-the-way", keepUnlocked: true }
+      { id: "stage-1", type: "theory",    label: "Pebble Bay Places",     activity: "u6-places",           position: { x: 12, y: 91 } },
+      { id: "stage-2", type: "exercise",  label: "Secret Town Signs",     activity: "u6-town-signs",       position: { x: 37, y: 90 } },
+      { id: "stage-3", type: "theory",    label: "Detective Kit",         activity: "u6-detective-kit",    position: { x: 63, y: 87 } },
+      { id: "stage-4", type: "game",      label: "Magnifying Glass Hunt", activity: "u6-magnify-hunt",     position: { x: 81, y: 70 } },
+      { id: "stage-5", type: "theory",    label: "Town Extras",           activity: "u6-town-extras",      position: { x: 50, y: 62 } },
+      { id: "stage-6", type: "game",      label: "Shadow Detective",      activity: "u6-shadow-detective", position: { x: 13, y: 50 } },
+      { id: "stage-7", type: "game",      label: "Light the Way!",        activity: "u6-light-the-way",    position: { x: 40, y: 37 } },
+      { id: "stage-8", type: "challenge", label: "Vocabulary Review",     activity: "u6-vocab-review",     position: { x: 68, y: 31 }, keepUnlocked: true }
     ]
   }),
 
@@ -11514,7 +11553,7 @@ PA.busGames["u6-bus-stop"] = {
     prompt: "It is night at the harbour. Watch the lighthouse light! Press STOP when it is on the right picture.",
     scene: "assets/img/skills/curs-3/unit-6/lw-night", sceneAlt: "The sea at night, with stars and the moon.",
     lighthouse: "assets/img/skills/curs-3/unit-6/lw-lighthouse",
-    speed: 55, faster: 12, maxSpeed: 150,
+    speed: 28, faster: 5, maxSpeed: 60,   /* mestre 29-11: massa ràpid → més lent */
     things: {
       "bus-stop": lt("a bus stop", "the bus stop"), "cafe": lt("a café", "the café"), "cinema": lt("a cinema", "the cinema"),
       "library": lt("a library", "the library"), "park": lt("a park", "the park"), "police-station": lt("a police station", "the police station"),
@@ -11527,6 +11566,57 @@ PA.busGames["u6-bus-stop"] = {
     },
     rounds: ["fire-station", "library", "scarf", "toy-shop", "bus-stop", "magnifying-glass", "post-office", "traffic-lights"],
     stars: [{ maxMistakes: 2, stars: 3 }, { maxMistakes: 5, stars: 2 }, { maxMistakes: 999, stars: 1 }]
+  };
+})();
+
+/* ---------- Mestre 29-11, 18:45: Footprint Trail no agrada → V6 Shadow Detective; Light the Way! més lent i ja no és
+   el repte; el repte final (casella 8) és un repàs amb exercicis de tot el vocabulari. 8 caselles en total. ---------- */
+(function () {
+  var T = "assets/img/field-guides/town/";
+  function sd(name, the) { return { name: name, the: the }; }
+  PA.shadowGames = PA.shadowGames || {};
+  PA.shadowGames["u6-shadow-detective"] = {
+    title: "Shadow Detective",
+    prompt: "Look at the shadows on the detective board! Which one is it? Tap the right shadow or the right word.",
+    folder: T, perGame: 10,
+    things: {
+      "bus-stop": sd("a bus stop", "the bus stop"), "cafe": sd("a café", "the café"), "cinema": sd("a cinema", "the cinema"),
+      "library": sd("a library", "the library"), "park": sd("a park", "the park"), "police-station": sd("a police station", "the police station"),
+      "shops": sd("shops", "the shops"), "sports-centre": sd("a sports centre", "the sports centre"),
+      "bookshop": sd("a bookshop", "the bookshop"), "bridge": sd("a bridge", "the bridge"), "farm": sd("a farm", "the farm"),
+      "fire-station": sd("a fire station", "the fire station"), "post-office": sd("a post office", "the post office"),
+      "school": sd("a school", "the school"), "toy-shop": sd("a toy shop", "the toy shop"), "traffic-lights": sd("traffic lights", "the traffic lights"),
+      "baseball-cap": sd("a baseball cap", "the baseball cap"), "bone": sd("a bone", "the bone"),
+      "magnifying-glass": sd("a magnifying glass", "the magnifying glass"), "phone": sd("a phone", "the phone"), "scarf": sd("a scarf", "the scarf")
+    },
+    rounds: ["bookshop", "fire-station", "bridge", "post-office", "toy-shop", "traffic-lights", "farm", "school",
+             "magnifying-glass", "scarf", "cinema", "sports-centre", "police-station", "baseball-cap"],
+    stars: [{ maxMistakes: 2, stars: 3 }, { maxMistakes: 5, stars: 2 }, { maxMistakes: 999, stars: 1 }]
+  };
+
+  /* V8 · Vocabulary Review (repte final): exercicis barrejats de tot el vocabulari de la unitat */
+  var W = "field-guides/town/", PIX = "personatges/3r/pix-explica";
+  function ch(sprite, question, ok, others) { return { sprite: sprite, question: question, answer: ok, options: [ok].concat(others) }; }
+  PA.skillActivities["u6-vocab-review"] = {
+    title: "Vocabulary Review", kind: "choose", bigSprite: true,
+    instruction: "Look, read and choose!",
+    stars: [5, 8, 10],   /* de 12 */
+    items: [
+      ch(W + "library", "What is it?", "a library", ["a bookshop", "a school"]),
+      ch(PIX, "Where can you watch a film?", "at the cinema", ["at the library", "at the post office"]),
+      ch(W + "magnifying-glass", "What has a detective got?", "a magnifying glass", ["a bone", "a scarf"]),
+      { board: "words", max: 1, sprite: W + "bus-stop", question: "Put the words in order.",
+        lines: [{ who: "Pix", text: "Where is the bus?" }, { who: "Emma", build: "We wait at the bus stop." }] },
+      ch(W + "farm", "Is it in the town or in the country?", "in the country", ["in the town"]),
+      ch(PIX, "It is cold! What do you need?", "a scarf", ["a phone", "a baseball cap"]),
+      ch(W + "traffic-lights", "What are they?", "traffic lights", ["footprints", "shops"]),
+      { board: "words", max: 1, sprite: W + "bookshop", question: "Put the words in order.",
+        lines: [{ who: "Ruby", text: "I love books!" }, { who: "Oscar", build: "Let's go to the bookshop." }] },
+      ch(PIX, "Where can you send a letter?", "at the post office", ["at the fire station", "at the sports centre"]),
+      ch(W + "footprints", "Look! What are they?", "footprints", ["a bone", "a bridge"]),
+      ch(PIX, "Where can you play basketball?", "at the sports centre", ["at the café", "at the police station"]),
+      ch(W + "toy-shop", "What is it?", "a toy shop", ["a fire station", "a post office"])
+    ]
   };
 })();
 
@@ -20279,6 +20369,155 @@ PA.views.whereDog = (function () {
 </script>
   <script>
 /*
+ * PIXEL ACADEMY — Shadow Detective (3r · Unit 6 · Vocabulary 6, mestre 29-11-2026)
+ * ------------------------------------------------------------
+ * Al tauler del club de detectius hi ha ombres (siluetes negres de les cartes del vocabulari).
+ * Dos tipus de ronda que s'alternen:
+ *   · «lineup»: 4 ombres i la pregunta «Which one is the bookshop?» → tocar l'ombra bona.
+ *   · «guess»: 1 ombra gran i «What is it?» → triar entre 3 paraules.
+ * En tocar una ombra, s'encén i es veu la carta de colors. Ratxa: 3 encerts seguits = estrella de ratxa.
+ * Sense àudio (és Vocabulary). Opcions sense color fins a respondre (BIBLIA).
+ * Dades: PA.shadowGames (js/data/town-unit6.js) · Estils: css/shadow-detective.css
+ */
+window.PA = window.PA || {};
+PA.views = PA.views || {};
+PA.shadowGames = PA.shadowGames || {};
+PA.getShadowGame = function (id) { return PA.shadowGames[id] || null; };
+
+PA.views.shadowDetective = (function () {
+  var h = PA.h;
+  var STAR = "assets/img/map-nodes/stars/star-gold.png";
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  function build(course, unit, section, stageId) {
+    var map = PA.getMap(section.map);
+    var trackId = course.id + "/" + unit.id + "/" + section.id;
+    var stageData = map.stages.find(function (s) { return s.id === stageId; });
+    var game = PA.getShadowGame(stageData.activity);
+    var mapHref = PA.router.sectionHref(course.id, unit.id, section.id);
+
+    var countEl = h("span.sort-count");
+    var qEl = h("p.sd-q", { "aria-live": "polite" });
+    var streakEl = h("span.sd-streak", { "aria-live": "polite" });
+    var banner = h("div.run-banner.sort-banner.sd-banner", null, [countEl, qEl, streakEl]);
+    var shadows = h("div.sd-shadows", { role: "group", "aria-label": "Shadows" });
+    var words = h("div.sd-words", { role: "group", "aria-label": "Words" });
+    var say = h("p.sd-say", { "aria-live": "polite" });
+    var overlayText = h("p.run-overlay__text");
+    var overlayBtn = h("button.px-btn.guide-btn.run-overlay__btn", { type: "button" }, "Start");
+    var overlay = h("div.run-overlay.sd-overlay", null, [overlayText, overlayBtn]);
+    var board = h("div.sd-board", null, [h("span.sd-lamp", { "aria-hidden": "true" }), shadows, words, say, overlay]);
+
+    var resStars = h("span.guide-results__stars", { "aria-hidden": "true" });
+    var resTitle = h("h2.guide-results__title", { id: "sd-results-title", tabindex: "-1" });
+    var resBest = h("p.guide-results__best");
+    var resNote = h("p.guide-results__note");
+    var againBtn = h("button.px-btn.guide-btn", { type: "button" }, "Play again");
+    var results = h("section.guide-results.run-results", { hidden: true, "aria-labelledby": "sd-results-title" }, [
+      resStars, resTitle, resBest, resNote,
+      h("div.guide-results__actions", null, [againBtn, h("a.px-btn.guide-btn.guide-btn--map", { href: mapHref }, "Tornar al mapa")])
+    ]);
+    var play = h("div.run-play.sort-play.sd-play", null, [banner, board]);
+    var root = h("div.view.view--sections.view--guide.view--sort.view--shadow", {
+      style: { "--c": section.color, "--cb": "#C29BFF", "--sc": section.color, "--tone": section.color }
+    }, [
+      PA.views.sections.buildHeader({ backHref: mapHref, backLabel: "Tornar al mapa",
+        context: course.label + " · " + unit.label + " · " + section.name, title: game.title }),
+      h("main.sections.dither.guide-page.sort-page.sd-page", null, [play, results])
+    ]);
+    var all = Object.keys(game.things);
+    all.forEach(function (id) { new Image().src = PA.asset(game.folder + id + "-400.webp"); });
+
+    var S, timer = 0;
+    function the(id) { return game.things[id].the; }
+    function shadow(id, big) {
+      return h("button.px-btn.sk-option.sd-shadow" + (big ? ".is-big" : ""), { type: "button", "aria-label": big ? "A shadow" : "Shadow" },
+        h("img.sd-shadow__img", { src: PA.asset(game.folder + id + "-400.webp"), alt: "", draggable: "false" }));
+    }
+    function newGame() {
+      clearTimeout(timer);
+      var order = shuffle(game.rounds).slice(0, game.perGame || 10);
+      S = { state: "start", order: order, ri: -1, mistakes: 0, roundMistakes: 0, perfect: 0, streak: 0, bonus: 0 };
+      results.hidden = true; play.hidden = false; overlay.hidden = false;
+      overlayText.textContent = game.prompt; countEl.textContent = ""; qEl.textContent = ""; say.textContent = ""; streakEl.textContent = "";
+      shadows.textContent = ""; words.textContent = "";
+    }
+    function startRound() {
+      S.ri++;
+      if (S.ri >= S.order.length) return finish();
+      var target = S.order[S.ri], mode = S.ri % 2 === 0 ? "lineup" : "guess";
+      S.state = "play"; S.roundMistakes = 0; S.mode = mode;
+      countEl.textContent = (S.ri + 1) + "/" + S.order.length;
+      say.textContent = ""; shadows.textContent = ""; words.textContent = "";
+      board.classList.toggle("is-guess", mode === "guess");
+      var others = shuffle(all.filter(function (id) { return id !== target; }));
+      if (mode === "lineup") {
+        qEl.textContent = "Which one is " + the(target) + "?";
+        shuffle([target].concat(others.slice(0, 3))).forEach(function (id) {
+          var el = shadow(id, false);
+          el.addEventListener("click", function () { answer(id, el); });
+          shadows.appendChild(el);
+        });
+      } else {
+        qEl.textContent = "Look at the shadow. What is it?";
+        S.big = shadow(target, true); S.big.disabled = true;
+        shadows.appendChild(S.big);
+        shuffle([target].concat(others.slice(0, 2))).forEach(function (id) {
+          var b = h("button.px-btn.sk-option.sd-word", { type: "button" }, game.things[id].name);
+          b.addEventListener("click", function () { answer(id, b); });
+          words.appendChild(b);
+        });
+      }
+    }
+    function answer(id, el) {
+      if (S.state !== "play") return;
+      var target = S.order[S.ri];
+      if (id === target) {
+        S.state = "between";
+        if (S.roundMistakes === 0) { S.perfect++; S.streak++; } else S.streak = 0;
+        if (S.streak > 0 && S.streak % 3 === 0) { S.bonus++; streakEl.textContent = "Streak! ★" + S.bonus; streakEl.classList.remove("is-pop"); void streakEl.offsetWidth; streakEl.classList.add("is-pop"); }
+        (S.mode === "guess" ? S.big : el).classList.add("is-lit");
+        el.classList.add("is-ok");
+        [].forEach.call(board.querySelectorAll(".sd-shadow, .sd-word"), function (b) { b.disabled = true; });
+        say.textContent = "Yes! It is " + the(target) + ".";
+        timer = setTimeout(function () { if (root.isConnected) startRound(); }, 2000);
+      } else {
+        S.mistakes++; S.roundMistakes++; S.streak = 0;
+        el.disabled = true;
+        if (S.mode === "lineup") { el.classList.add("is-lit", "is-wrong"); say.textContent = "Oops! This is " + the(id) + "."; }
+        else { el.classList.add("is-wrong"); say.textContent = "No, it isn't " + the(id) + ". Look again!"; }
+      }
+    }
+    function finish() {
+      S.state = "end";
+      var stars = 0;
+      for (var i = 0; i < game.stars.length; i++) if (S.mistakes <= game.stars[i].maxMistakes) { stars = game.stars[i].stars; break; }
+      var res = PA.progression.record(map.stages, PA.progressStore.load(trackId), stageId, stars);
+      if (res.reason !== "locked") { PA.progressStore.save(trackId, res.saved); PA.views.map.setPendingResult(trackId, stageId, res); }
+      resStars.textContent = "";
+      for (var s = 1; s <= 3; s++) resStars.appendChild(h("img.px-star" + (s <= stars ? ".is-earned" : ""), { src: PA.asset(STAR), alt: "", width: "69", height: "67" }));
+      resTitle.textContent = "Shadow expert! " + S.perfect + " of " + S.order.length + " at the first try." + (S.bonus ? " Streaks: " + S.bonus + "!" : "");
+      var bestStars = res.bestStars != null ? res.bestStars : stars;
+      resBest.textContent = "Mistakes: " + S.mistakes + " · Best score: " + bestStars + (bestStars === 1 ? " star" : " stars");
+      var notes = [];
+      if (res.newlyUnlocked && res.newlyUnlocked.length) {
+        var opened = map.stages.find(function (st) { return st.id === res.newlyUnlocked[0]; });
+        notes.push("Stage " + opened.index + " is now open on the map!");
+      }
+      resNote.textContent = notes.join(" "); resNote.hidden = !notes.length;
+      setTimeout(function () { play.hidden = true; results.hidden = false; resTitle.focus({ preventScroll: true }); }, 300);
+    }
+    overlayBtn.addEventListener("click", function () { overlay.hidden = true; startRound(); });
+    againBtn.addEventListener("click", newGame);
+    newGame();
+    return root;
+  }
+  return { build: build };
+})();
+
+</script>
+  <script>
+/*
  * PIXEL ACADEMY — Pizza Maker! (repte final de Vocabulary, 3r · Unit 3)
  * ------------------------------------------------------------
  * Idea del mestre (22-11-2026): una pizza buida al davant; una comanda diu què ha
@@ -21803,7 +22042,9 @@ PA.views.unit = (function () {
         root = build(course, unit);                                   /* pantalla provisional (sense canvis) */
       } else if (guideStage) {
         /* etapa amb activitat real: guia de camp, Safari Snap!, Secret Zoo Signs, Zoo Express, Find the Action!, Open the Zoo! o les activitats de Grammar */
-        root = PA.getHuntGame && PA.getHuntGame(guideStage.activity)
+        root = PA.getShadowGame && PA.getShadowGame(guideStage.activity)
+          ? PA.views.shadowDetective.build(course, unit, section, guideStage.id)        /* Shadow Detective (U6) */
+          : PA.getHuntGame && PA.getHuntGame(guideStage.activity)
           ? PA.views.magnifyHunt.build(course, unit, section, guideStage.id)            /* Magnifying Glass Hunt (U6) */
           : PA.getTrailGame && PA.getTrailGame(guideStage.activity)
           ? PA.views.footprintTrail.build(course, unit, section, guideStage.id)         /* Footprint Trail (U6) */
@@ -21866,7 +22107,7 @@ PA.views.unit = (function () {
       if (PA.fit) PA.fit[fitMain ? "watch" : "stop"](fitMain);
 
       var activity = route.activityId ? PA.getActivity(section.activities, route.activityId) : null;
-      var guide = guideStage ? ((PA.getHuntGame && PA.getHuntGame(guideStage.activity)) || (PA.getTrailGame && PA.getTrailGame(guideStage.activity)) || (PA.getBeamGame && PA.getBeamGame(guideStage.activity)) || (PA.getDogGame && PA.getDogGame(guideStage.activity)) || (PA.getTownGame && PA.getTownGame(guideStage.activity)) || (PA.getBusGame && PA.getBusGame(guideStage.activity)) || (PA.getWhoGame && PA.getWhoGame(guideStage.activity)) || (PA.getDressGame && PA.getDressGame(guideStage.activity)) || (PA.getRunGame && PA.getRunGame(guideStage.activity)) || (PA.getSortGame && PA.getSortGame(guideStage.activity)) || (PA.getPizzaMaker && PA.getPizzaMaker(guideStage.activity)) || PA.getFieldGuide(guideStage.activity) || PA.getSafariGame(guideStage.activity) || PA.getWordSigns(guideStage.activity) || PA.getExpressGame(guideStage.activity) || PA.getFindActionGame(guideStage.activity) || PA.getOpenZooGame(guideStage.activity) || PA.getGrammarActivity(guideStage.activity) || (PA.getSkillActivity && PA.getSkillActivity(guideStage.activity))) : null;
+      var guide = guideStage ? ((PA.getShadowGame && PA.getShadowGame(guideStage.activity)) || (PA.getHuntGame && PA.getHuntGame(guideStage.activity)) || (PA.getTrailGame && PA.getTrailGame(guideStage.activity)) || (PA.getBeamGame && PA.getBeamGame(guideStage.activity)) || (PA.getDogGame && PA.getDogGame(guideStage.activity)) || (PA.getTownGame && PA.getTownGame(guideStage.activity)) || (PA.getBusGame && PA.getBusGame(guideStage.activity)) || (PA.getWhoGame && PA.getWhoGame(guideStage.activity)) || (PA.getDressGame && PA.getDressGame(guideStage.activity)) || (PA.getRunGame && PA.getRunGame(guideStage.activity)) || (PA.getSortGame && PA.getSortGame(guideStage.activity)) || (PA.getPizzaMaker && PA.getPizzaMaker(guideStage.activity)) || PA.getFieldGuide(guideStage.activity) || PA.getSafariGame(guideStage.activity) || PA.getWordSigns(guideStage.activity) || PA.getExpressGame(guideStage.activity) || PA.getFindActionGame(guideStage.activity) || PA.getOpenZooGame(guideStage.activity) || PA.getGrammarActivity(guideStage.activity) || (PA.getSkillActivity && PA.getSkillActivity(guideStage.activity))) : null;
       document.title = (guide ? guide.title + " · " : "") +
         (activity ? activity.title + " · " : "") + (section ? section.name + " · " : "") +
         unit.label + ": " + unit.title + " – Pixel Academy";
