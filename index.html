@@ -505,7 +505,8 @@ html.pa-noscroll, html.pa-noscroll body { overflow: hidden; overscroll-behavior:
 }
 
 @media (min-width: 900px) and (orientation: landscape) {
-  .units-grid { --card-max: max(220px, min(320px, calc(35vh - 66px))); }
+  /* 29-11-2026: 3 per fila i amb scroll → ja no cal encongir-les per l'alçada */
+  .units-grid { --card-max: 300px; }
 }
 
 .units-grid__item {
@@ -590,8 +591,8 @@ html.pa-noscroll, html.pa-noscroll body { overflow: hidden; overscroll-behavior:
   text-decoration-color: var(--c);
 }
 
-/* 27-11-2026 (U4): a partir de 700 px totes les unitats van en una sola fila (fins a 6),
-   perquè la portada del curs no faci scroll quan n'hi ha 4 o més */
+/* 29-11-2026 (mestre): a partir de 700 px, 3 unitats per fila (--n-units ≤ 3, js/views/home.js); la portada fa scroll.
+   (27-11: totes en una fila, fins a 6, sense scroll.) */
 @media (min-width: 700px) {
   .units-grid { grid-template-columns: repeat(var(--n-units, 4), minmax(0, var(--card-max))); }
 }
@@ -13002,7 +13003,7 @@ PA.views.home = (function () {
         "Les unitats de " + course.label + " arribaran aviat."));
       return;
     }
-    var list = h("ul.units-grid", { "aria-label": "Unitats de " + course.name, style: { "--n-units": Math.min(units.length, 6) } },
+    var list = h("ul.units-grid", { "aria-label": "Unitats de " + course.name, style: { "--n-units": Math.min(units.length, 3) } },
       units.map(function (u, i) { return buildCard(course, u, i); }));
     unitsArea.appendChild(list);
   }
@@ -13046,8 +13047,9 @@ PA.views.home = (function () {
       }
       setAccent(course);
       document.title = course ? course.name + " – Pixel Academy" : "Pixel Academy";
-      /* portada del curs: també sense scroll (23-11), com la resta de pantalles (js/views/fit.js) */
-      if (PA.fit) PA.fit.watch(unitsArea);
+      /* portada del curs: 3 unitats per fila i ES POT fer scroll per veure les següents (mestre 29-11-2026, 21:54);
+         abans (23-11) s'encongia perquè hi cabés tot. PA.fit.watch(null) treu el bloqueig de scroll. */
+      if (PA.fit) PA.fit.watch(null);
     },
     hide: function () {
       if (root) {
