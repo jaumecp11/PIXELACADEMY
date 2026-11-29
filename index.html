@@ -6444,20 +6444,20 @@ PA.mapScenes = {
      la porta de baix a l'esquerra, passa pel penja-robes, el bagul i els decorats de cartró, i arriba a l'escenari. */
   theatre: {
     name: "Stage",
-    alt: "Mapa de darrere l'escenari del teatre de l'escola: un camí surt de la porta de baix a l'esquerra, passa pel penja-robes, el bagul de les disfresses, el mirall i els decorats de cartró, i arriba a l'escenari amb el teló vermell.",
-    background: "assets/img/maps/theatre",
+    alt: "Mapa de darrere l'escenari del teatre de l'escola: un sol camí de fusta surt de la porta de baix a l'esquerra, passa pel penja-robes, torna per sota del mirall, puja pel bagul i el castell de cartró i arriba a l'escenari amb el teló vermell.",
+    background: "assets/img/maps/theatre",   /* v2 (29-11, mestre): un sol camí continu; v1 a assets/source/u5/_historic */
     width: 1484,
     height: 1060,
     nodeWidth: 11,
-    goal: { label: "Stage", position: { x: 80, y: 11 } },
+    goal: { label: "Stage", position: { x: 78, y: 12 } },
     slots: [
-      { x: 27, y: 89 },
-      { x: 60, y: 87 },
-      { x: 36, y: 58 },
-      { x: 49, y: 43 },
-      { x: 33, y: 34 },
-      { x: 52, y: 27 },
-      { x: 63, y: 23 }
+      { x: 17, y: 88 },
+      { x: 50, y: 88 },
+      { x: 82, y: 75 },
+      { x: 54, y: 64 },
+      { x: 18, y: 50 },
+      { x: 42, y: 37 },
+      { x: 70, y: 32 }
     ]
   },
   zoo: {
@@ -6614,13 +6614,14 @@ PA.maps = {
   /* 3r · Unit 5 — Vocabulary i Grammar. Disseny: docs/jocs/unitat-5.md §2 i §3 */
   "theatre-vocabulary": PA.mapItinerary("theatre", {
     numbered: true,
+    /* ordre del mestre (29-11): cada teoria abans dels exercicis que la necessiten */
     stages: [
       { id: "stage-1", type: "theory",    label: "What Do They Look Like?", activity: "u5-look-like" },
-      { id: "stage-2", type: "game",      label: "Costume Box",            activity: "u5-costume-box" },
-      { id: "stage-3", type: "exercise",  label: "Secret Look Signs",      activity: "u5-look-signs" },
-      { id: "stage-4", type: "theory",    label: "Green Team",             activity: "u5-green-team" },
-      { id: "stage-5", type: "game",      label: "Good or Bad?",           activity: "u5-good-or-bad" },
-      { id: "stage-6", type: "theory",    label: "Dress-Up Extras",        activity: "u5-dress-up-extras" },
+      { id: "stage-2", type: "exercise",  label: "Secret Look Signs",      activity: "u5-look-signs" },
+      { id: "stage-3", type: "theory",    label: "Green Team",             activity: "u5-green-team" },
+      { id: "stage-4", type: "game",      label: "Good or Bad?",           activity: "u5-good-or-bad" },
+      { id: "stage-5", type: "theory",    label: "Dress-Up Extras",        activity: "u5-dress-up-extras" },
+      { id: "stage-6", type: "game",      label: "Costume Box",            activity: "u5-costume-box" },
       { id: "stage-7", type: "challenge", label: "Dress the Actor!",       activity: "u5-dress-the-actor", keepUnlocked: true }
     ]
   }),
