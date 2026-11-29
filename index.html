@@ -7001,11 +7001,13 @@ PA.maps = {
   "zoo-vocabulary": PA.mapItinerary("zoo", {
     numbered: true,
     stages: [
+      /* 29-11 (mestre): un Secret Signs després de CADA llibret; les caselles d'abans conserven l'accés (keepUnlocked) */
       { id: "stage-1", type: "theory",    label: "Zoo Field Guide",  activity: "zoo-field-guide",  position: { x: 28,   y: 82   } },
-      { id: "stage-2", type: "game",      label: "Safari Snap!",     activity: "zoo-safari-snap",  position: { x: 52.9, y: 74.7 } },
-      { id: "stage-3", type: "exercise",  label: "Secret Zoo Signs", activity: "zoo-secret-signs", position: { x: 89.8, y: 60.9 } },
-      { id: "stage-actions-theory", type: "theory", label: "Animal Actions · Theory", activity: "animal-actions", position: { x: 73.4, y: 50.3 } },
-      { id: "stage-find-action",    type: "game",   label: "Find the Action!",        activity: "find-the-action", position: { x: 22.3, y: 50.5 } },
+      { id: "stage-3", type: "exercise",  label: "Secret Zoo Signs", activity: "zoo-secret-signs", keepUnlocked: true, position: { x: 52.9, y: 74.7 } },
+      { id: "stage-2", type: "game",      label: "Safari Snap!",     activity: "zoo-safari-snap",  keepUnlocked: true, position: { x: 89.8, y: 60.9 } },
+      { id: "stage-actions-theory", type: "theory", label: "Animal Actions · Theory", activity: "animal-actions", keepUnlocked: true, position: { x: 73.4, y: 50.3 } },
+      { id: "stage-action-signs",   type: "exercise", label: "Secret Action Signs",   activity: "u1-action-signs", position: { x: 22.3, y: 50.5 } },
+      { id: "stage-find-action",    type: "game",   label: "Find the Action!",        activity: "find-the-action", keepUnlocked: true, position: { x: 37, y: 40.5 } },
       /* Zoo Express s'obre amb Find the Action!; qui ja el tenia obert (quan
          depenia de Secret Zoo Signs) el conserva */
       { id: "stage-4", type: "game",      label: "Zoo Express",      activity: "zoo-express",      keepUnlocked: true, position: { x: 53.2, y: 35.8 } },
@@ -7019,13 +7021,16 @@ PA.maps = {
     stages: [
       /* 19-11-2026 (mestre, M1): es treu «Find the Subject!» (stage-2) i entra School Snap!,
          el joc de fotos obligatori. Disseny: docs/jocs/unitat-2.md §4 */
-      { id: "stage-1",    type: "theory",    label: "School Subjects",     activity: "school-subjects" },
-      { id: "stage-3",    type: "exercise",  label: "Secret School Signs", activity: "secret-school-signs" },
-      { id: "stage-4",    type: "theory",    label: "Getting to School",   activity: "getting-to-school" },
-      { id: "stage-5",    type: "game",      label: "School Run!",         activity: "find-the-way" },
-      { id: "stage-6",    type: "theory",    label: "My School Bag",       activity: "school-bag" },
-      { id: "stage-snap", type: "game",      label: "School Snap!",        activity: "school-snap" },
-      { id: "stage-7",    type: "challenge", label: "Ready for School!",   activity: "u2-ready-for-school", keepUnlocked: true }
+      /* 29-11 (mestre): un Secret Signs després de CADA llibret; les caselles d'abans conserven l'accés (keepUnlocked) */
+      { id: "stage-1",    type: "theory",    label: "School Subjects",     activity: "school-subjects",     position: { x: 30, y: 89 } },
+      { id: "stage-3",    type: "exercise",  label: "Secret School Signs", activity: "secret-school-signs", position: { x: 37.5, y: 80 } },
+      { id: "stage-4",    type: "theory",    label: "Getting to School",   activity: "getting-to-school",   position: { x: 26, y: 72 } },
+      { id: "stage-road-signs", type: "exercise", label: "Secret Road Signs", activity: "u2-road-signs", position: { x: 12.7, y: 61.1 } },
+      { id: "stage-5",    type: "game",      label: "School Run!",         activity: "find-the-way",        keepUnlocked: true, position: { x: 24, y: 53 } },
+      { id: "stage-6",    type: "theory",    label: "My School Bag",       activity: "school-bag",          keepUnlocked: true, position: { x: 40, y: 57.5 } },
+      { id: "stage-bag-signs",  type: "exercise", label: "Secret Bag Signs",  activity: "u2-bag-signs",  position: { x: 58.7, y: 50.3 } },
+      { id: "stage-snap", type: "game",      label: "School Snap!",        activity: "school-snap",         keepUnlocked: true, position: { x: 43.2, y: 34.3 } },
+      { id: "stage-7",    type: "challenge", label: "Ready for School!",   activity: "u2-ready-for-school", keepUnlocked: true, position: { x: 71.4, y: 31.9 } }
     ]
   }),
 
@@ -7052,13 +7057,16 @@ PA.maps = {
   "cooking-vocabulary": PA.mapItinerary("cooking", {
     numbered: true,
     stages: [
-      { id: "stage-1", type: "theory",    label: "Pizza Toppings",       activity: "u3-pizza-toppings" },
-      { id: "stage-2", type: "game",      label: "Kitchen Snap!",        activity: "u3-kitchen-snap" },
-      { id: "stage-3", type: "exercise",  label: "Secret Kitchen Signs", activity: "u3-kitchen-signs" },
-      { id: "stage-4", type: "theory",    label: "Fruit Bowl",           activity: "u3-fruit-bowl" },
-      { id: "stage-5", type: "game",      label: "Fruit or Vegetable?",  activity: "u3-fruit-or-veg" },
-      { id: "stage-6", type: "theory",    label: "Lunch Time",           activity: "u3-lunch-time" },
-      { id: "stage-7", type: "challenge", label: "Pizza Maker!",         activity: "u3-pizza-maker",     keepUnlocked: true }
+      /* 29-11 (mestre): un Secret Signs després de CADA llibret; les caselles d'abans conserven l'accés (keepUnlocked) */
+      { id: "stage-1", type: "theory",    label: "Pizza Toppings",       activity: "u3-pizza-toppings", position: { x: 9, y: 88 } },
+      { id: "stage-3", type: "exercise",  label: "Secret Kitchen Signs", activity: "u3-kitchen-signs",  keepUnlocked: true, position: { x: 8, y: 73 } },
+      { id: "stage-2", type: "game",      label: "Kitchen Snap!",        activity: "u3-kitchen-snap",   keepUnlocked: true, position: { x: 18, y: 62.5 } },
+      { id: "stage-4", type: "theory",    label: "Fruit Bowl",           activity: "u3-fruit-bowl",     keepUnlocked: true, position: { x: 30, y: 60.5 } },
+      { id: "stage-fruit-signs", type: "exercise", label: "Secret Fruit Signs", activity: "u3-fruit-signs", position: { x: 43, y: 52 } },
+      { id: "stage-5", type: "game",      label: "Fruit or Vegetable?",  activity: "u3-fruit-or-veg",   keepUnlocked: true, position: { x: 33, y: 37 } },
+      { id: "stage-6", type: "theory",    label: "Lunch Time",           activity: "u3-lunch-time",     keepUnlocked: true, position: { x: 44, y: 30 } },
+      { id: "stage-lunch-signs", type: "exercise", label: "Secret Lunch Signs", activity: "u3-lunch-signs", position: { x: 57, y: 29.5 } },
+      { id: "stage-7", type: "challenge", label: "Pizza Maker!",         activity: "u3-pizza-maker",     keepUnlocked: true, position: { x: 71, y: 28.5 } }
     ]
   }),
   "cooking-grammar": PA.mapItinerary("cooking", {
@@ -7079,13 +7087,16 @@ PA.maps = {
   "park-vocabulary": PA.mapItinerary("park", {
     numbered: true,
     stages: [
-      { id: "stage-1", type: "theory",    label: "Weekend Fun",          activity: "u4-weekend-fun" },
-      { id: "stage-2", type: "game",      label: "Kite Catcher",         activity: "u4-kite-catcher" },
-      { id: "stage-3", type: "exercise",  label: "Secret Weekend Signs", activity: "u4-weekend-signs" },
-      { id: "stage-4", type: "theory",    label: "I Can Do It!",         activity: "u4-i-can-do-it" },
-      { id: "stage-5", type: "game",      label: "Pack the Bag",         activity: "u4-pack-the-bag" },
-      { id: "stage-6", type: "theory",    label: "More Fun",             activity: "u4-more-fun" },
-      { id: "stage-7", type: "challenge", label: "Weekend Builder!",     activity: "u4-weekend-builder", keepUnlocked: true }
+      /* 29-11 (mestre): un Secret Signs després de CADA llibret; les caselles d'abans conserven l'accés (keepUnlocked) */
+      { id: "stage-1", type: "theory",    label: "Weekend Fun",          activity: "u4-weekend-fun",   position: { x: 5, y: 86 } },
+      { id: "stage-3", type: "exercise",  label: "Secret Weekend Signs", activity: "u4-weekend-signs", keepUnlocked: true, position: { x: 5, y: 72 } },
+      { id: "stage-2", type: "game",      label: "Kite Catcher",         activity: "u4-kite-catcher",  keepUnlocked: true, position: { x: 17, y: 62 } },
+      { id: "stage-4", type: "theory",    label: "I Can Do It!",         activity: "u4-i-can-do-it",   keepUnlocked: true, position: { x: 34, y: 60 } },
+      { id: "stage-can-signs", type: "exercise", label: "Secret Talent Signs", activity: "u4-can-signs", position: { x: 52, y: 59 } },
+      { id: "stage-5", type: "game",      label: "Pack the Bag",         activity: "u4-pack-the-bag",  keepUnlocked: true, position: { x: 52, y: 45 } },
+      { id: "stage-6", type: "theory",    label: "More Fun",             activity: "u4-more-fun",      keepUnlocked: true, position: { x: 43.5, y: 34 } },
+      { id: "stage-fun-signs", type: "exercise", label: "Secret Hobby Signs", activity: "u4-fun-signs",  position: { x: 60, y: 27.5 } },
+      { id: "stage-7", type: "challenge", label: "Weekend Builder!",     activity: "u4-weekend-builder", keepUnlocked: true, position: { x: 77, y: 24 } }
     ]
   }),
   "park-grammar": PA.mapItinerary("park", {
@@ -7107,13 +7118,16 @@ PA.maps = {
     numbered: true,
     /* ordre del mestre (29-11): cada teoria abans dels exercicis que la necessiten */
     stages: [
-      { id: "stage-1", type: "theory",    label: "What Do They Look Like?", activity: "u5-look-like" },
-      { id: "stage-2", type: "exercise",  label: "Secret Look Signs",      activity: "u5-look-signs" },
-      { id: "stage-3", type: "theory",    label: "Green Team",             activity: "u5-green-team" },
-      { id: "stage-4", type: "game",      label: "Good or Bad?",           activity: "u5-good-or-bad" },
-      { id: "stage-5", type: "theory",    label: "Dress-Up Extras",        activity: "u5-dress-up-extras" },
-      { id: "stage-6", type: "game",      label: "Costume Box",            activity: "u5-costume-box" },
-      { id: "stage-7", type: "challenge", label: "Dress the Actor!",       activity: "u5-dress-the-actor", keepUnlocked: true }
+      /* 29-11 (mestre): un Secret Signs després de CADA llibret; les caselles d'abans conserven l'accés (keepUnlocked) */
+      { id: "stage-1", type: "theory",    label: "What Do They Look Like?", activity: "u5-look-like",  position: { x: 17, y: 88 } },
+      { id: "stage-2", type: "exercise",  label: "Secret Look Signs",      activity: "u5-look-signs",     position: { x: 42, y: 88 } },
+      { id: "stage-3", type: "theory",    label: "Green Team",             activity: "u5-green-team",     position: { x: 67, y: 85.5 } },
+      { id: "stage-green-signs", type: "exercise", label: "Secret Green Signs", activity: "u5-green-signs", position: { x: 82, y: 75 } },
+      { id: "stage-4", type: "game",      label: "Good or Bad?",           activity: "u5-good-or-bad",    keepUnlocked: true, position: { x: 60, y: 65.5 } },
+      { id: "stage-5", type: "theory",    label: "Dress-Up Extras",        activity: "u5-dress-up-extras", keepUnlocked: true, position: { x: 45, y: 53 } },
+      { id: "stage-costume-signs", type: "exercise", label: "Secret Costume Signs", activity: "u5-costume-signs", position: { x: 18, y: 50 } },
+      { id: "stage-6", type: "game",      label: "Costume Box",            activity: "u5-costume-box",    keepUnlocked: true, position: { x: 42, y: 37 } },
+      { id: "stage-7", type: "challenge", label: "Dress the Actor!",       activity: "u5-dress-the-actor", keepUnlocked: true, position: { x: 70, y: 32 } }
     ]
   }),
 
@@ -7135,13 +7149,16 @@ PA.maps = {
     numbered: true,
     /* 8 caselles (mestre 29-11, 18:45); teoria abans dels exercicis; posicions pròpies al llarg del camí */
     stages: [
-      { id: "stage-1", type: "theory",    label: "Pebble Bay Places",     activity: "u6-places",           position: { x: 12, y: 91 } },
-      { id: "stage-2", type: "exercise",  label: "Secret Town Signs",     activity: "u6-town-signs",       position: { x: 37, y: 90 } },
-      { id: "stage-3", type: "theory",    label: "Detective Kit",         activity: "u6-detective-kit",    position: { x: 63, y: 87 } },
-      { id: "stage-4", type: "game",      label: "Magnifying Glass Hunt", activity: "u6-magnify-hunt",     position: { x: 81, y: 70 } },
-      { id: "stage-5", type: "theory",    label: "Town Extras",           activity: "u6-town-extras",      position: { x: 50, y: 62 } },
-      { id: "stage-6", type: "game",      label: "Shadow Detective",      activity: "u6-shadow-detective", position: { x: 13, y: 50 } },
-      { id: "stage-7", type: "game",      label: "Light the Way!",        activity: "u6-light-the-way",    position: { x: 40, y: 37 } },
+      /* 29-11 (mestre): un Secret Signs després de CADA llibret; les caselles d'abans conserven l'accés (keepUnlocked) */
+      { id: "stage-1", type: "theory",    label: "Pebble Bay Places",     activity: "u6-places",           position: { x: 8, y: 92 } },
+      { id: "stage-2", type: "exercise",  label: "Secret Town Signs",     activity: "u6-town-signs",       position: { x: 30, y: 90 } },
+      { id: "stage-3", type: "theory",    label: "Detective Kit",         activity: "u6-detective-kit",    position: { x: 52, y: 89 } },
+      { id: "stage-kit-signs",   type: "exercise", label: "Secret Kit Signs",   activity: "u6-kit-signs",   position: { x: 72, y: 85 } },
+      { id: "stage-4", type: "game",      label: "Magnifying Glass Hunt", activity: "u6-magnify-hunt",     keepUnlocked: true, position: { x: 81, y: 70 } },
+      { id: "stage-5", type: "theory",    label: "Town Extras",           activity: "u6-town-extras",      keepUnlocked: true, position: { x: 60, y: 62 } },
+      { id: "stage-extra-signs", type: "exercise", label: "Secret Extra Signs", activity: "u6-extra-signs", position: { x: 35, y: 62.5 } },
+      { id: "stage-6", type: "game",      label: "Shadow Detective",      activity: "u6-shadow-detective", keepUnlocked: true, position: { x: 11, y: 52 } },
+      { id: "stage-7", type: "game",      label: "Light the Way!",        activity: "u6-light-the-way",    keepUnlocked: true, position: { x: 38, y: 37 } },
       { id: "stage-8", type: "challenge", label: "Vocabulary Review",     activity: "u6-vocab-review",     position: { x: 68, y: 31 }, keepUnlocked: true }
     ]
   }),
@@ -11318,6 +11335,73 @@ PA.listenGames = PA.listenGames || {};
     speaker: "assets/img/personatges/3r/pix-explica-400.webp", speakerAlt: "Pix is on the radio.",
     stars: [{ maxMistakes: 1, stars: 3 }, { maxMistakes: 3, stars: 2 }, { maxMistakes: 999, stars: 1 }]
   };
+})();
+
+</script>
+  <script>
+/*
+ * PIXEL ACADEMY — Un «Secret … Signs» (ordenar lletres) DESPRÉS DE CADA LLIBRET de Vocabulary (mestre 29-11-2026, 21:41)
+ * ------------------------------------------------------------
+ * Abans només n'hi havia un per unitat (gairebé sempre després del primer llibret). Ara cada llibret de teoria té, just
+ * darrere, el seu exercici amb les MATEIXES paraules (i el botó d'ajuda obre aquell llibret). 11 exercicis nous.
+ * El motor és el de sempre (js/views/word-signs.js); les imatges surten de la guia (`guide`) pel mateix `id`.
+ * Paraules de més curtes a més llargues; sense article («a beard» → «beard», com a Secret Look Signs).
+ * Caselles: js/data/maps.js (docs/jocs/signes-cada-llibret.md).
+ */
+window.PA = window.PA || {};
+PA.wordSigns = PA.wordSigns || {};
+(function () {
+  function stars(n) { return [{ min: n, stars: 3 }, { min: Math.ceil(n * 0.7), stars: 2 }, { min: Math.ceil(n * 0.4), stars: 1 }]; }
+  function sign(title, guide, list) {
+    var words = list.map(function (p) { return { id: p[0], word: p[1] }; })
+      .sort(function (a, b) { return a.word.replace(/ /g, "").length - b.word.replace(/ /g, "").length; });
+    return { title: title, instruction: "Look and put the letters in order.", guide: guide, reveal: 2, plainFeedback: true,
+      stars: stars(words.length), words: words };
+  }
+
+  /* U1 · després d'Animal Actions */
+  PA.wordSigns["u1-action-signs"] = sign("Secret Action Signs", "animal-actions",
+    [["eat", "eat"], ["drink", "drink"], ["sleep", "sleep"], ["fight", "fight"], ["walk", "walk"], ["play", "play"], ["live", "live"]]);
+
+  /* U2 · després de Getting to School i de My School Bag */
+  PA.wordSigns["u2-road-signs"] = sign("Secret Road Signs", "getting-to-school",
+    [["bus", "bus"], ["bike", "bike"], ["scooter", "scooter"], ["walk", "walk"], ["village", "village"], ["mountains", "mountains"],
+     ["river", "river"], ["bridge", "bridge"], ["rope", "rope"]]);
+  PA.wordSigns["u2-bag-signs"] = sign("Secret Bag Signs", "school-bag",
+    [["pencil-case", "pencil case"], ["pen", "pen"], ["ruler", "ruler"], ["dictionary", "dictionary"], ["lunchbox", "lunchbox"],
+     ["desk", "desk"], ["bell", "bell"]]);
+
+  /* U3 · després de Fruit Bowl i de Lunch Time */
+  PA.wordSigns["u3-fruit-signs"] = sign("Secret Fruit Signs", "u3-fruit-bowl",
+    [["apples", "apples"], ["bananas", "bananas"], ["cherries", "cherries"], ["strawberries", "strawberries"], ["mango", "mango"],
+     ["melon", "melon"], ["pizza", "pizza"], ["trifle", "trifle"]]);
+  PA.wordSigns["u3-lunch-signs"] = sign("Secret Lunch Signs", "u3-lunch-time",
+    [["sandwiches", "sandwiches"], ["chicken", "chicken"], ["lettuce", "lettuce"], ["spinach", "spinach"], ["ketchup", "ketchup"],
+     ["mayonnaise", "mayonnaise"]]);
+
+  /* U4 · després d'I Can Do It! i de More Fun */
+  PA.wordSigns["u4-can-signs"] = sign("Secret Talent Signs", "u4-i-can-do-it",
+    [["jump-high", "jump high"], ["play-catch", "play catch"], ["play-the-drums", "play the drums"], ["play-the-guitar", "play the guitar"],
+     ["play-the-piano", "play the piano"], ["skateboard", "skateboard"]]);
+  PA.wordSigns["u4-fun-signs"] = sign("Secret Hobby Signs", "u4-more-fun",
+    [["paint", "paint"], ["play-basketball", "play basketball"], ["play-chess", "play chess"], ["play-football", "play football"],
+     ["play-tennis", "play tennis"], ["take-photos", "take photos"]]);
+
+  /* U5 · després de Green Team i de Dress-Up Extras */
+  PA.wordSigns["u5-green-signs"] = sign("Secret Green Signs", "u5-green-team",
+    [["drop-litter", "drop litter"], ["pick-up-litter", "pick up litter"], ["plant-trees", "plant trees"], ["save-water", "save water"],
+     ["step-on-flowers", "step on flowers"], ["waste-water", "waste water"]]);
+  PA.wordSigns["u5-costume-signs"] = sign("Secret Costume Signs", "u5-dress-up-extras",
+    [["a-cloak", "cloak"], ["a-mask", "mask"], ["big-feet", "big feet"], ["a-moustache", "moustache"], ["a-big-nose", "big nose"],
+     ["a-ponytail", "ponytail"]]);
+
+  /* U6 · després de Detective Kit i de Town Extras */
+  PA.wordSigns["u6-kit-signs"] = sign("Secret Kit Signs", "u6-detective-kit",
+    [["baseball-cap", "baseball cap"], ["bone", "bone"], ["footprints", "footprints"], ["magnifying-glass", "magnifying glass"],
+     ["phone", "phone"], ["scarf", "scarf"]]);
+  PA.wordSigns["u6-extra-signs"] = sign("Secret Extra Signs", "u6-town-extras",
+    [["bookshop", "bookshop"], ["bridge", "bridge"], ["farm", "farm"], ["fire-station", "fire station"], ["post-office", "post office"],
+     ["school", "school"], ["toy-shop", "toy shop"], ["traffic-lights", "traffic lights"]]);
 })();
 
 </script>
