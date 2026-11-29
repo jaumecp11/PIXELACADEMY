@@ -3533,6 +3533,125 @@ span.letter-slot.is-filled {
   .tb-side { grid-template-columns: auto 110px auto; align-items: center; }
 }
 .tb-side:has(.tb-piece:empty) .tb-side__label { visibility: hidden; }
+/* PIXEL ACADEMY — Magnifying Glass Hunt (3r · Unit 6 · Vocabulary, 29-11-2026)
+   El mapa de Pebble Bay a les fosques; només es veu el cercle de la lupa (--lx, --ly). */
+.mh-banner { grid-template-columns: auto 1fr minmax(90px, 160px); }
+.mh-sign { margin: 0; text-align: center; font-weight: 700; color: #0b1460; font-size: clamp(1.15rem, 2.1vw, 1.8rem); }
+.mh-time { display: block; height: 14px; background: #dfe6ff; box-shadow: 0 0 0 3px #0b1460; overflow: hidden; }
+.mh-time__bar { display: block; height: 100%; width: 100%; background: #f2b600; transition: width .1s linear; }
+.mh-box {
+  --lx: 50%; --ly: 50%; --r: 11cqw;
+  position: relative; overflow: clip; user-select: none; container-type: inline-size; cursor: none; touch-action: none; outline: none;
+  width: min(100%, calc((100vh - var(--inner-hero-h) - 115px) * 1.4)); aspect-ratio: var(--ar, 1.4);
+  box-shadow: 0 0 0 var(--px) var(--outline), 0 calc(var(--px) * 2.5) 0 0 var(--shadow);
+}
+.mh-box:focus-visible { box-shadow: 0 0 0 var(--px) #f2b600, 0 calc(var(--px) * 2.5) 0 0 var(--shadow); }
+.mh-scene { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+.mh-things { position: absolute; inset: 0; pointer-events: none; }
+.mh-thing { position: absolute; translate: -50% -50%; height: auto; image-rendering: pixelated; }
+.mh-dark {
+  position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background: radial-gradient(circle var(--r) at var(--lx) var(--ly), rgba(5, 10, 40, 0) 0, rgba(5, 10, 40, 0) 82%, rgba(5, 10, 40, .97) 100%);
+  transition: background .2s;
+}
+.mh-box.is-lit .mh-dark { --r: 16cqw; }
+.mh-lens {
+  position: absolute; z-index: 3; left: var(--lx); top: var(--ly); width: calc(var(--r) * 2); aspect-ratio: 1; translate: -50% -50%;
+  border-radius: 50%; box-shadow: 0 0 0 1.1cqw #c8902e, 0 0 0 1.6cqw #3a2410, inset 0 0 2cqw rgba(255, 255, 255, .35); pointer-events: none;
+}
+.mh-box.is-lit .mh-lens { width: calc(16cqw * 2); box-shadow: 0 0 0 1.1cqw #36b24a, 0 0 0 1.6cqw #0b4d1b; }
+.mh-lens__handle { position: absolute; left: 86%; top: 86%; width: 3.2cqw; height: 9cqw; background: #7a4a1d; box-shadow: 0 0 0 .5cqw #3a2410; rotate: -45deg; transform-origin: top center; }
+.mh-box.is-no .mh-lens { animation: mh-shake .4s steps(4, end); }
+@keyframes mh-shake { 25% { margin-left: -6px; } 75% { margin-left: 6px; } }
+.mh-overlay { z-index: 6; cursor: default; }
+.mh-say {
+  position: absolute; z-index: 5; left: 50%; bottom: 3%; translate: -50% 0; margin: 0; padding: .2em .8em; white-space: nowrap;
+  background: #fff; box-shadow: 0 0 0 .35cqw #0b1460; font-weight: 700; color: #0b1460; font-size: 2.3cqw; pointer-events: none;
+}
+.mh-say:empty { display: none; }
+@media (hover: none) { .mh-box { cursor: default; } }
+/* PIXEL ACADEMY — Footprint Trail (3r · Unit 6 · Vocabulary, 29-11-2026)
+   El passeig de Pebble Bay; 3 llocs a la vorera i les petjades que hi caminen des de baix a l'esquerra. */
+.ft-banner { grid-template-columns: auto 1fr; }
+.ft-clue { margin: 0; text-align: center; font-weight: 700; color: #0b1460; font-size: clamp(1.15rem, 2.1vw, 1.8rem); }
+.ft-box {
+  position: relative; overflow: clip; user-select: none; container-type: inline-size;
+  width: min(100%, calc((100vh - var(--inner-hero-h) - 115px) * 16 / 9)); aspect-ratio: 1672 / 941;
+  box-shadow: 0 0 0 var(--px) var(--outline), 0 calc(var(--px) * 2.5) 0 0 var(--shadow);
+}
+.ft-scene { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+.ft-stops { position: absolute; inset: 0; z-index: 2; }
+.px-btn.sk-option.ft-stop {
+  position: absolute; bottom: 24%; width: 21%; aspect-ratio: 1; translate: -50% 0; padding: .6cqw;
+  display: flex; align-items: center; justify-content: center;
+}
+.ft-stop__img { display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; pointer-events: none; }
+.px-btn.sk-option.ft-stop.is-out { opacity: .4; filter: grayscale(.7); }
+.px-btn.sk-option.ft-stop.is-no { animation: ft-shake .4s steps(4, end); }
+@keyframes ft-shake { 25% { translate: calc(-50% - 6px) 0; } 75% { translate: calc(-50% + 6px) 0; } }
+.ft-trail { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.ft-paw { position: absolute; width: 3.2cqw; height: 3.2cqw; translate: -50% -50%; fill: #5a3517; opacity: 0; animation: ft-step .25s steps(2, end) forwards; }
+@keyframes ft-step { to { opacity: .9; } }
+.ft-dog { position: absolute; z-index: 4; left: 50%; bottom: 20%; width: 24%; translate: -50% 0; animation: ft-pop .5s steps(3, end); }
+.ft-dog[hidden] { display: none; }
+@keyframes ft-pop { 0% { scale: .3; opacity: 0; } 70% { scale: 1.08; opacity: 1; } 100% { scale: 1; } }
+.ft-overlay { z-index: 6; }
+.ft-say {
+  position: absolute; z-index: 5; left: 50%; top: 4%; translate: -50% 0; margin: 0; padding: .2em .8em; white-space: nowrap;
+  background: #fff; box-shadow: 0 0 0 .35cqw #0b1460; font-weight: 700; color: #0b1460; font-size: 2.3cqw; pointer-events: none;
+}
+.ft-say:empty { display: none; }
+/* PIXEL ACADEMY — Light the Way! (3r · Unit 6 · Vocabulary 7, 29-11-2026)
+   El port de nit, el far a baix al mig i la llum (un con que gira des del llum) sobre 7 cartes en arc. */
+.lw-banner { grid-template-columns: auto 1fr; }
+.lw-sign { margin: 0; text-align: center; font-weight: 700; color: #0b1460; font-size: clamp(1.15rem, 2.1vw, 1.8rem); }
+.lw-box {
+  position: relative; overflow: clip; user-select: none; container-type: inline-size;
+  width: min(100%, calc((100vh - var(--inner-hero-h) - 115px) * 16 / 9)); aspect-ratio: 1672 / 941;
+  box-shadow: 0 0 0 var(--px) var(--outline), 0 calc(var(--px) * 2.5) 0 0 var(--shadow);
+  background: #0b1238;
+}
+.lw-scene { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+/* el con de llum: neix al llum del far (50 %, 92 %) i gira (rotate) */
+.lw-beam {
+  position: absolute; z-index: 2; left: 50%; top: 68%; width: 34cqw; height: 72cqw; translate: -50% -100%; transform-origin: 50% 100%;
+  background: linear-gradient(to top, rgba(255, 236, 140, .75), rgba(255, 236, 140, .12) 85%, rgba(255, 236, 140, 0));
+  clip-path: polygon(48% 100%, 52% 100%, 100% 0, 0 0); pointer-events: none; mix-blend-mode: screen;
+}
+.lw-cards { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.lw-card {
+  position: absolute; width: 12.5%; aspect-ratio: 1; translate: -50% -50%; padding: .5cqw;
+  background: rgba(20, 30, 80, .85); box-shadow: 0 0 0 .35cqw #2a3b8f; filter: brightness(.45) saturate(.6); transition: filter .12s, box-shadow .12s;
+}
+.lw-card__img { display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+.lw-card.is-lit { filter: none; box-shadow: 0 0 0 .35cqw #ffe27a, 0 0 2.5cqw #ffe27a; background: #fffbe6; }
+.lw-card.is-ok { filter: none; box-shadow: 0 0 0 .5cqw #2e9f4a, 0 0 3cqw #8ff0a0; background: #eafff0; }
+.lw-card.is-out { opacity: .5; }
+.lw-card.is-no { animation: lw-shake .4s steps(4, end); }
+@keyframes lw-shake { 25% { translate: calc(-50% - 6px) -50%; } 75% { translate: calc(-50% + 6px) -50%; } }
+.lw-tower { position: absolute; z-index: 4; left: 50%; bottom: 2%; width: 8%; translate: -50% 0; image-rendering: pixelated; pointer-events: none; }
+.px-btn.guide-btn.lw-stop { position: absolute; z-index: 5; right: 3%; bottom: 5%; font-size: 2.6cqw; padding: .5em 1.2em; }
+.lw-overlay { z-index: 6; }
+.lw-say {
+  position: absolute; z-index: 5; left: 3%; bottom: 5%; margin: 0; padding: .2em .8em; max-width: 36%;
+  background: #fff; box-shadow: 0 0 0 .35cqw #0b1460; font-weight: 700; color: #0b1460; font-size: 2.1cqw; pointer-events: none;
+}
+.lw-say:empty { display: none; }
+/* PIXEL ACADEMY — Where is the Dog? (3r · Unit 6 · Grammar 6, 29-11-2026)
+   Fa servir la caixa i els solars de Town Builder (css/town-builder.css). El gosset és darrere l'edifici. */
+.wd-banner { grid-template-columns: auto 1fr; }
+.wd-clues { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 16px; }
+.wd-clue { margin: 0; font-weight: 700; color: #0b1460; line-height: 1.2; font-size: clamp(1.05rem, 1.9vw, 1.6rem); }
+.wd-clue--q { color: #c0392b; }
+.wd-box { width: min(100%, calc((100vh - var(--inner-hero-h) - 150px) * 16 / 9)); }
+.tb-plot.wd-house { border: 0; background: none; padding: 0; cursor: pointer; }
+.tb-plot.wd-house:hover .tb-building, .tb-plot.wd-house:focus-visible .tb-building { translate: 0 -4%; filter: drop-shadow(0 0 .6cqw #fff); }
+.tb-plot.wd-house .tb-building { position: relative; z-index: 2; transition: translate .25s; }
+.wd-dog { position: absolute; z-index: 1; left: 50%; bottom: 8%; width: 62%; translate: -50% 0; opacity: 0; transition: translate .35s, opacity .2s; pointer-events: none; }
+.tb-plot.wd-house.is-found .wd-dog { opacity: 1; translate: -50% -55%; z-index: 3; }
+.tb-plot.wd-house.is-found .tb-building { translate: 0 6%; }
+.tb-plot.wd-house.is-empty .tb-building { opacity: .45; filter: grayscale(.8); }
+.tb-plot.wd-house.is-empty { animation: tb-shake .4s steps(4, end); cursor: default; }
 /* PIXEL ACADEMY — Pizza Maker! (3r · Unit 3 · Vocabulary, repte final) */
 .pm-page { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 1.6vh, 18px); }
 .pm-play { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 1.8vh, 20px); width: min(100%, 1180px); }
@@ -6263,7 +6382,7 @@ a.activity-card:active {
   <div id="app"></div>
   <noscript><p style="padding:2rem">Pixel Academy necessita JavaScript per funcionar.</p></noscript>
 
-    <script>window.PA_BIG = {"assets/img/express/zoo-rail-board-836.webp":"assets/img/express/zoo-rail-board-1672.webp","assets/img/field-guides/animal-actions/drink-400.webp":"assets/img/field-guides/animal-actions/drink-800.webp","assets/img/field-guides/animal-actions/eat-400.webp":"assets/img/field-guides/animal-actions/eat-800.webp","assets/img/field-guides/animal-actions/fight-400.webp":"assets/img/field-guides/animal-actions/fight-800.webp","assets/img/field-guides/animal-actions/live-400.webp":"assets/img/field-guides/animal-actions/live-800.webp","assets/img/field-guides/animal-actions/play-400.webp":"assets/img/field-guides/animal-actions/play-800.webp","assets/img/field-guides/animal-actions/seals-eat-fish-400.webp":"assets/img/field-guides/animal-actions/seals-eat-fish-800.webp","assets/img/field-guides/animal-actions/sleep-400.webp":"assets/img/field-guides/animal-actions/sleep-800.webp","assets/img/field-guides/animal-actions/tortoises-eat-grass-400.webp":"assets/img/field-guides/animal-actions/tortoises-eat-grass-800.webp","assets/img/field-guides/animal-actions/walk-400.webp":"assets/img/field-guides/animal-actions/walk-800.webp","assets/img/field-guides/food/apples-400.webp":"assets/img/field-guides/food/apples-800.webp","assets/img/field-guides/food/bananas-400.webp":"assets/img/field-guides/food/bananas-800.webp","assets/img/field-guides/food/cheese-400.webp":"assets/img/field-guides/food/cheese-800.webp","assets/img/field-guides/food/cherries-400.webp":"assets/img/field-guides/food/cherries-800.webp","assets/img/field-guides/food/chicken-400.webp":"assets/img/field-guides/food/chicken-800.webp","assets/img/field-guides/food/ketchup-400.webp":"assets/img/field-guides/food/ketchup-800.webp","assets/img/field-guides/food/lettuce-400.webp":"assets/img/field-guides/food/lettuce-800.webp","assets/img/field-guides/food/mango-400.webp":"assets/img/field-guides/food/mango-800.webp","assets/img/field-guides/food/mayonnaise-400.webp":"assets/img/field-guides/food/mayonnaise-800.webp","assets/img/field-guides/food/melon-400.webp":"assets/img/field-guides/food/melon-800.webp","assets/img/field-guides/food/olives-400.webp":"assets/img/field-guides/food/olives-800.webp","assets/img/field-guides/food/onions-400.webp":"assets/img/field-guides/food/onions-800.webp","assets/img/field-guides/food/peppers-400.webp":"assets/img/field-guides/food/peppers-800.webp","assets/img/field-guides/food/pineapple-400.webp":"assets/img/field-guides/food/pineapple-800.webp","assets/img/field-guides/food/pizza-400.webp":"assets/img/field-guides/food/pizza-800.webp","assets/img/field-guides/food/sandwiches-400.webp":"assets/img/field-guides/food/sandwiches-800.webp","assets/img/field-guides/food/spinach-400.webp":"assets/img/field-guides/food/spinach-800.webp","assets/img/field-guides/food/strawberries-400.webp":"assets/img/field-guides/food/strawberries-800.webp","assets/img/field-guides/food/sweetcorn-400.webp":"assets/img/field-guides/food/sweetcorn-800.webp","assets/img/field-guides/food/tomatoes-400.webp":"assets/img/field-guides/food/tomatoes-800.webp","assets/img/field-guides/food/trifle-400.webp":"assets/img/field-guides/food/trifle-800.webp","assets/img/field-guides/food/tuna-400.webp":"assets/img/field-guides/food/tuna-800.webp","assets/img/field-guides/school/art-400.webp":"assets/img/field-guides/school/art-800.webp","assets/img/field-guides/school/bell-400.webp":"assets/img/field-guides/school/bell-800.webp","assets/img/field-guides/school/bike-400.webp":"assets/img/field-guides/school/bike-800.webp","assets/img/field-guides/school/bridge-400.webp":"assets/img/field-guides/school/bridge-800.webp","assets/img/field-guides/school/bus-400.webp":"assets/img/field-guides/school/bus-800.webp","assets/img/field-guides/school/clock-400.webp":"assets/img/field-guides/school/clock-800.webp","assets/img/field-guides/school/desk-400.webp":"assets/img/field-guides/school/desk-800.webp","assets/img/field-guides/school/dictionary-400.webp":"assets/img/field-guides/school/dictionary-800.webp","assets/img/field-guides/school/english-400.webp":"assets/img/field-guides/school/english-800.webp","assets/img/field-guides/school/headphones-400.webp":"assets/img/field-guides/school/headphones-800.webp","assets/img/field-guides/school/history-400.webp":"assets/img/field-guides/school/history-800.webp","assets/img/field-guides/school/lunch-400.webp":"assets/img/field-guides/school/lunch-800.webp","assets/img/field-guides/school/lunchbox-400.webp":"assets/img/field-guides/school/lunchbox-800.webp","assets/img/field-guides/school/maths-400.webp":"assets/img/field-guides/school/maths-800.webp","assets/img/field-guides/school/mountains-400.webp":"assets/img/field-guides/school/mountains-800.webp","assets/img/field-guides/school/music-400.webp":"assets/img/field-guides/school/music-800.webp","assets/img/field-guides/school/oscar-bus-400.webp":"assets/img/field-guides/school/oscar-bus-800.webp","assets/img/field-guides/school/oscar-city-400.webp":"assets/img/field-guides/school/oscar-city-800.webp","assets/img/field-guides/school/oscar-english-400.webp":"assets/img/field-guides/school/oscar-english-800.webp","assets/img/field-guides/school/oscar-football-400.webp":"assets/img/field-guides/school/oscar-football-800.webp","assets/img/field-guides/school/oscar-no-maths-400.webp":"assets/img/field-guides/school/oscar-no-maths-800.webp","assets/img/field-guides/school/pe-400.webp":"assets/img/field-guides/school/pe-800.webp","assets/img/field-guides/school/pen-400.webp":"assets/img/field-guides/school/pen-800.webp","assets/img/field-guides/school/pencil-case-400.webp":"assets/img/field-guides/school/pencil-case-800.webp","assets/img/field-guides/school/river-400.webp":"assets/img/field-guides/school/river-800.webp","assets/img/field-guides/school/rope-400.webp":"assets/img/field-guides/school/rope-800.webp","assets/img/field-guides/school/ruby-bridge-400.webp":"assets/img/field-guides/school/ruby-bridge-800.webp","assets/img/field-guides/school/ruby-maths-400.webp":"assets/img/field-guides/school/ruby-maths-800.webp","assets/img/field-guides/school/ruby-no-english-400.webp":"assets/img/field-guides/school/ruby-no-english-800.webp","assets/img/field-guides/school/ruby-scooter-400.webp":"assets/img/field-guides/school/ruby-scooter-800.webp","assets/img/field-guides/school/ruby-village-400.webp":"assets/img/field-guides/school/ruby-village-800.webp","assets/img/field-guides/school/ruler-400.webp":"assets/img/field-guides/school/ruler-800.webp","assets/img/field-guides/school/science-400.webp":"assets/img/field-guides/school/science-800.webp","assets/img/field-guides/school/scooter-400.webp":"assets/img/field-guides/school/scooter-800.webp","assets/img/field-guides/school/village-400.webp":"assets/img/field-guides/school/village-800.webp","assets/img/field-guides/school/walk-400.webp":"assets/img/field-guides/school/walk-800.webp","assets/img/field-guides/showtime/a-beard-400.webp":"assets/img/field-guides/showtime/a-beard-800.webp","assets/img/field-guides/showtime/a-big-nose-400.webp":"assets/img/field-guides/showtime/a-big-nose-800.webp","assets/img/field-guides/showtime/a-cloak-400.webp":"assets/img/field-guides/showtime/a-cloak-800.webp","assets/img/field-guides/showtime/a-mask-400.webp":"assets/img/field-guides/showtime/a-mask-800.webp","assets/img/field-guides/showtime/a-moustache-400.webp":"assets/img/field-guides/showtime/a-moustache-800.webp","assets/img/field-guides/showtime/a-ponytail-400.webp":"assets/img/field-guides/showtime/a-ponytail-800.webp","assets/img/field-guides/showtime/a-wig-400.webp":"assets/img/field-guides/showtime/a-wig-800.webp","assets/img/field-guides/showtime/big-ears-400.webp":"assets/img/field-guides/showtime/big-ears-800.webp","assets/img/field-guides/showtime/big-feet-400.webp":"assets/img/field-guides/showtime/big-feet-800.webp","assets/img/field-guides/showtime/blue-eyes-400.webp":"assets/img/field-guides/showtime/blue-eyes-800.webp","assets/img/field-guides/showtime/curly-hair-400.webp":"assets/img/field-guides/showtime/curly-hair-800.webp","assets/img/field-guides/showtime/drop-litter-400.webp":"assets/img/field-guides/showtime/drop-litter-800.webp","assets/img/field-guides/showtime/emma-glasses-400.webp":"assets/img/field-guides/showtime/emma-glasses-800.webp","assets/img/field-guides/showtime/emma-pick-up-litter-400.webp":"assets/img/field-guides/showtime/emma-pick-up-litter-800.webp","assets/img/field-guides/showtime/emma-pirate-400.webp":"assets/img/field-guides/showtime/emma-pirate-800.webp","assets/img/field-guides/showtime/glasses-400.webp":"assets/img/field-guides/showtime/glasses-800.webp","assets/img/field-guides/showtime/james-plant-trees-400.webp":"assets/img/field-guides/showtime/james-plant-trees-800.webp","assets/img/field-guides/showtime/james-step-on-flowers-400.webp":"assets/img/field-guides/showtime/james-step-on-flowers-800.webp","assets/img/field-guides/showtime/james-wig-400.webp":"assets/img/field-guides/showtime/james-wig-800.webp","assets/img/field-guides/showtime/james-wizard-400.webp":"assets/img/field-guides/showtime/james-wizard-800.webp","assets/img/field-guides/showtime/long-hair-400.webp":"assets/img/field-guides/showtime/long-hair-800.webp","assets/img/field-guides/showtime/oscar-drop-litter-400.webp":"assets/img/field-guides/showtime/oscar-drop-litter-800.webp","assets/img/field-guides/showtime/oscar-giant-400.webp":"assets/img/field-guides/showtime/oscar-giant-800.webp","assets/img/field-guides/showtime/oscar-moustache-400.webp":"assets/img/field-guides/showtime/oscar-moustache-800.webp","assets/img/field-guides/showtime/pick-up-litter-400.webp":"assets/img/field-guides/showtime/pick-up-litter-800.webp","assets/img/field-guides/showtime/pix-waste-water-400.webp":"assets/img/field-guides/showtime/pix-waste-water-800.webp","assets/img/field-guides/showtime/plant-trees-400.webp":"assets/img/field-guides/showtime/plant-trees-800.webp","assets/img/field-guides/showtime/ruby-mask-400.webp":"assets/img/field-guides/showtime/ruby-mask-800.webp","assets/img/field-guides/showtime/ruby-phone-call-400.webp":"assets/img/field-guides/showtime/ruby-phone-call-800.webp","assets/img/field-guides/showtime/ruby-queen-400.webp":"assets/img/field-guides/showtime/ruby-queen-800.webp","assets/img/field-guides/showtime/ruby-save-water-400.webp":"assets/img/field-guides/showtime/ruby-save-water-800.webp","assets/img/field-guides/showtime/save-water-400.webp":"assets/img/field-guides/showtime/save-water-800.webp","assets/img/field-guides/showtime/short-hair-400.webp":"assets/img/field-guides/showtime/short-hair-800.webp","assets/img/field-guides/showtime/step-on-flowers-400.webp":"assets/img/field-guides/showtime/step-on-flowers-800.webp","assets/img/field-guides/showtime/waste-water-400.webp":"assets/img/field-guides/showtime/waste-water-800.webp","assets/img/field-guides/town/baseball-cap-400.webp":"assets/img/field-guides/town/baseball-cap-800.webp","assets/img/field-guides/town/bone-400.webp":"assets/img/field-guides/town/bone-800.webp","assets/img/field-guides/town/bookshop-400.webp":"assets/img/field-guides/town/bookshop-800.webp","assets/img/field-guides/town/bridge-400.webp":"assets/img/field-guides/town/bridge-800.webp","assets/img/field-guides/town/bus-stop-400.webp":"assets/img/field-guides/town/bus-stop-800.webp","assets/img/field-guides/town/cafe-400.webp":"assets/img/field-guides/town/cafe-800.webp","assets/img/field-guides/town/cinema-400.webp":"assets/img/field-guides/town/cinema-800.webp","assets/img/field-guides/town/dog-bone-400.webp":"assets/img/field-guides/town/dog-bone-800.webp","assets/img/field-guides/town/emma-phone-400.webp":"assets/img/field-guides/town/emma-phone-800.webp","assets/img/field-guides/town/farm-400.webp":"assets/img/field-guides/town/farm-800.webp","assets/img/field-guides/town/fire-station-400.webp":"assets/img/field-guides/town/fire-station-800.webp","assets/img/field-guides/town/footprints-400.webp":"assets/img/field-guides/town/footprints-800.webp","assets/img/field-guides/town/james-cap-400.webp":"assets/img/field-guides/town/james-cap-800.webp","assets/img/field-guides/town/james-no-cap-400.webp":"assets/img/field-guides/town/james-no-cap-800.webp","assets/img/field-guides/town/library-400.webp":"assets/img/field-guides/town/library-800.webp","assets/img/field-guides/town/magnifying-glass-400.webp":"assets/img/field-guides/town/magnifying-glass-800.webp","assets/img/field-guides/town/mountains-400.webp":"assets/img/field-guides/town/mountains-800.webp","assets/img/field-guides/town/oscar-magnifying-glass-400.webp":"assets/img/field-guides/town/oscar-magnifying-glass-800.webp","assets/img/field-guides/town/oscar-wave-400.webp":"assets/img/field-guides/town/oscar-wave-800.webp","assets/img/field-guides/town/park-400.webp":"assets/img/field-guides/town/park-800.webp","assets/img/field-guides/town/phone-400.webp":"assets/img/field-guides/town/phone-800.webp","assets/img/field-guides/town/police-station-400.webp":"assets/img/field-guides/town/police-station-800.webp","assets/img/field-guides/town/post-office-400.webp":"assets/img/field-guides/town/post-office-800.webp","assets/img/field-guides/town/river-400.webp":"assets/img/field-guides/town/river-800.webp","assets/img/field-guides/town/ruby-scarf-400.webp":"assets/img/field-guides/town/ruby-scarf-800.webp","assets/img/field-guides/town/ruby-wave-400.webp":"assets/img/field-guides/town/ruby-wave-800.webp","assets/img/field-guides/town/scarf-400.webp":"assets/img/field-guides/town/scarf-800.webp","assets/img/field-guides/town/school-400.webp":"assets/img/field-guides/town/school-800.webp","assets/img/field-guides/town/shops-400.webp":"assets/img/field-guides/town/shops-800.webp","assets/img/field-guides/town/sports-centre-400.webp":"assets/img/field-guides/town/sports-centre-800.webp","assets/img/field-guides/town/toy-shop-400.webp":"assets/img/field-guides/town/toy-shop-800.webp","assets/img/field-guides/town/traffic-lights-400.webp":"assets/img/field-guides/town/traffic-lights-800.webp","assets/img/field-guides/town/village-400.webp":"assets/img/field-guides/town/village-800.webp","assets/img/field-guides/weekend/emma-cant-play-the-drums-400.webp":"assets/img/field-guides/weekend/emma-cant-play-the-drums-800.webp","assets/img/field-guides/weekend/emma-dont-play-computer-games-400.webp":"assets/img/field-guides/weekend/emma-dont-play-computer-games-800.webp","assets/img/field-guides/weekend/emma-fly-a-kite-400.webp":"assets/img/field-guides/weekend/emma-fly-a-kite-800.webp","assets/img/field-guides/weekend/emma-help-oscar-jump-400.webp":"assets/img/field-guides/weekend/emma-help-oscar-jump-800.webp","assets/img/field-guides/weekend/emma-jump-high-400.webp":"assets/img/field-guides/weekend/emma-jump-high-800.webp","assets/img/field-guides/weekend/emma-listen-to-music-400.webp":"assets/img/field-guides/weekend/emma-listen-to-music-800.webp","assets/img/field-guides/weekend/emma-phone-call-400.webp":"assets/img/field-guides/weekend/emma-phone-call-800.webp","assets/img/field-guides/weekend/emma-play-catch-400.webp":"assets/img/field-guides/weekend/emma-play-catch-800.webp","assets/img/field-guides/weekend/emma-play-tennis-400.webp":"assets/img/field-guides/weekend/emma-play-tennis-800.webp","assets/img/field-guides/weekend/emma-read-comics-400.webp":"assets/img/field-guides/weekend/emma-read-comics-800.webp","assets/img/field-guides/weekend/emma-ruby-oscar-talk-to-friends-400.webp":"assets/img/field-guides/weekend/emma-ruby-oscar-talk-to-friends-800.webp","assets/img/field-guides/weekend/fly-a-kite-400.webp":"assets/img/field-guides/weekend/fly-a-kite-800.webp","assets/img/field-guides/weekend/have-a-picnic-400.webp":"assets/img/field-guides/weekend/have-a-picnic-800.webp","assets/img/field-guides/weekend/james-cant-play-the-guitar-400.webp":"assets/img/field-guides/weekend/james-cant-play-the-guitar-800.webp","assets/img/field-guides/weekend/james-emma-play-chess-400.webp":"assets/img/field-guides/weekend/james-emma-play-chess-800.webp","assets/img/field-guides/weekend/james-emma-swap-cards-400.webp":"assets/img/field-guides/weekend/james-emma-swap-cards-800.webp","assets/img/field-guides/weekend/james-have-a-picnic-400.webp":"assets/img/field-guides/weekend/james-have-a-picnic-800.webp","assets/img/field-guides/weekend/james-play-computer-games-400.webp":"assets/img/field-guides/weekend/james-play-computer-games-800.webp","assets/img/field-guides/weekend/james-play-football-400.webp":"assets/img/field-guides/weekend/james-play-football-800.webp","assets/img/field-guides/weekend/james-play-tennis-400.webp":"assets/img/field-guides/weekend/james-play-tennis-800.webp","assets/img/field-guides/weekend/james-play-the-drums-400.webp":"assets/img/field-guides/weekend/james-play-the-drums-800.webp","assets/img/field-guides/weekend/james-ride-a-bike-400.webp":"assets/img/field-guides/weekend/james-ride-a-bike-800.webp","assets/img/field-guides/weekend/jump-high-400.webp":"assets/img/field-guides/weekend/jump-high-800.webp","assets/img/field-guides/weekend/listen-to-music-400.webp":"assets/img/field-guides/weekend/listen-to-music-800.webp","assets/img/field-guides/weekend/oscar-cant-jump-high-400.webp":"assets/img/field-guides/weekend/oscar-cant-jump-high-800.webp","assets/img/field-guides/weekend/oscar-cant-skateboard-400.webp":"assets/img/field-guides/weekend/oscar-cant-skateboard-800.webp","assets/img/field-guides/weekend/oscar-happy-skateboard-400.webp":"assets/img/field-guides/weekend/oscar-happy-skateboard-800.webp","assets/img/field-guides/weekend/oscar-new-skateboard-400.webp":"assets/img/field-guides/weekend/oscar-new-skateboard-800.webp","assets/img/field-guides/weekend/oscar-paint-400.webp":"assets/img/field-guides/weekend/oscar-paint-800.webp","assets/img/field-guides/weekend/oscar-play-the-piano-400.webp":"assets/img/field-guides/weekend/oscar-play-the-piano-800.webp","assets/img/field-guides/weekend/oscar-take-photos-400.webp":"assets/img/field-guides/weekend/oscar-take-photos-800.webp","assets/img/field-guides/weekend/paint-400.webp":"assets/img/field-guides/weekend/paint-800.webp","assets/img/field-guides/weekend/play-basketball-400.webp":"assets/img/field-guides/weekend/play-basketball-800.webp","assets/img/field-guides/weekend/play-catch-400.webp":"assets/img/field-guides/weekend/play-catch-800.webp","assets/img/field-guides/weekend/play-chess-400.webp":"assets/img/field-guides/weekend/play-chess-800.webp","assets/img/field-guides/weekend/play-computer-games-400.webp":"assets/img/field-guides/weekend/play-computer-games-800.webp","assets/img/field-guides/weekend/play-football-400.webp":"assets/img/field-guides/weekend/play-football-800.webp","assets/img/field-guides/weekend/play-tennis-400.webp":"assets/img/field-guides/weekend/play-tennis-800.webp","assets/img/field-guides/weekend/play-the-drums-400.webp":"assets/img/field-guides/weekend/play-the-drums-800.webp","assets/img/field-guides/weekend/play-the-guitar-400.webp":"assets/img/field-guides/weekend/play-the-guitar-800.webp","assets/img/field-guides/weekend/play-the-piano-400.webp":"assets/img/field-guides/weekend/play-the-piano-800.webp","assets/img/field-guides/weekend/read-comics-400.webp":"assets/img/field-guides/weekend/read-comics-800.webp","assets/img/field-guides/weekend/ride-a-bike-400.webp":"assets/img/field-guides/weekend/ride-a-bike-800.webp","assets/img/field-guides/weekend/ruby-cant-catch-400.webp":"assets/img/field-guides/weekend/ruby-cant-catch-800.webp","assets/img/field-guides/weekend/ruby-cant-play-the-piano-400.webp":"assets/img/field-guides/weekend/ruby-cant-play-the-piano-800.webp","assets/img/field-guides/weekend/ruby-play-basketball-400.webp":"assets/img/field-guides/weekend/ruby-play-basketball-800.webp","assets/img/field-guides/weekend/ruby-play-the-guitar-400.webp":"assets/img/field-guides/weekend/ruby-play-the-guitar-800.webp","assets/img/field-guides/weekend/ruby-skateboard-400.webp":"assets/img/field-guides/weekend/ruby-skateboard-800.webp","assets/img/field-guides/weekend/skateboard-400.webp":"assets/img/field-guides/weekend/skateboard-800.webp","assets/img/field-guides/weekend/swap-cards-400.webp":"assets/img/field-guides/weekend/swap-cards-800.webp","assets/img/field-guides/weekend/take-photos-400.webp":"assets/img/field-guides/weekend/take-photos-800.webp","assets/img/field-guides/weekend/talk-to-friends-400.webp":"assets/img/field-guides/weekend/talk-to-friends-800.webp","assets/img/field-guides/zoo/dolphin-400.webp":"assets/img/field-guides/zoo/dolphin-800.webp","assets/img/field-guides/zoo/gorilla-400.webp":"assets/img/field-guides/zoo/gorilla-800.webp","assets/img/field-guides/zoo/hippo-400.webp":"assets/img/field-guides/zoo/hippo-800.webp","assets/img/field-guides/zoo/panda-400.webp":"assets/img/field-guides/zoo/panda-800.webp","assets/img/field-guides/zoo/parrot-400.webp":"assets/img/field-guides/zoo/parrot-800.webp","assets/img/field-guides/zoo/sea-turtle-400.webp":"assets/img/field-guides/zoo/sea-turtle-800.webp","assets/img/field-guides/zoo/seal-400.webp":"assets/img/field-guides/zoo/seal-800.webp","assets/img/field-guides/zoo/tiger-400.webp":"assets/img/field-guides/zoo/tiger-800.webp","assets/img/field-guides/zoo/tortoise-400.webp":"assets/img/field-guides/zoo/tortoise-800.webp","assets/img/field-guides/zoo/whale-400.webp":"assets/img/field-guides/zoo/whale-800.webp","assets/img/grammar/curs-3/unit-3/offer-melon-no-400.webp":"assets/img/grammar/curs-3/unit-3/offer-melon-no-800.webp","assets/img/grammar/curs-3/unit-3/offer-sandwiches-yes-400.webp":"assets/img/grammar/curs-3/unit-3/offer-sandwiches-yes-800.webp","assets/img/grammar/curs-3/unit-3/offer-spinach-no-400.webp":"assets/img/grammar/curs-3/unit-3/offer-spinach-no-800.webp","assets/img/grammar/curs-3/unit-3/offer-trifle-yes-400.webp":"assets/img/grammar/curs-3/unit-3/offer-trifle-yes-800.webp","assets/img/grammar/curs-3/unit-3/oscar-likes-sandwiches-400.webp":"assets/img/grammar/curs-3/unit-3/oscar-likes-sandwiches-800.webp","assets/img/grammar/curs-3/unit-3/oscar-likes-spinach-400.webp":"assets/img/grammar/curs-3/unit-3/oscar-likes-spinach-800.webp","assets/img/grammar/curs-3/unit-3/oscar-no-lettuce-400.webp":"assets/img/grammar/curs-3/unit-3/oscar-no-lettuce-800.webp","assets/img/grammar/curs-3/unit-3/oscar-no-mayonnaise-400.webp":"assets/img/grammar/curs-3/unit-3/oscar-no-mayonnaise-800.webp","assets/img/grammar/curs-3/unit-3/ruby-likes-chicken-400.webp":"assets/img/grammar/curs-3/unit-3/ruby-likes-chicken-800.webp","assets/img/grammar/curs-3/unit-3/ruby-likes-mayonnaise-400.webp":"assets/img/grammar/curs-3/unit-3/ruby-likes-mayonnaise-800.webp","assets/img/grammar/curs-3/unit-3/ruby-no-ketchup-400.webp":"assets/img/grammar/curs-3/unit-3/ruby-no-ketchup-800.webp","assets/img/grammar/curs-3/unit-3/ruby-no-spinach-400.webp":"assets/img/grammar/curs-3/unit-3/ruby-no-spinach-800.webp","assets/img/grammar/u3-pizzas/pizza-cheese-400.webp":"assets/img/grammar/u3-pizzas/pizza-cheese-800.webp","assets/img/grammar/u3-pizzas/pizza-olives-peppers-400.webp":"assets/img/grammar/u3-pizzas/pizza-olives-peppers-800.webp","assets/img/grammar/u3-pizzas/pizza-olives-tomatoes-400.webp":"assets/img/grammar/u3-pizzas/pizza-olives-tomatoes-800.webp","assets/img/grammar/u3-pizzas/pizza-peppers-sweetcorn-400.webp":"assets/img/grammar/u3-pizzas/pizza-peppers-sweetcorn-800.webp","assets/img/grammar/u3-pizzas/pizza-pineapple-400.webp":"assets/img/grammar/u3-pizzas/pizza-pineapple-800.webp","assets/img/grammar/u3-pizzas/pizza-tuna-onions-400.webp":"assets/img/grammar/u3-pizzas/pizza-tuna-onions-800.webp","assets/img/grammar/what-are-they-like/big-small-whales-seals-800.webp":"assets/img/grammar/what-are-they-like/big-small-whales-seals-1600.webp","assets/img/grammar/what-are-they-like/dangerous-tigers-800.webp":"assets/img/grammar/what-are-they-like/dangerous-tigers-1600.webp","assets/img/grammar/what-are-they-like/lively-gorillas-800.webp":"assets/img/grammar/what-are-they-like/lively-gorillas-1600.webp","assets/img/header/paisatge-capcalera-1086.webp":"assets/img/header/paisatge-capcalera-2172.webp","assets/img/maps/cooking-742.webp":"assets/img/maps/cooking-1484.webp","assets/img/maps/park-742.webp":"assets/img/maps/park-1484.webp","assets/img/maps/pebble-bay-742.webp":"assets/img/maps/pebble-bay-1484.webp","assets/img/maps/school-742.webp":"assets/img/maps/school-1484.webp","assets/img/maps/school-v2-742.webp":"assets/img/maps/school-v2-1484.webp","assets/img/maps/school-v3-742.webp":"assets/img/maps/school-v3-1484.webp","assets/img/maps/theatre-742.webp":"assets/img/maps/theatre-1484.webp","assets/img/maps/zoo-vocabulary-742.webp":"assets/img/maps/zoo-vocabulary-1484.webp","assets/img/personatges/3r/emma-ref-700.webp":"assets/img/personatges/3r/emma-ref-1400.webp","assets/img/personatges/3r/james-ref-700.webp":"assets/img/personatges/3r/james-ref-1400.webp","assets/img/personatges/3r/pix-anima-400.webp":"assets/img/personatges/3r/pix-anima-800.webp","assets/img/personatges/3r/pix-celebra-400.webp":"assets/img/personatges/3r/pix-celebra-800.webp","assets/img/personatges/3r/pix-content-400.webp":"assets/img/personatges/3r/pix-content-800.webp","assets/img/personatges/3r/pix-explica-400.webp":"assets/img/personatges/3r/pix-explica-800.webp","assets/img/personatges/3r/pix-pensa-400.webp":"assets/img/personatges/3r/pix-pensa-800.webp","assets/img/personatges/3r/pix-torna-400.webp":"assets/img/personatges/3r/pix-torna-800.webp","assets/img/safari/kitchen-panorama-836.webp":"assets/img/safari/kitchen-panorama-1672.webp","assets/img/safari/market-panorama-836.webp":"assets/img/safari/market-panorama-1672.webp","assets/img/safari/school-panorama-836.webp":"assets/img/safari/school-panorama-1672.webp","assets/img/safari/zoo-panorama-836.webp":"assets/img/safari/zoo-panorama-1672.webp","assets/img/sections/curs-3/unit-1/grammar-724.webp":"assets/img/sections/curs-3/unit-1/grammar-1448.webp","assets/img/sections/curs-3/unit-1/listening-724.webp":"assets/img/sections/curs-3/unit-1/listening-1448.webp","assets/img/sections/curs-3/unit-1/mix-724.webp":"assets/img/sections/curs-3/unit-1/mix-1448.webp","assets/img/sections/curs-3/unit-1/reading-724.webp":"assets/img/sections/curs-3/unit-1/reading-1448.webp","assets/img/sections/curs-3/unit-1/vocabulary-724.webp":"assets/img/sections/curs-3/unit-1/vocabulary-1448.webp","assets/img/sections/curs-3/unit-2/grammar-724.webp":"assets/img/sections/curs-3/unit-2/grammar-1448.webp","assets/img/sections/curs-3/unit-2/listening-724.webp":"assets/img/sections/curs-3/unit-2/listening-1448.webp","assets/img/sections/curs-3/unit-2/reading-724.webp":"assets/img/sections/curs-3/unit-2/reading-1448.webp","assets/img/sections/curs-3/unit-2/vocabulary-724.webp":"assets/img/sections/curs-3/unit-2/vocabulary-1448.webp","assets/img/sections/curs-3/unit-3/grammar-724.webp":"assets/img/sections/curs-3/unit-3/grammar-1448.webp","assets/img/sections/curs-3/unit-3/listening-724.webp":"assets/img/sections/curs-3/unit-3/listening-1448.webp","assets/img/sections/curs-3/unit-3/reading-724.webp":"assets/img/sections/curs-3/unit-3/reading-1448.webp","assets/img/sections/curs-3/unit-3/vocabulary-724.webp":"assets/img/sections/curs-3/unit-3/vocabulary-1448.webp","assets/img/sections/curs-3/unit-4/grammar-724.webp":"assets/img/sections/curs-3/unit-4/grammar-1448.webp","assets/img/sections/curs-3/unit-4/listening-724.webp":"assets/img/sections/curs-3/unit-4/listening-1448.webp","assets/img/sections/curs-3/unit-4/reading-724.webp":"assets/img/sections/curs-3/unit-4/reading-1448.webp","assets/img/sections/curs-3/unit-4/vocabulary-724.webp":"assets/img/sections/curs-3/unit-4/vocabulary-1448.webp","assets/img/sections/curs-3/unit-5/grammar-724.webp":"assets/img/sections/curs-3/unit-5/grammar-1448.webp","assets/img/sections/curs-3/unit-5/listening-724.webp":"assets/img/sections/curs-3/unit-5/listening-1448.webp","assets/img/sections/curs-3/unit-5/reading-724.webp":"assets/img/sections/curs-3/unit-5/reading-1448.webp","assets/img/sections/curs-3/unit-5/vocabulary-724.webp":"assets/img/sections/curs-3/unit-5/vocabulary-1448.webp","assets/img/sections/curs-3/unit-6/grammar-724.webp":"assets/img/sections/curs-3/unit-6/grammar-1448.webp","assets/img/sections/curs-3/unit-6/listening-724.webp":"assets/img/sections/curs-3/unit-6/listening-1448.webp","assets/img/sections/curs-3/unit-6/reading-724.webp":"assets/img/sections/curs-3/unit-6/reading-1448.webp","assets/img/sections/curs-3/unit-6/vocabulary-724.webp":"assets/img/sections/curs-3/unit-6/vocabulary-1448.webp","assets/img/skills/curs-3/unit-2/arrivals-800.webp":"assets/img/skills/curs-3/unit-2/arrivals-1600.webp","assets/img/skills/curs-3/unit-2/bell-1-800.webp":"assets/img/skills/curs-3/unit-2/bell-1-1600.webp","assets/img/skills/curs-3/unit-2/bell-2-800.webp":"assets/img/skills/curs-3/unit-2/bell-2-1600.webp","assets/img/skills/curs-3/unit-2/bell-3-800.webp":"assets/img/skills/curs-3/unit-2/bell-3-1600.webp","assets/img/skills/curs-3/unit-2/bell-4-800.webp":"assets/img/skills/curs-3/unit-2/bell-4-1600.webp","assets/img/skills/curs-3/unit-2/getting-bike-800.webp":"assets/img/skills/curs-3/unit-2/getting-bike-1600.webp","assets/img/skills/curs-3/unit-2/getting-bus-800.webp":"assets/img/skills/curs-3/unit-2/getting-bus-1600.webp","assets/img/skills/curs-3/unit-2/getting-scooter-800.webp":"assets/img/skills/curs-3/unit-2/getting-scooter-1600.webp","assets/img/skills/curs-3/unit-2/getting-walk-800.webp":"assets/img/skills/curs-3/unit-2/getting-walk-1600.webp","assets/img/skills/curs-3/unit-2/time-art-400.webp":"assets/img/skills/curs-3/unit-2/time-art-800.webp","assets/img/skills/curs-3/unit-2/time-english-400.webp":"assets/img/skills/curs-3/unit-2/time-english-800.webp","assets/img/skills/curs-3/unit-2/time-history-400.webp":"assets/img/skills/curs-3/unit-2/time-history-800.webp","assets/img/skills/curs-3/unit-2/time-lunch-400.webp":"assets/img/skills/curs-3/unit-2/time-lunch-800.webp","assets/img/skills/curs-3/unit-2/time-maths-400.webp":"assets/img/skills/curs-3/unit-2/time-maths-800.webp","assets/img/skills/curs-3/unit-2/time-music-400.webp":"assets/img/skills/curs-3/unit-2/time-music-800.webp","assets/img/skills/curs-3/unit-2/time-pe-400.webp":"assets/img/skills/curs-3/unit-2/time-pe-800.webp","assets/img/skills/curs-3/unit-2/time-science-400.webp":"assets/img/skills/curs-3/unit-2/time-science-800.webp","assets/img/skills/curs-3/unit-3/lunch-800.webp":"assets/img/skills/curs-3/unit-3/lunch-1600.webp","assets/img/skills/curs-3/unit-3/pizza/bowl-cheese-400.webp":"assets/img/skills/curs-3/unit-3/pizza/bowl-cheese-800.webp","assets/img/skills/curs-3/unit-3/pizza/bowl-olives-400.webp":"assets/img/skills/curs-3/unit-3/pizza/bowl-olives-800.webp","assets/img/skills/curs-3/unit-3/pizza/bowl-onions-400.webp":"assets/img/skills/curs-3/unit-3/pizza/bowl-onions-800.webp","assets/img/skills/curs-3/unit-3/pizza/bowl-peppers-400.webp":"assets/img/skills/curs-3/unit-3/pizza/bowl-peppers-800.webp","assets/img/skills/curs-3/unit-3/pizza/bowl-pineapple-400.webp":"assets/img/skills/curs-3/unit-3/pizza/bowl-pineapple-800.webp","assets/img/skills/curs-3/unit-3/pizza/bowl-sweetcorn-400.webp":"assets/img/skills/curs-3/unit-3/pizza/bowl-sweetcorn-800.webp","assets/img/skills/curs-3/unit-3/pizza/bowl-tomatoes-400.webp":"assets/img/skills/curs-3/unit-3/pizza/bowl-tomatoes-800.webp","assets/img/skills/curs-3/unit-3/pizza/bowl-tuna-400.webp":"assets/img/skills/curs-3/unit-3/pizza/bowl-tuna-800.webp","assets/img/skills/curs-3/unit-3/pizza/pizza-base-400.webp":"assets/img/skills/curs-3/unit-3/pizza/pizza-base-800.webp","assets/img/skills/curs-3/unit-3/pizza/topping-cheese-400.webp":"assets/img/skills/curs-3/unit-3/pizza/topping-cheese-800.webp","assets/img/skills/curs-3/unit-3/pizza/topping-olives-400.webp":"assets/img/skills/curs-3/unit-3/pizza/topping-olives-800.webp","assets/img/skills/curs-3/unit-3/pizza/topping-onions-400.webp":"assets/img/skills/curs-3/unit-3/pizza/topping-onions-800.webp","assets/img/skills/curs-3/unit-3/pizza/topping-peppers-400.webp":"assets/img/skills/curs-3/unit-3/pizza/topping-peppers-800.webp","assets/img/skills/curs-3/unit-3/pizza/topping-pineapple-400.webp":"assets/img/skills/curs-3/unit-3/pizza/topping-pineapple-800.webp","assets/img/skills/curs-3/unit-3/pizza/topping-sweetcorn-400.webp":"assets/img/skills/curs-3/unit-3/pizza/topping-sweetcorn-800.webp","assets/img/skills/curs-3/unit-3/pizza/topping-tomatoes-400.webp":"assets/img/skills/curs-3/unit-3/pizza/topping-tomatoes-800.webp","assets/img/skills/curs-3/unit-3/pizza/topping-tuna-400.webp":"assets/img/skills/curs-3/unit-3/pizza/topping-tuna-800.webp","assets/img/skills/curs-3/unit-3/sort-stalls-836.webp":"assets/img/skills/curs-3/unit-3/sort-stalls-1672.webp","assets/img/skills/curs-3/unit-3/tuna-1-800.webp":"assets/img/skills/curs-3/unit-3/tuna-1-1600.webp","assets/img/skills/curs-3/unit-3/tuna-2-800.webp":"assets/img/skills/curs-3/unit-3/tuna-2-1600.webp","assets/img/skills/curs-3/unit-3/tuna-3-800.webp":"assets/img/skills/curs-3/unit-3/tuna-3-1600.webp","assets/img/skills/curs-3/unit-3/tuna-4-800.webp":"assets/img/skills/curs-3/unit-3/tuna-4-1600.webp","assets/img/skills/curs-3/unit-4/cb-1-724.webp":"assets/img/skills/curs-3/unit-4/cb-1-1448.webp","assets/img/skills/curs-3/unit-4/cb-2-724.webp":"assets/img/skills/curs-3/unit-4/cb-2-1448.webp","assets/img/skills/curs-3/unit-4/cb-3-724.webp":"assets/img/skills/curs-3/unit-4/cb-3-1448.webp","assets/img/skills/curs-3/unit-4/cb-4-724.webp":"assets/img/skills/curs-3/unit-4/cb-4-1448.webp","assets/img/skills/curs-3/unit-4/kc-bike-836.webp":"assets/img/skills/curs-3/unit-4/kc-bike-1672.webp","assets/img/skills/curs-3/unit-4/kc-comics-836.webp":"assets/img/skills/curs-3/unit-4/kc-comics-1672.webp","assets/img/skills/curs-3/unit-4/kc-football-836.webp":"assets/img/skills/curs-3/unit-4/kc-football-1672.webp","assets/img/skills/curs-3/unit-4/kc-games-836.webp":"assets/img/skills/curs-3/unit-4/kc-games-1672.webp","assets/img/skills/curs-3/unit-4/kc-kite-836.webp":"assets/img/skills/curs-3/unit-4/kc-kite-1672.webp","assets/img/skills/curs-3/unit-4/kc-music-836.webp":"assets/img/skills/curs-3/unit-4/kc-music-1672.webp","assets/img/skills/curs-3/unit-4/kc-piano-836.webp":"assets/img/skills/curs-3/unit-4/kc-piano-1672.webp","assets/img/skills/curs-3/unit-4/kc-picnic-836.webp":"assets/img/skills/curs-3/unit-4/kc-picnic-1672.webp","assets/img/skills/curs-3/unit-4/ms-floor-836.webp":"assets/img/skills/curs-3/unit-4/ms-floor-1672.webp","assets/img/skills/curs-3/unit-4/pb-room-836.webp":"assets/img/skills/curs-3/unit-4/pb-room-1672.webp","assets/img/skills/curs-3/unit-5/cb-1-724.webp":"assets/img/skills/curs-3/unit-5/cb-1-1448.webp","assets/img/skills/curs-3/unit-5/cb-2-724.webp":"assets/img/skills/curs-3/unit-5/cb-2-1448.webp","assets/img/skills/curs-3/unit-5/cb-3-724.webp":"assets/img/skills/curs-3/unit-5/cb-3-1448.webp","assets/img/skills/curs-3/unit-5/cb-4-724.webp":"assets/img/skills/curs-3/unit-5/cb-4-1448.webp","assets/img/skills/curs-3/unit-5/cr-room-836.webp":"assets/img/skills/curs-3/unit-5/cr-room-1672.webp","assets/img/skills/curs-3/unit-5/da-mirror-836.webp":"assets/img/skills/curs-3/unit-5/da-mirror-1672.webp","assets/img/skills/curs-3/unit-5/gt-park-836.webp":"assets/img/skills/curs-3/unit-5/gt-park-1672.webp","assets/img/skills/curs-3/unit-5/wi-stage-836.webp":"assets/img/skills/curs-3/unit-5/wi-stage-1672.webp","assets/img/skills/curs-3/unit-6/bld/bus-stop-400.webp":"assets/img/skills/curs-3/unit-6/bld/bus-stop-800.webp","assets/img/skills/curs-3/unit-6/bld/cafe-400.webp":"assets/img/skills/curs-3/unit-6/bld/cafe-800.webp","assets/img/skills/curs-3/unit-6/bld/cinema-400.webp":"assets/img/skills/curs-3/unit-6/bld/cinema-800.webp","assets/img/skills/curs-3/unit-6/bld/library-400.webp":"assets/img/skills/curs-3/unit-6/bld/library-800.webp","assets/img/skills/curs-3/unit-6/bld/park-400.webp":"assets/img/skills/curs-3/unit-6/bld/park-800.webp","assets/img/skills/curs-3/unit-6/bld/police-station-400.webp":"assets/img/skills/curs-3/unit-6/bld/police-station-800.webp","assets/img/skills/curs-3/unit-6/bld/shops-400.webp":"assets/img/skills/curs-3/unit-6/bld/shops-800.webp","assets/img/skills/curs-3/unit-6/bld/sports-centre-400.webp":"assets/img/skills/curs-3/unit-6/bld/sports-centre-800.webp","assets/img/skills/curs-3/unit-6/bs-street-836.webp":"assets/img/skills/curs-3/unit-6/bs-street-1672.webp","assets/img/skills/curs-3/unit-6/db-room-836.webp":"assets/img/skills/curs-3/unit-6/db-room-1672.webp","assets/img/skills/curs-3/unit-6/tb-plan-836.webp":"assets/img/skills/curs-3/unit-6/tb-plan-1672.webp","assets/img/skills/curs-3/unit-6/town-scene-836.webp":"assets/img/skills/curs-3/unit-6/town-scene-1672.webp","assets/img/units/curs-3/starter-all-about-me-540.webp":"assets/img/units/curs-3/starter-all-about-me-1086.webp","assets/img/units/curs-3/unit-1-i-like-animals-540.webp":"assets/img/units/curs-3/unit-1-i-like-animals-1086.webp","assets/img/units/curs-3/unit-2-my-school-day-540.webp":"assets/img/units/curs-3/unit-2-my-school-day-1086.webp","assets/img/units/curs-3/unit-3-i-like-cooking-540.webp":"assets/img/units/curs-3/unit-3-i-like-cooking-1086.webp","assets/img/units/curs-3/unit-4-weekend-fun-540.webp":"assets/img/units/curs-3/unit-4-weekend-fun-1086.webp","assets/img/units/curs-3/unit-5-showtime-540.webp":"assets/img/units/curs-3/unit-5-showtime-1086.webp","assets/img/units/curs-3/unit-6-pebble-bay-540.webp":"assets/img/units/curs-3/unit-6-pebble-bay-1086.webp","assets/img/units/curs-4/starter-all-about-my-birthday-540.webp":"assets/img/units/curs-4/starter-all-about-my-birthday-1086.webp","assets/img/units/curs-4/unit-1-i-am-helping-mum-540.webp":"assets/img/units/curs-4/unit-1-i-am-helping-mum-1086.webp","assets/img/units/curs-4/unit-2-my-day-540.webp":"assets/img/units/curs-4/unit-2-my-day-1086.webp","assets/img/units/curs-5/unit-1-my-activities-party-540.webp":"assets/img/units/curs-5/unit-1-my-activities-party-1086.webp","assets/img/units/curs-5/unit-2-at-the-safari-park-540.webp":"assets/img/units/curs-5/unit-2-at-the-safari-park-1086.webp","assets/img/units/curs-6/starter-all-about-me-and-my-family-540.webp":"assets/img/units/curs-6/starter-all-about-me-and-my-family-1086.webp","assets/img/units/curs-6/unit-1-chatting-with-my-friends-540.webp":"assets/img/units/curs-6/unit-1-chatting-with-my-friends-1086.webp","assets/img/units/curs-6/unit-2-in-the-countryside-540.webp":"assets/img/units/curs-6/unit-2-in-the-countryside-1086.webp"};</script>
+    <script>window.PA_BIG = {"assets/img/express/zoo-rail-board-836.webp":"assets/img/express/zoo-rail-board-1672.webp","assets/img/field-guides/animal-actions/drink-400.webp":"assets/img/field-guides/animal-actions/drink-800.webp","assets/img/field-guides/animal-actions/eat-400.webp":"assets/img/field-guides/animal-actions/eat-800.webp","assets/img/field-guides/animal-actions/fight-400.webp":"assets/img/field-guides/animal-actions/fight-800.webp","assets/img/field-guides/animal-actions/live-400.webp":"assets/img/field-guides/animal-actions/live-800.webp","assets/img/field-guides/animal-actions/play-400.webp":"assets/img/field-guides/animal-actions/play-800.webp","assets/img/field-guides/animal-actions/seals-eat-fish-400.webp":"assets/img/field-guides/animal-actions/seals-eat-fish-800.webp","assets/img/field-guides/animal-actions/sleep-400.webp":"assets/img/field-guides/animal-actions/sleep-800.webp","assets/img/field-guides/animal-actions/tortoises-eat-grass-400.webp":"assets/img/field-guides/animal-actions/tortoises-eat-grass-800.webp","assets/img/field-guides/animal-actions/walk-400.webp":"assets/img/field-guides/animal-actions/walk-800.webp","assets/img/field-guides/food/apples-400.webp":"assets/img/field-guides/food/apples-800.webp","assets/img/field-guides/food/bananas-400.webp":"assets/img/field-guides/food/bananas-800.webp","assets/img/field-guides/food/cheese-400.webp":"assets/img/field-guides/food/cheese-800.webp","assets/img/field-guides/food/cherries-400.webp":"assets/img/field-guides/food/cherries-800.webp","assets/img/field-guides/food/chicken-400.webp":"assets/img/field-guides/food/chicken-800.webp","assets/img/field-guides/food/ketchup-400.webp":"assets/img/field-guides/food/ketchup-800.webp","assets/img/field-guides/food/lettuce-400.webp":"assets/img/field-guides/food/lettuce-800.webp","assets/img/field-guides/food/mango-400.webp":"assets/img/field-guides/food/mango-800.webp","assets/img/field-guides/food/mayonnaise-400.webp":"assets/img/field-guides/food/mayonnaise-800.webp","assets/img/field-guides/food/melon-400.webp":"assets/img/field-guides/food/melon-800.webp","assets/img/field-guides/food/olives-400.webp":"assets/img/field-guides/food/olives-800.webp","assets/img/field-guides/food/onions-400.webp":"assets/img/field-guides/food/onions-800.webp","assets/img/field-guides/food/peppers-400.webp":"assets/img/field-guides/food/peppers-800.webp","assets/img/field-guides/food/pineapple-400.webp":"assets/img/field-guides/food/pineapple-800.webp","assets/img/field-guides/food/pizza-400.webp":"assets/img/field-guides/food/pizza-800.webp","assets/img/field-guides/food/sandwiches-400.webp":"assets/img/field-guides/food/sandwiches-800.webp","assets/img/field-guides/food/spinach-400.webp":"assets/img/field-guides/food/spinach-800.webp","assets/img/field-guides/food/strawberries-400.webp":"assets/img/field-guides/food/strawberries-800.webp","assets/img/field-guides/food/sweetcorn-400.webp":"assets/img/field-guides/food/sweetcorn-800.webp","assets/img/field-guides/food/tomatoes-400.webp":"assets/img/field-guides/food/tomatoes-800.webp","assets/img/field-guides/food/trifle-400.webp":"assets/img/field-guides/food/trifle-800.webp","assets/img/field-guides/food/tuna-400.webp":"assets/img/field-guides/food/tuna-800.webp","assets/img/field-guides/school/art-400.webp":"assets/img/field-guides/school/art-800.webp","assets/img/field-guides/school/bell-400.webp":"assets/img/field-guides/school/bell-800.webp","assets/img/field-guides/school/bike-400.webp":"assets/img/field-guides/school/bike-800.webp","assets/img/field-guides/school/bridge-400.webp":"assets/img/field-guides/school/bridge-800.webp","assets/img/field-guides/school/bus-400.webp":"assets/img/field-guides/school/bus-800.webp","assets/img/field-guides/school/clock-400.webp":"assets/img/field-guides/school/clock-800.webp","assets/img/field-guides/school/desk-400.webp":"assets/img/field-guides/school/desk-800.webp","assets/img/field-guides/school/dictionary-400.webp":"assets/img/field-guides/school/dictionary-800.webp","assets/img/field-guides/school/english-400.webp":"assets/img/field-guides/school/english-800.webp","assets/img/field-guides/school/headphones-400.webp":"assets/img/field-guides/school/headphones-800.webp","assets/img/field-guides/school/history-400.webp":"assets/img/field-guides/school/history-800.webp","assets/img/field-guides/school/lunch-400.webp":"assets/img/field-guides/school/lunch-800.webp","assets/img/field-guides/school/lunchbox-400.webp":"assets/img/field-guides/school/lunchbox-800.webp","assets/img/field-guides/school/maths-400.webp":"assets/img/field-guides/school/maths-800.webp","assets/img/field-guides/school/mountains-400.webp":"assets/img/field-guides/school/mountains-800.webp","assets/img/field-guides/school/music-400.webp":"assets/img/field-guides/school/music-800.webp","assets/img/field-guides/school/oscar-bus-400.webp":"assets/img/field-guides/school/oscar-bus-800.webp","assets/img/field-guides/school/oscar-city-400.webp":"assets/img/field-guides/school/oscar-city-800.webp","assets/img/field-guides/school/oscar-english-400.webp":"assets/img/field-guides/school/oscar-english-800.webp","assets/img/field-guides/school/oscar-football-400.webp":"assets/img/field-guides/school/oscar-football-800.webp","assets/img/field-guides/school/oscar-no-maths-400.webp":"assets/img/field-guides/school/oscar-no-maths-800.webp","assets/img/field-guides/school/pe-400.webp":"assets/img/field-guides/school/pe-800.webp","assets/img/field-guides/school/pen-400.webp":"assets/img/field-guides/school/pen-800.webp","assets/img/field-guides/school/pencil-case-400.webp":"assets/img/field-guides/school/pencil-case-800.webp","assets/img/field-guides/school/river-400.webp":"assets/img/field-guides/school/river-800.webp","assets/img/field-guides/school/rope-400.webp":"assets/img/field-guides/school/rope-800.webp","assets/img/field-guides/school/ruby-bridge-400.webp":"assets/img/field-guides/school/ruby-bridge-800.webp","assets/img/field-guides/school/ruby-maths-400.webp":"assets/img/field-guides/school/ruby-maths-800.webp","assets/img/field-guides/school/ruby-no-english-400.webp":"assets/img/field-guides/school/ruby-no-english-800.webp","assets/img/field-guides/school/ruby-scooter-400.webp":"assets/img/field-guides/school/ruby-scooter-800.webp","assets/img/field-guides/school/ruby-village-400.webp":"assets/img/field-guides/school/ruby-village-800.webp","assets/img/field-guides/school/ruler-400.webp":"assets/img/field-guides/school/ruler-800.webp","assets/img/field-guides/school/science-400.webp":"assets/img/field-guides/school/science-800.webp","assets/img/field-guides/school/scooter-400.webp":"assets/img/field-guides/school/scooter-800.webp","assets/img/field-guides/school/village-400.webp":"assets/img/field-guides/school/village-800.webp","assets/img/field-guides/school/walk-400.webp":"assets/img/field-guides/school/walk-800.webp","assets/img/field-guides/showtime/a-beard-400.webp":"assets/img/field-guides/showtime/a-beard-800.webp","assets/img/field-guides/showtime/a-big-nose-400.webp":"assets/img/field-guides/showtime/a-big-nose-800.webp","assets/img/field-guides/showtime/a-cloak-400.webp":"assets/img/field-guides/showtime/a-cloak-800.webp","assets/img/field-guides/showtime/a-mask-400.webp":"assets/img/field-guides/showtime/a-mask-800.webp","assets/img/field-guides/showtime/a-moustache-400.webp":"assets/img/field-guides/showtime/a-moustache-800.webp","assets/img/field-guides/showtime/a-ponytail-400.webp":"assets/img/field-guides/showtime/a-ponytail-800.webp","assets/img/field-guides/showtime/a-wig-400.webp":"assets/img/field-guides/showtime/a-wig-800.webp","assets/img/field-guides/showtime/big-ears-400.webp":"assets/img/field-guides/showtime/big-ears-800.webp","assets/img/field-guides/showtime/big-feet-400.webp":"assets/img/field-guides/showtime/big-feet-800.webp","assets/img/field-guides/showtime/blue-eyes-400.webp":"assets/img/field-guides/showtime/blue-eyes-800.webp","assets/img/field-guides/showtime/curly-hair-400.webp":"assets/img/field-guides/showtime/curly-hair-800.webp","assets/img/field-guides/showtime/drop-litter-400.webp":"assets/img/field-guides/showtime/drop-litter-800.webp","assets/img/field-guides/showtime/emma-glasses-400.webp":"assets/img/field-guides/showtime/emma-glasses-800.webp","assets/img/field-guides/showtime/emma-pick-up-litter-400.webp":"assets/img/field-guides/showtime/emma-pick-up-litter-800.webp","assets/img/field-guides/showtime/emma-pirate-400.webp":"assets/img/field-guides/showtime/emma-pirate-800.webp","assets/img/field-guides/showtime/glasses-400.webp":"assets/img/field-guides/showtime/glasses-800.webp","assets/img/field-guides/showtime/james-plant-trees-400.webp":"assets/img/field-guides/showtime/james-plant-trees-800.webp","assets/img/field-guides/showtime/james-step-on-flowers-400.webp":"assets/img/field-guides/showtime/james-step-on-flowers-800.webp","assets/img/field-guides/showtime/james-wig-400.webp":"assets/img/field-guides/showtime/james-wig-800.webp","assets/img/field-guides/showtime/james-wizard-400.webp":"assets/img/field-guides/showtime/james-wizard-800.webp","assets/img/field-guides/showtime/long-hair-400.webp":"assets/img/field-guides/showtime/long-hair-800.webp","assets/img/field-guides/showtime/oscar-drop-litter-400.webp":"assets/img/field-guides/showtime/oscar-drop-litter-800.webp","assets/img/field-guides/showtime/oscar-giant-400.webp":"assets/img/field-guides/showtime/oscar-giant-800.webp","assets/img/field-guides/showtime/oscar-moustache-400.webp":"assets/img/field-guides/showtime/oscar-moustache-800.webp","assets/img/field-guides/showtime/pick-up-litter-400.webp":"assets/img/field-guides/showtime/pick-up-litter-800.webp","assets/img/field-guides/showtime/pix-waste-water-400.webp":"assets/img/field-guides/showtime/pix-waste-water-800.webp","assets/img/field-guides/showtime/plant-trees-400.webp":"assets/img/field-guides/showtime/plant-trees-800.webp","assets/img/field-guides/showtime/ruby-mask-400.webp":"assets/img/field-guides/showtime/ruby-mask-800.webp","assets/img/field-guides/showtime/ruby-phone-call-400.webp":"assets/img/field-guides/showtime/ruby-phone-call-800.webp","assets/img/field-guides/showtime/ruby-queen-400.webp":"assets/img/field-guides/showtime/ruby-queen-800.webp","assets/img/field-guides/showtime/ruby-save-water-400.webp":"assets/img/field-guides/showtime/ruby-save-water-800.webp","assets/img/field-guides/showtime/save-water-400.webp":"assets/img/field-guides/showtime/save-water-800.webp","assets/img/field-guides/showtime/short-hair-400.webp":"assets/img/field-guides/showtime/short-hair-800.webp","assets/img/field-guides/showtime/step-on-flowers-400.webp":"assets/img/field-guides/showtime/step-on-flowers-800.webp","assets/img/field-guides/showtime/waste-water-400.webp":"assets/img/field-guides/showtime/waste-water-800.webp","assets/img/field-guides/town/baseball-cap-400.webp":"assets/img/field-guides/town/baseball-cap-800.webp","assets/img/field-guides/town/bone-400.webp":"assets/img/field-guides/town/bone-800.webp","assets/img/field-guides/town/bookshop-400.webp":"assets/img/field-guides/town/bookshop-800.webp","assets/img/field-guides/town/bridge-400.webp":"assets/img/field-guides/town/bridge-800.webp","assets/img/field-guides/town/bus-stop-400.webp":"assets/img/field-guides/town/bus-stop-800.webp","assets/img/field-guides/town/cafe-400.webp":"assets/img/field-guides/town/cafe-800.webp","assets/img/field-guides/town/cinema-400.webp":"assets/img/field-guides/town/cinema-800.webp","assets/img/field-guides/town/dog-bone-400.webp":"assets/img/field-guides/town/dog-bone-800.webp","assets/img/field-guides/town/emma-phone-400.webp":"assets/img/field-guides/town/emma-phone-800.webp","assets/img/field-guides/town/farm-400.webp":"assets/img/field-guides/town/farm-800.webp","assets/img/field-guides/town/fire-station-400.webp":"assets/img/field-guides/town/fire-station-800.webp","assets/img/field-guides/town/footprints-400.webp":"assets/img/field-guides/town/footprints-800.webp","assets/img/field-guides/town/james-cap-400.webp":"assets/img/field-guides/town/james-cap-800.webp","assets/img/field-guides/town/james-no-cap-400.webp":"assets/img/field-guides/town/james-no-cap-800.webp","assets/img/field-guides/town/library-400.webp":"assets/img/field-guides/town/library-800.webp","assets/img/field-guides/town/magnifying-glass-400.webp":"assets/img/field-guides/town/magnifying-glass-800.webp","assets/img/field-guides/town/mountains-400.webp":"assets/img/field-guides/town/mountains-800.webp","assets/img/field-guides/town/oscar-magnifying-glass-400.webp":"assets/img/field-guides/town/oscar-magnifying-glass-800.webp","assets/img/field-guides/town/oscar-wave-400.webp":"assets/img/field-guides/town/oscar-wave-800.webp","assets/img/field-guides/town/park-400.webp":"assets/img/field-guides/town/park-800.webp","assets/img/field-guides/town/phone-400.webp":"assets/img/field-guides/town/phone-800.webp","assets/img/field-guides/town/police-station-400.webp":"assets/img/field-guides/town/police-station-800.webp","assets/img/field-guides/town/post-office-400.webp":"assets/img/field-guides/town/post-office-800.webp","assets/img/field-guides/town/river-400.webp":"assets/img/field-guides/town/river-800.webp","assets/img/field-guides/town/ruby-scarf-400.webp":"assets/img/field-guides/town/ruby-scarf-800.webp","assets/img/field-guides/town/ruby-wave-400.webp":"assets/img/field-guides/town/ruby-wave-800.webp","assets/img/field-guides/town/scarf-400.webp":"assets/img/field-guides/town/scarf-800.webp","assets/img/field-guides/town/school-400.webp":"assets/img/field-guides/town/school-800.webp","assets/img/field-guides/town/shops-400.webp":"assets/img/field-guides/town/shops-800.webp","assets/img/field-guides/town/sports-centre-400.webp":"assets/img/field-guides/town/sports-centre-800.webp","assets/img/field-guides/town/toy-shop-400.webp":"assets/img/field-guides/town/toy-shop-800.webp","assets/img/field-guides/town/traffic-lights-400.webp":"assets/img/field-guides/town/traffic-lights-800.webp","assets/img/field-guides/town/village-400.webp":"assets/img/field-guides/town/village-800.webp","assets/img/field-guides/weekend/emma-cant-play-the-drums-400.webp":"assets/img/field-guides/weekend/emma-cant-play-the-drums-800.webp","assets/img/field-guides/weekend/emma-dont-play-computer-games-400.webp":"assets/img/field-guides/weekend/emma-dont-play-computer-games-800.webp","assets/img/field-guides/weekend/emma-fly-a-kite-400.webp":"assets/img/field-guides/weekend/emma-fly-a-kite-800.webp","assets/img/field-guides/weekend/emma-help-oscar-jump-400.webp":"assets/img/field-guides/weekend/emma-help-oscar-jump-800.webp","assets/img/field-guides/weekend/emma-jump-high-400.webp":"assets/img/field-guides/weekend/emma-jump-high-800.webp","assets/img/field-guides/weekend/emma-listen-to-music-400.webp":"assets/img/field-guides/weekend/emma-listen-to-music-800.webp","assets/img/field-guides/weekend/emma-phone-call-400.webp":"assets/img/field-guides/weekend/emma-phone-call-800.webp","assets/img/field-guides/weekend/emma-play-catch-400.webp":"assets/img/field-guides/weekend/emma-play-catch-800.webp","assets/img/field-guides/weekend/emma-play-tennis-400.webp":"assets/img/field-guides/weekend/emma-play-tennis-800.webp","assets/img/field-guides/weekend/emma-read-comics-400.webp":"assets/img/field-guides/weekend/emma-read-comics-800.webp","assets/img/field-guides/weekend/emma-ruby-oscar-talk-to-friends-400.webp":"assets/img/field-guides/weekend/emma-ruby-oscar-talk-to-friends-800.webp","assets/img/field-guides/weekend/fly-a-kite-400.webp":"assets/img/field-guides/weekend/fly-a-kite-800.webp","assets/img/field-guides/weekend/have-a-picnic-400.webp":"assets/img/field-guides/weekend/have-a-picnic-800.webp","assets/img/field-guides/weekend/james-cant-play-the-guitar-400.webp":"assets/img/field-guides/weekend/james-cant-play-the-guitar-800.webp","assets/img/field-guides/weekend/james-emma-play-chess-400.webp":"assets/img/field-guides/weekend/james-emma-play-chess-800.webp","assets/img/field-guides/weekend/james-emma-swap-cards-400.webp":"assets/img/field-guides/weekend/james-emma-swap-cards-800.webp","assets/img/field-guides/weekend/james-have-a-picnic-400.webp":"assets/img/field-guides/weekend/james-have-a-picnic-800.webp","assets/img/field-guides/weekend/james-play-computer-games-400.webp":"assets/img/field-guides/weekend/james-play-computer-games-800.webp","assets/img/field-guides/weekend/james-play-football-400.webp":"assets/img/field-guides/weekend/james-play-football-800.webp","assets/img/field-guides/weekend/james-play-tennis-400.webp":"assets/img/field-guides/weekend/james-play-tennis-800.webp","assets/img/field-guides/weekend/james-play-the-drums-400.webp":"assets/img/field-guides/weekend/james-play-the-drums-800.webp","assets/img/field-guides/weekend/james-ride-a-bike-400.webp":"assets/img/field-guides/weekend/james-ride-a-bike-800.webp","assets/img/field-guides/weekend/jump-high-400.webp":"assets/img/field-guides/weekend/jump-high-800.webp","assets/img/field-guides/weekend/listen-to-music-400.webp":"assets/img/field-guides/weekend/listen-to-music-800.webp","assets/img/field-guides/weekend/oscar-cant-jump-high-400.webp":"assets/img/field-guides/weekend/oscar-cant-jump-high-800.webp","assets/img/field-guides/weekend/oscar-cant-skateboard-400.webp":"assets/img/field-guides/weekend/oscar-cant-skateboard-800.webp","assets/img/field-guides/weekend/oscar-happy-skateboard-400.webp":"assets/img/field-guides/weekend/oscar-happy-skateboard-800.webp","assets/img/field-guides/weekend/oscar-new-skateboard-400.webp":"assets/img/field-guides/weekend/oscar-new-skateboard-800.webp","assets/img/field-guides/weekend/oscar-paint-400.webp":"assets/img/field-guides/weekend/oscar-paint-800.webp","assets/img/field-guides/weekend/oscar-play-the-piano-400.webp":"assets/img/field-guides/weekend/oscar-play-the-piano-800.webp","assets/img/field-guides/weekend/oscar-take-photos-400.webp":"assets/img/field-guides/weekend/oscar-take-photos-800.webp","assets/img/field-guides/weekend/paint-400.webp":"assets/img/field-guides/weekend/paint-800.webp","assets/img/field-guides/weekend/play-basketball-400.webp":"assets/img/field-guides/weekend/play-basketball-800.webp","assets/img/field-guides/weekend/play-catch-400.webp":"assets/img/field-guides/weekend/play-catch-800.webp","assets/img/field-guides/weekend/play-chess-400.webp":"assets/img/field-guides/weekend/play-chess-800.webp","assets/img/field-guides/weekend/play-computer-games-400.webp":"assets/img/field-guides/weekend/play-computer-games-800.webp","assets/img/field-guides/weekend/play-football-400.webp":"assets/img/field-guides/weekend/play-football-800.webp","assets/img/field-guides/weekend/play-tennis-400.webp":"assets/img/field-guides/weekend/play-tennis-800.webp","assets/img/field-guides/weekend/play-the-drums-400.webp":"assets/img/field-guides/weekend/play-the-drums-800.webp","assets/img/field-guides/weekend/play-the-guitar-400.webp":"assets/img/field-guides/weekend/play-the-guitar-800.webp","assets/img/field-guides/weekend/play-the-piano-400.webp":"assets/img/field-guides/weekend/play-the-piano-800.webp","assets/img/field-guides/weekend/read-comics-400.webp":"assets/img/field-guides/weekend/read-comics-800.webp","assets/img/field-guides/weekend/ride-a-bike-400.webp":"assets/img/field-guides/weekend/ride-a-bike-800.webp","assets/img/field-guides/weekend/ruby-cant-catch-400.webp":"assets/img/field-guides/weekend/ruby-cant-catch-800.webp","assets/img/field-guides/weekend/ruby-cant-play-the-piano-400.webp":"assets/img/field-guides/weekend/ruby-cant-play-the-piano-800.webp","assets/img/field-guides/weekend/ruby-play-basketball-400.webp":"assets/img/field-guides/weekend/ruby-play-basketball-800.webp","assets/img/field-guides/weekend/ruby-play-the-guitar-400.webp":"assets/img/field-guides/weekend/ruby-play-the-guitar-800.webp","assets/img/field-guides/weekend/ruby-skateboard-400.webp":"assets/img/field-guides/weekend/ruby-skateboard-800.webp","assets/img/field-guides/weekend/skateboard-400.webp":"assets/img/field-guides/weekend/skateboard-800.webp","assets/img/field-guides/weekend/swap-cards-400.webp":"assets/img/field-guides/weekend/swap-cards-800.webp","assets/img/field-guides/weekend/take-photos-400.webp":"assets/img/field-guides/weekend/take-photos-800.webp","assets/img/field-guides/weekend/talk-to-friends-400.webp":"assets/img/field-guides/weekend/talk-to-friends-800.webp","assets/img/field-guides/zoo/dolphin-400.webp":"assets/img/field-guides/zoo/dolphin-800.webp","assets/img/field-guides/zoo/gorilla-400.webp":"assets/img/field-guides/zoo/gorilla-800.webp","assets/img/field-guides/zoo/hippo-400.webp":"assets/img/field-guides/zoo/hippo-800.webp","assets/img/field-guides/zoo/panda-400.webp":"assets/img/field-guides/zoo/panda-800.webp","assets/img/field-guides/zoo/parrot-400.webp":"assets/img/field-guides/zoo/parrot-800.webp","assets/img/field-guides/zoo/sea-turtle-400.webp":"assets/img/field-guides/zoo/sea-turtle-800.webp","assets/img/field-guides/zoo/seal-400.webp":"assets/img/field-guides/zoo/seal-800.webp","assets/img/field-guides/zoo/tiger-400.webp":"assets/img/field-guides/zoo/tiger-800.webp","assets/img/field-guides/zoo/tortoise-400.webp":"assets/img/field-guides/zoo/tortoise-800.webp","assets/img/field-guides/zoo/whale-400.webp":"assets/img/field-guides/zoo/whale-800.webp","assets/img/grammar/curs-3/unit-3/offer-melon-no-400.webp":"assets/img/grammar/curs-3/unit-3/offer-melon-no-800.webp","assets/img/grammar/curs-3/unit-3/offer-sandwiches-yes-400.webp":"assets/img/grammar/curs-3/unit-3/offer-sandwiches-yes-800.webp","assets/img/grammar/curs-3/unit-3/offer-spinach-no-400.webp":"assets/img/grammar/curs-3/unit-3/offer-spinach-no-800.webp","assets/img/grammar/curs-3/unit-3/offer-trifle-yes-400.webp":"assets/img/grammar/curs-3/unit-3/offer-trifle-yes-800.webp","assets/img/grammar/curs-3/unit-3/oscar-likes-sandwiches-400.webp":"assets/img/grammar/curs-3/unit-3/oscar-likes-sandwiches-800.webp","assets/img/grammar/curs-3/unit-3/oscar-likes-spinach-400.webp":"assets/img/grammar/curs-3/unit-3/oscar-likes-spinach-800.webp","assets/img/grammar/curs-3/unit-3/oscar-no-lettuce-400.webp":"assets/img/grammar/curs-3/unit-3/oscar-no-lettuce-800.webp","assets/img/grammar/curs-3/unit-3/oscar-no-mayonnaise-400.webp":"assets/img/grammar/curs-3/unit-3/oscar-no-mayonnaise-800.webp","assets/img/grammar/curs-3/unit-3/ruby-likes-chicken-400.webp":"assets/img/grammar/curs-3/unit-3/ruby-likes-chicken-800.webp","assets/img/grammar/curs-3/unit-3/ruby-likes-mayonnaise-400.webp":"assets/img/grammar/curs-3/unit-3/ruby-likes-mayonnaise-800.webp","assets/img/grammar/curs-3/unit-3/ruby-no-ketchup-400.webp":"assets/img/grammar/curs-3/unit-3/ruby-no-ketchup-800.webp","assets/img/grammar/curs-3/unit-3/ruby-no-spinach-400.webp":"assets/img/grammar/curs-3/unit-3/ruby-no-spinach-800.webp","assets/img/grammar/u3-pizzas/pizza-cheese-400.webp":"assets/img/grammar/u3-pizzas/pizza-cheese-800.webp","assets/img/grammar/u3-pizzas/pizza-olives-peppers-400.webp":"assets/img/grammar/u3-pizzas/pizza-olives-peppers-800.webp","assets/img/grammar/u3-pizzas/pizza-olives-tomatoes-400.webp":"assets/img/grammar/u3-pizzas/pizza-olives-tomatoes-800.webp","assets/img/grammar/u3-pizzas/pizza-peppers-sweetcorn-400.webp":"assets/img/grammar/u3-pizzas/pizza-peppers-sweetcorn-800.webp","assets/img/grammar/u3-pizzas/pizza-pineapple-400.webp":"assets/img/grammar/u3-pizzas/pizza-pineapple-800.webp","assets/img/grammar/u3-pizzas/pizza-tuna-onions-400.webp":"assets/img/grammar/u3-pizzas/pizza-tuna-onions-800.webp","assets/img/grammar/what-are-they-like/big-small-whales-seals-800.webp":"assets/img/grammar/what-are-they-like/big-small-whales-seals-1600.webp","assets/img/grammar/what-are-they-like/dangerous-tigers-800.webp":"assets/img/grammar/what-are-they-like/dangerous-tigers-1600.webp","assets/img/grammar/what-are-they-like/lively-gorillas-800.webp":"assets/img/grammar/what-are-they-like/lively-gorillas-1600.webp","assets/img/header/paisatge-capcalera-1086.webp":"assets/img/header/paisatge-capcalera-2172.webp","assets/img/maps/cooking-742.webp":"assets/img/maps/cooking-1484.webp","assets/img/maps/park-742.webp":"assets/img/maps/park-1484.webp","assets/img/maps/pebble-bay-742.webp":"assets/img/maps/pebble-bay-1484.webp","assets/img/maps/school-742.webp":"assets/img/maps/school-1484.webp","assets/img/maps/school-v2-742.webp":"assets/img/maps/school-v2-1484.webp","assets/img/maps/school-v3-742.webp":"assets/img/maps/school-v3-1484.webp","assets/img/maps/theatre-742.webp":"assets/img/maps/theatre-1484.webp","assets/img/maps/zoo-vocabulary-742.webp":"assets/img/maps/zoo-vocabulary-1484.webp","assets/img/personatges/3r/emma-ref-700.webp":"assets/img/personatges/3r/emma-ref-1400.webp","assets/img/personatges/3r/james-ref-700.webp":"assets/img/personatges/3r/james-ref-1400.webp","assets/img/personatges/3r/pix-anima-400.webp":"assets/img/personatges/3r/pix-anima-800.webp","assets/img/personatges/3r/pix-celebra-400.webp":"assets/img/personatges/3r/pix-celebra-800.webp","assets/img/personatges/3r/pix-content-400.webp":"assets/img/personatges/3r/pix-content-800.webp","assets/img/personatges/3r/pix-explica-400.webp":"assets/img/personatges/3r/pix-explica-800.webp","assets/img/personatges/3r/pix-pensa-400.webp":"assets/img/personatges/3r/pix-pensa-800.webp","assets/img/personatges/3r/pix-torna-400.webp":"assets/img/personatges/3r/pix-torna-800.webp","assets/img/safari/kitchen-panorama-836.webp":"assets/img/safari/kitchen-panorama-1672.webp","assets/img/safari/market-panorama-836.webp":"assets/img/safari/market-panorama-1672.webp","assets/img/safari/school-panorama-836.webp":"assets/img/safari/school-panorama-1672.webp","assets/img/safari/zoo-panorama-836.webp":"assets/img/safari/zoo-panorama-1672.webp","assets/img/sections/curs-3/unit-1/grammar-724.webp":"assets/img/sections/curs-3/unit-1/grammar-1448.webp","assets/img/sections/curs-3/unit-1/listening-724.webp":"assets/img/sections/curs-3/unit-1/listening-1448.webp","assets/img/sections/curs-3/unit-1/mix-724.webp":"assets/img/sections/curs-3/unit-1/mix-1448.webp","assets/img/sections/curs-3/unit-1/reading-724.webp":"assets/img/sections/curs-3/unit-1/reading-1448.webp","assets/img/sections/curs-3/unit-1/vocabulary-724.webp":"assets/img/sections/curs-3/unit-1/vocabulary-1448.webp","assets/img/sections/curs-3/unit-2/grammar-724.webp":"assets/img/sections/curs-3/unit-2/grammar-1448.webp","assets/img/sections/curs-3/unit-2/listening-724.webp":"assets/img/sections/curs-3/unit-2/listening-1448.webp","assets/img/sections/curs-3/unit-2/reading-724.webp":"assets/img/sections/curs-3/unit-2/reading-1448.webp","assets/img/sections/curs-3/unit-2/vocabulary-724.webp":"assets/img/sections/curs-3/unit-2/vocabulary-1448.webp","assets/img/sections/curs-3/unit-3/grammar-724.webp":"assets/img/sections/curs-3/unit-3/grammar-1448.webp","assets/img/sections/curs-3/unit-3/listening-724.webp":"assets/img/sections/curs-3/unit-3/listening-1448.webp","assets/img/sections/curs-3/unit-3/reading-724.webp":"assets/img/sections/curs-3/unit-3/reading-1448.webp","assets/img/sections/curs-3/unit-3/vocabulary-724.webp":"assets/img/sections/curs-3/unit-3/vocabulary-1448.webp","assets/img/sections/curs-3/unit-4/grammar-724.webp":"assets/img/sections/curs-3/unit-4/grammar-1448.webp","assets/img/sections/curs-3/unit-4/listening-724.webp":"assets/img/sections/curs-3/unit-4/listening-1448.webp","assets/img/sections/curs-3/unit-4/reading-724.webp":"assets/img/sections/curs-3/unit-4/reading-1448.webp","assets/img/sections/curs-3/unit-4/vocabulary-724.webp":"assets/img/sections/curs-3/unit-4/vocabulary-1448.webp","assets/img/sections/curs-3/unit-5/grammar-724.webp":"assets/img/sections/curs-3/unit-5/grammar-1448.webp","assets/img/sections/curs-3/unit-5/listening-724.webp":"assets/img/sections/curs-3/unit-5/listening-1448.webp","assets/img/sections/curs-3/unit-5/reading-724.webp":"assets/img/sections/curs-3/unit-5/reading-1448.webp","assets/img/sections/curs-3/unit-5/vocabulary-724.webp":"assets/img/sections/curs-3/unit-5/vocabulary-1448.webp","assets/img/sections/curs-3/unit-6/grammar-724.webp":"assets/img/sections/curs-3/unit-6/grammar-1448.webp","assets/img/sections/curs-3/unit-6/listening-724.webp":"assets/img/sections/curs-3/unit-6/listening-1448.webp","assets/img/sections/curs-3/unit-6/reading-724.webp":"assets/img/sections/curs-3/unit-6/reading-1448.webp","assets/img/sections/curs-3/unit-6/vocabulary-724.webp":"assets/img/sections/curs-3/unit-6/vocabulary-1448.webp","assets/img/skills/curs-3/unit-2/arrivals-800.webp":"assets/img/skills/curs-3/unit-2/arrivals-1600.webp","assets/img/skills/curs-3/unit-2/bell-1-800.webp":"assets/img/skills/curs-3/unit-2/bell-1-1600.webp","assets/img/skills/curs-3/unit-2/bell-2-800.webp":"assets/img/skills/curs-3/unit-2/bell-2-1600.webp","assets/img/skills/curs-3/unit-2/bell-3-800.webp":"assets/img/skills/curs-3/unit-2/bell-3-1600.webp","assets/img/skills/curs-3/unit-2/bell-4-800.webp":"assets/img/skills/curs-3/unit-2/bell-4-1600.webp","assets/img/skills/curs-3/unit-2/getting-bike-800.webp":"assets/img/skills/curs-3/unit-2/getting-bike-1600.webp","assets/img/skills/curs-3/unit-2/getting-bus-800.webp":"assets/img/skills/curs-3/unit-2/getting-bus-1600.webp","assets/img/skills/curs-3/unit-2/getting-scooter-800.webp":"assets/img/skills/curs-3/unit-2/getting-scooter-1600.webp","assets/img/skills/curs-3/unit-2/getting-walk-800.webp":"assets/img/skills/curs-3/unit-2/getting-walk-1600.webp","assets/img/skills/curs-3/unit-2/time-art-400.webp":"assets/img/skills/curs-3/unit-2/time-art-800.webp","assets/img/skills/curs-3/unit-2/time-english-400.webp":"assets/img/skills/curs-3/unit-2/time-english-800.webp","assets/img/skills/curs-3/unit-2/time-history-400.webp":"assets/img/skills/curs-3/unit-2/time-history-800.webp","assets/img/skills/curs-3/unit-2/time-lunch-400.webp":"assets/img/skills/curs-3/unit-2/time-lunch-800.webp","assets/img/skills/curs-3/unit-2/time-maths-400.webp":"assets/img/skills/curs-3/unit-2/time-maths-800.webp","assets/img/skills/curs-3/unit-2/time-music-400.webp":"assets/img/skills/curs-3/unit-2/time-music-800.webp","assets/img/skills/curs-3/unit-2/time-pe-400.webp":"assets/img/skills/curs-3/unit-2/time-pe-800.webp","assets/img/skills/curs-3/unit-2/time-science-400.webp":"assets/img/skills/curs-3/unit-2/time-science-800.webp","assets/img/skills/curs-3/unit-3/lunch-800.webp":"assets/img/skills/curs-3/unit-3/lunch-1600.webp","assets/img/skills/curs-3/unit-3/pizza/bowl-cheese-400.webp":"assets/img/skills/curs-3/unit-3/pizza/bowl-cheese-800.webp","assets/img/skills/curs-3/unit-3/pizza/bowl-olives-400.webp":"assets/img/skills/curs-3/unit-3/pizza/bowl-olives-800.webp","assets/img/skills/curs-3/unit-3/pizza/bowl-onions-400.webp":"assets/img/skills/curs-3/unit-3/pizza/bowl-onions-800.webp","assets/img/skills/curs-3/unit-3/pizza/bowl-peppers-400.webp":"assets/img/skills/curs-3/unit-3/pizza/bowl-peppers-800.webp","assets/img/skills/curs-3/unit-3/pizza/bowl-pineapple-400.webp":"assets/img/skills/curs-3/unit-3/pizza/bowl-pineapple-800.webp","assets/img/skills/curs-3/unit-3/pizza/bowl-sweetcorn-400.webp":"assets/img/skills/curs-3/unit-3/pizza/bowl-sweetcorn-800.webp","assets/img/skills/curs-3/unit-3/pizza/bowl-tomatoes-400.webp":"assets/img/skills/curs-3/unit-3/pizza/bowl-tomatoes-800.webp","assets/img/skills/curs-3/unit-3/pizza/bowl-tuna-400.webp":"assets/img/skills/curs-3/unit-3/pizza/bowl-tuna-800.webp","assets/img/skills/curs-3/unit-3/pizza/pizza-base-400.webp":"assets/img/skills/curs-3/unit-3/pizza/pizza-base-800.webp","assets/img/skills/curs-3/unit-3/pizza/topping-cheese-400.webp":"assets/img/skills/curs-3/unit-3/pizza/topping-cheese-800.webp","assets/img/skills/curs-3/unit-3/pizza/topping-olives-400.webp":"assets/img/skills/curs-3/unit-3/pizza/topping-olives-800.webp","assets/img/skills/curs-3/unit-3/pizza/topping-onions-400.webp":"assets/img/skills/curs-3/unit-3/pizza/topping-onions-800.webp","assets/img/skills/curs-3/unit-3/pizza/topping-peppers-400.webp":"assets/img/skills/curs-3/unit-3/pizza/topping-peppers-800.webp","assets/img/skills/curs-3/unit-3/pizza/topping-pineapple-400.webp":"assets/img/skills/curs-3/unit-3/pizza/topping-pineapple-800.webp","assets/img/skills/curs-3/unit-3/pizza/topping-sweetcorn-400.webp":"assets/img/skills/curs-3/unit-3/pizza/topping-sweetcorn-800.webp","assets/img/skills/curs-3/unit-3/pizza/topping-tomatoes-400.webp":"assets/img/skills/curs-3/unit-3/pizza/topping-tomatoes-800.webp","assets/img/skills/curs-3/unit-3/pizza/topping-tuna-400.webp":"assets/img/skills/curs-3/unit-3/pizza/topping-tuna-800.webp","assets/img/skills/curs-3/unit-3/sort-stalls-836.webp":"assets/img/skills/curs-3/unit-3/sort-stalls-1672.webp","assets/img/skills/curs-3/unit-3/tuna-1-800.webp":"assets/img/skills/curs-3/unit-3/tuna-1-1600.webp","assets/img/skills/curs-3/unit-3/tuna-2-800.webp":"assets/img/skills/curs-3/unit-3/tuna-2-1600.webp","assets/img/skills/curs-3/unit-3/tuna-3-800.webp":"assets/img/skills/curs-3/unit-3/tuna-3-1600.webp","assets/img/skills/curs-3/unit-3/tuna-4-800.webp":"assets/img/skills/curs-3/unit-3/tuna-4-1600.webp","assets/img/skills/curs-3/unit-4/cb-1-724.webp":"assets/img/skills/curs-3/unit-4/cb-1-1448.webp","assets/img/skills/curs-3/unit-4/cb-2-724.webp":"assets/img/skills/curs-3/unit-4/cb-2-1448.webp","assets/img/skills/curs-3/unit-4/cb-3-724.webp":"assets/img/skills/curs-3/unit-4/cb-3-1448.webp","assets/img/skills/curs-3/unit-4/cb-4-724.webp":"assets/img/skills/curs-3/unit-4/cb-4-1448.webp","assets/img/skills/curs-3/unit-4/kc-bike-836.webp":"assets/img/skills/curs-3/unit-4/kc-bike-1672.webp","assets/img/skills/curs-3/unit-4/kc-comics-836.webp":"assets/img/skills/curs-3/unit-4/kc-comics-1672.webp","assets/img/skills/curs-3/unit-4/kc-football-836.webp":"assets/img/skills/curs-3/unit-4/kc-football-1672.webp","assets/img/skills/curs-3/unit-4/kc-games-836.webp":"assets/img/skills/curs-3/unit-4/kc-games-1672.webp","assets/img/skills/curs-3/unit-4/kc-kite-836.webp":"assets/img/skills/curs-3/unit-4/kc-kite-1672.webp","assets/img/skills/curs-3/unit-4/kc-music-836.webp":"assets/img/skills/curs-3/unit-4/kc-music-1672.webp","assets/img/skills/curs-3/unit-4/kc-piano-836.webp":"assets/img/skills/curs-3/unit-4/kc-piano-1672.webp","assets/img/skills/curs-3/unit-4/kc-picnic-836.webp":"assets/img/skills/curs-3/unit-4/kc-picnic-1672.webp","assets/img/skills/curs-3/unit-4/ms-floor-836.webp":"assets/img/skills/curs-3/unit-4/ms-floor-1672.webp","assets/img/skills/curs-3/unit-4/pb-room-836.webp":"assets/img/skills/curs-3/unit-4/pb-room-1672.webp","assets/img/skills/curs-3/unit-5/cb-1-724.webp":"assets/img/skills/curs-3/unit-5/cb-1-1448.webp","assets/img/skills/curs-3/unit-5/cb-2-724.webp":"assets/img/skills/curs-3/unit-5/cb-2-1448.webp","assets/img/skills/curs-3/unit-5/cb-3-724.webp":"assets/img/skills/curs-3/unit-5/cb-3-1448.webp","assets/img/skills/curs-3/unit-5/cb-4-724.webp":"assets/img/skills/curs-3/unit-5/cb-4-1448.webp","assets/img/skills/curs-3/unit-5/cr-room-836.webp":"assets/img/skills/curs-3/unit-5/cr-room-1672.webp","assets/img/skills/curs-3/unit-5/da-mirror-836.webp":"assets/img/skills/curs-3/unit-5/da-mirror-1672.webp","assets/img/skills/curs-3/unit-5/gt-park-836.webp":"assets/img/skills/curs-3/unit-5/gt-park-1672.webp","assets/img/skills/curs-3/unit-5/wi-stage-836.webp":"assets/img/skills/curs-3/unit-5/wi-stage-1672.webp","assets/img/skills/curs-3/unit-6/bld/bus-stop-400.webp":"assets/img/skills/curs-3/unit-6/bld/bus-stop-800.webp","assets/img/skills/curs-3/unit-6/bld/cafe-400.webp":"assets/img/skills/curs-3/unit-6/bld/cafe-800.webp","assets/img/skills/curs-3/unit-6/bld/cinema-400.webp":"assets/img/skills/curs-3/unit-6/bld/cinema-800.webp","assets/img/skills/curs-3/unit-6/bld/library-400.webp":"assets/img/skills/curs-3/unit-6/bld/library-800.webp","assets/img/skills/curs-3/unit-6/bld/park-400.webp":"assets/img/skills/curs-3/unit-6/bld/park-800.webp","assets/img/skills/curs-3/unit-6/bld/police-station-400.webp":"assets/img/skills/curs-3/unit-6/bld/police-station-800.webp","assets/img/skills/curs-3/unit-6/bld/shops-400.webp":"assets/img/skills/curs-3/unit-6/bld/shops-800.webp","assets/img/skills/curs-3/unit-6/bld/sports-centre-400.webp":"assets/img/skills/curs-3/unit-6/bld/sports-centre-800.webp","assets/img/skills/curs-3/unit-6/bs-street-836.webp":"assets/img/skills/curs-3/unit-6/bs-street-1672.webp","assets/img/skills/curs-3/unit-6/db-room-836.webp":"assets/img/skills/curs-3/unit-6/db-room-1672.webp","assets/img/skills/curs-3/unit-6/lw-night-836.webp":"assets/img/skills/curs-3/unit-6/lw-night-1672.webp","assets/img/skills/curs-3/unit-6/tb-plan-836.webp":"assets/img/skills/curs-3/unit-6/tb-plan-1672.webp","assets/img/skills/curs-3/unit-6/town-scene-836.webp":"assets/img/skills/curs-3/unit-6/town-scene-1672.webp","assets/img/units/curs-3/starter-all-about-me-540.webp":"assets/img/units/curs-3/starter-all-about-me-1086.webp","assets/img/units/curs-3/unit-1-i-like-animals-540.webp":"assets/img/units/curs-3/unit-1-i-like-animals-1086.webp","assets/img/units/curs-3/unit-2-my-school-day-540.webp":"assets/img/units/curs-3/unit-2-my-school-day-1086.webp","assets/img/units/curs-3/unit-3-i-like-cooking-540.webp":"assets/img/units/curs-3/unit-3-i-like-cooking-1086.webp","assets/img/units/curs-3/unit-4-weekend-fun-540.webp":"assets/img/units/curs-3/unit-4-weekend-fun-1086.webp","assets/img/units/curs-3/unit-5-showtime-540.webp":"assets/img/units/curs-3/unit-5-showtime-1086.webp","assets/img/units/curs-3/unit-6-pebble-bay-540.webp":"assets/img/units/curs-3/unit-6-pebble-bay-1086.webp","assets/img/units/curs-4/starter-all-about-my-birthday-540.webp":"assets/img/units/curs-4/starter-all-about-my-birthday-1086.webp","assets/img/units/curs-4/unit-1-i-am-helping-mum-540.webp":"assets/img/units/curs-4/unit-1-i-am-helping-mum-1086.webp","assets/img/units/curs-4/unit-2-my-day-540.webp":"assets/img/units/curs-4/unit-2-my-day-1086.webp","assets/img/units/curs-5/unit-1-my-activities-party-540.webp":"assets/img/units/curs-5/unit-1-my-activities-party-1086.webp","assets/img/units/curs-5/unit-2-at-the-safari-park-540.webp":"assets/img/units/curs-5/unit-2-at-the-safari-park-1086.webp","assets/img/units/curs-6/starter-all-about-me-and-my-family-540.webp":"assets/img/units/curs-6/starter-all-about-me-and-my-family-1086.webp","assets/img/units/curs-6/unit-1-chatting-with-my-friends-540.webp":"assets/img/units/curs-6/unit-1-chatting-with-my-friends-1086.webp","assets/img/units/curs-6/unit-2-in-the-countryside-540.webp":"assets/img/units/curs-6/unit-2-in-the-countryside-1086.webp"};</script>
   <script>
 /*
  * PIXEL ACADEMY — dades dels cursos i unitats
@@ -6779,10 +6898,10 @@ PA.maps = {
       { id: "stage-1", type: "theory",    label: "Pebble Bay Places", activity: "u6-places" },
       { id: "stage-2", type: "exercise",  label: "Secret Town Signs", activity: "u6-town-signs" },
       { id: "stage-3", type: "theory",    label: "Detective Kit",     activity: "u6-detective-kit" },
-      { id: "stage-4", type: "game",      label: "Detective Bag",     activity: "u6-detective-bag" },
+      { id: "stage-4", type: "game",      label: "Magnifying Glass Hunt", activity: "u6-magnify-hunt" },
       { id: "stage-5", type: "theory",    label: "Town Extras",       activity: "u6-town-extras" },
-      { id: "stage-6", type: "game",      label: "Town or Country?",  activity: "u6-town-or-country" },
-      { id: "stage-7", type: "challenge", label: "Bus Stop!",         activity: "u6-bus-stop", keepUnlocked: true }
+      { id: "stage-6", type: "game",      label: "Footprint Trail",   activity: "u6-footprint-trail" },
+      { id: "stage-7", type: "challenge", label: "Light the Way!",    activity: "u6-light-the-way", keepUnlocked: true }
     ]
   }),
 
@@ -6795,7 +6914,7 @@ PA.maps = {
       { id: "stage-3", type: "game",      label: "Town Builder",       activity: "u6-town-builder" },
       { id: "stage-4", type: "theory",    label: "Where is my scarf?", activity: "u6-where-is-my" },
       { id: "stage-5", type: "exercise",  label: "His or Her?",        activity: "u6-his-or-her" },
-      { id: "stage-6", type: "game",      label: "Lost and Found",     activity: "u6-lost-and-found" },
+      { id: "stage-6", type: "game",      label: "Where is the Dog?",  activity: "u6-where-is-the-dog" },
       { id: "stage-7", type: "challenge", label: "Grammar Review",     activity: "u6-grammar-review", keepUnlocked: true }
     ]
   }),
@@ -11321,6 +11440,96 @@ PA.busGames["u6-bus-stop"] = {
   stars: [{ maxMistakes: 1, stars: 3 }, { maxMistakes: 4, stars: 2 }, { maxMistakes: 999, stars: 1 }]
 };
 
+/* ---------- Jocs nous (mestre 29-11, 18:00: «pensa jocs més originals») ----------
+   Substitueixen Detective Bag, Town or Country? i Bus Stop! al mapa (les dades d'aquests es queden aquí, sense casella). */
+(function () {
+  var T = "assets/img/field-guides/town/";
+  var O = "assets/img/skills/curs-3/unit-6/obj/";
+
+  /* V4 · Magnifying Glass Hunt (js/views/magnify-hunt.js): el mapa de Pebble Bay a les fosques.
+     places.box = [x0, y0, x1, y1] en % del mapa (1484 × 1060); els objectes s'amaguen als spots (centre, %). */
+  PA.huntGames = PA.huntGames || {};
+  PA.huntGames["u6-magnify-hunt"] = {
+    title: "Magnifying Glass Hunt",
+    prompt: "It is night in Pebble Bay! Move the magnifying glass, find the right place or thing and tap it. Quick!",
+    scene: "assets/img/maps/pebble-bay", w: 1484, h: 1060, sceneAlt: "Pebble Bay at night.",
+    folder: O, objectW: 6, seconds: 25, perGame: 8,
+    places: {
+      "police-station": { the: "the police station", box: [18, 10, 36, 35] },
+      "shops":          { the: "the shops",          box: [43, 10, 68, 33] },
+      "library":        { the: "the library",        box: [15, 39, 35, 63] },
+      "park":           { the: "the park",           box: [37, 41, 60, 60] },
+      "cinema":         { the: "the cinema",         box: [65, 36, 85, 61] },
+      "bus-stop":       { the: "the bus stop",       box: [14, 71, 30, 86] },
+      "cafe":           { the: "the café",           box: [42, 66, 62, 86] }
+    },
+    objects: {
+      "cap":              { the: "the baseball cap" },
+      "bone":             { the: "the bone" },
+      "magnifying-glass": { the: "the magnifying glass" },
+      "phone":            { the: "the phone" },
+      "scarf":            { the: "the scarf" }
+    },
+    spots: [[5, 57], [6, 88], [38, 70], [67, 72], [91, 50], [40, 26], [73, 28], [88, 92], [27, 96], [56, 95], [9, 36]],
+    rounds: ["library", "cafe", "cinema", "park", "police-station", "shops", "bus-stop", "cap", "bone", "magnifying-glass", "phone", "scarf"],
+    stars: [{ maxMistakes: 2, stars: 3 }, { maxMistakes: 5, stars: 2 }, { maxMistakes: 999, stars: 1 }]
+  };
+
+  /* V6 · Footprint Trail (js/views/footprint-trail.js): el passeig (bs-street); 3 opcions del mateix tipus a cada pas */
+  function th(kind, name, the) { return { kind: kind, folder: T, name: name, the: the }; }
+  PA.trailGames = PA.trailGames || {};
+  PA.trailGames["u6-footprint-trail"] = {
+    title: "Footprint Trail",
+    prompt: "The little dog has got James's cap! Read the clue and follow the footprints.",
+    scene: "assets/img/skills/curs-3/unit-6/bs-street", sceneAlt: "A long sunny street by the sea in Pebble Bay.",
+    dog: "assets/img/field-guides/town/dog-bone",
+    endClue: "Look! There is the little dog!",
+    endText: "You found the dog! Woof!",
+    perGame: 6,
+    things: {
+      "bus-stop": th("place", "a bus stop", "the bus stop"), "cafe": th("place", "a café", "the café"),
+      "cinema": th("place", "a cinema", "the cinema"), "library": th("place", "a library", "the library"),
+      "park": th("place", "a park", "the park"), "police-station": th("place", "a police station", "the police station"),
+      "shops": th("place", "shops", "the shops"), "sports-centre": th("place", "a sports centre", "the sports centre"),
+      "bookshop": th("place", "a bookshop", "the bookshop"), "toy-shop": th("place", "a toy shop", "the toy shop"),
+      "post-office": th("place", "a post office", "the post office"), "fire-station": th("place", "a fire station", "the fire station"),
+      "baseball-cap": th("thing", "a baseball cap", "the baseball cap"), "bone": th("thing", "a bone", "the bone"),
+      "magnifying-glass": th("thing", "a magnifying glass", "the magnifying glass"), "phone": th("thing", "a phone", "the phone"),
+      "scarf": th("thing", "a scarf", "the scarf")
+    },
+    steps: [
+      { go: "bus-stop" }, { go: "cafe" }, { go: "library" }, { go: "park" }, { go: "toy-shop" }, { go: "post-office" },
+      { go: "scarf", clue: "Look! The footprints go to a scarf!", done: "There is a scarf on the ground." },
+      { go: "bone", clue: "The footprints go to a bone!", done: "The dog likes bones!" },
+      { go: "phone", clue: "The footprints go to a phone!", done: "Oh no! Emma's phone!" }
+    ],
+    stars: [{ maxMistakes: 1, stars: 3 }, { maxMistakes: 3, stars: 2 }, { maxMistakes: 999, stars: 1 }]
+  };
+
+  /* V7 · Light the Way! (js/views/light-the-way.js): repte final amb tot el vocabulari de la unitat */
+  function lt(name, the) { return { folder: T, name: name, the: the }; }
+  PA.beamGames = PA.beamGames || {};
+  PA.beamGames["u6-light-the-way"] = {
+    title: "Light the Way!",
+    prompt: "It is night at the harbour. Watch the lighthouse light! Press STOP when it is on the right picture.",
+    scene: "assets/img/skills/curs-3/unit-6/lw-night", sceneAlt: "The sea at night, with stars and the moon.",
+    lighthouse: "assets/img/skills/curs-3/unit-6/lw-lighthouse",
+    speed: 55, faster: 12, maxSpeed: 150,
+    things: {
+      "bus-stop": lt("a bus stop", "the bus stop"), "cafe": lt("a café", "the café"), "cinema": lt("a cinema", "the cinema"),
+      "library": lt("a library", "the library"), "park": lt("a park", "the park"), "police-station": lt("a police station", "the police station"),
+      "shops": lt("shops", "the shops"), "sports-centre": lt("a sports centre", "the sports centre"),
+      "bookshop": lt("a bookshop", "the bookshop"), "bridge": lt("a bridge", "the bridge"), "farm": lt("a farm", "the farm"),
+      "fire-station": lt("a fire station", "the fire station"), "post-office": lt("a post office", "the post office"),
+      "school": lt("a school", "the school"), "toy-shop": lt("a toy shop", "the toy shop"), "traffic-lights": lt("traffic lights", "the traffic lights"),
+      "baseball-cap": lt("a baseball cap", "the baseball cap"), "bone": lt("a bone", "the bone"), "footprints": lt("footprints", "the footprints"),
+      "magnifying-glass": lt("a magnifying glass", "the magnifying glass"), "phone": lt("a phone", "the phone"), "scarf": lt("a scarf", "the scarf")
+    },
+    rounds: ["fire-station", "library", "scarf", "toy-shop", "bus-stop", "magnifying-glass", "post-office", "traffic-lights"],
+    stars: [{ maxMistakes: 2, stars: 3 }, { maxMistakes: 5, stars: 2 }, { maxMistakes: 999, stars: 1 }]
+  };
+})();
+
 </script>
   <script>
 /*
@@ -11511,6 +11720,24 @@ PA.townGames = PA.townGames || {};
     ]
   };
 })();
+
+/* ---------- 6 · Where is the Dog? (joc nou, mestre 29-11 18:00; substitueix Lost and Found al mapa) ----------
+   La ciutat acabada de Town Builder; el codi tria l'amagatall i escriu les pistes (js/views/where-dog.js). */
+PA.dogGames = PA.dogGames || {};
+PA.dogGames["u6-where-is-the-dog"] = {
+  title: "Where is the Dog?",
+  prompt: "The little dog is hiding in Pebble Bay! Read the clues and tap the right building.",
+  scene: "assets/img/skills/curs-3/unit-6/tb-plan", sceneAlt: "Pebble Bay: a street in the middle and four buildings on each side.",
+  folder: "assets/img/skills/curs-3/unit-6/bld/",
+  dog: "assets/img/field-guides/town/dog-bone",
+  plots: PA.townGames["u6-town-builder"].plots,
+  buildings: PA.townGames["u6-town-builder"].buildings,
+  /* la ciutat tal com queda al final de Town Builder */
+  layout: { "sports-centre": "a0", "library": "a1", "bus-stop": "a2", "shops": "a3",
+            "police-station": "b0", "cafe": "b1", "park": "b2", "cinema": "b3" },
+  rounds: 6,
+  stars: [{ maxMistakes: 1, stars: 3 }, { maxMistakes: 3, stars: 2 }, { maxMistakes: 999, stars: 1 }]
+};
 
 </script>
   <script>
@@ -19379,6 +19606,679 @@ PA.views.townBuilder = (function () {
 </script>
   <script>
 /*
+ * PIXEL ACADEMY — Magnifying Glass Hunt (3r · Unit 6 · Vocabulary, mestre 29-11-2026)
+ * ------------------------------------------------------------
+ * Pebble Bay és a les fosques. L'alumne mou la lupa (dit, ratolí o fletxes) i només veu el cercle que il·lumina.
+ * El cartell diu «Find the library!» o «Find the scarf!»: cal tocar-ho dins el temps. Els llocs són fixos al mapa
+ * (caixes en %), i els objectes del vocabulari s'amaguen cada ronda en llocs diferents (spots).
+ * Sense àudio (és Vocabulary). Dades: PA.huntGames (js/data/town-unit6.js) · Estils: css/magnify-hunt.css
+ */
+window.PA = window.PA || {};
+PA.views = PA.views || {};
+PA.huntGames = PA.huntGames || {};
+PA.getHuntGame = function (id) { return PA.huntGames[id] || null; };
+
+PA.views.magnifyHunt = (function () {
+  var h = PA.h;
+  var STAR = "assets/img/map-nodes/stars/star-gold.png";
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  function build(course, unit, section, stageId) {
+    var map = PA.getMap(section.map);
+    var trackId = course.id + "/" + unit.id + "/" + section.id;
+    var stageData = map.stages.find(function (s) { return s.id === stageId; });
+    var game = PA.getHuntGame(stageData.activity);
+    var mapHref = PA.router.sectionHref(course.id, unit.id, section.id);
+
+    var countEl = h("span.sort-count");
+    var signEl = h("p.mh-sign", { "aria-live": "polite" });
+    var timeBar = h("span.mh-time__bar");
+    var banner = h("div.run-banner.sort-banner.mh-banner", null, [countEl, signEl, h("span.mh-time", { "aria-hidden": "true" }, timeBar)]);
+    var scene = h("img.mh-scene", { src: PA.asset(game.scene + "-" + game.w + ".webp"), alt: game.sceneAlt || "", width: String(game.w), height: String(game.h), draggable: "false" });
+    var things = h("div.mh-things");
+    var dark = h("div.mh-dark", { "aria-hidden": "true" });
+    var lens = h("div.mh-lens", { "aria-hidden": "true" }, h("span.mh-lens__handle"));
+    var say = h("p.mh-say", { "aria-live": "polite" });
+    var overlayText = h("p.run-overlay__text");
+    var overlayBtn = h("button.px-btn.guide-btn.run-overlay__btn", { type: "button" }, "Start");
+    var overlay = h("div.run-overlay.mh-overlay", null, [overlayText, overlayBtn]);
+    var box = h("div.mh-box", { tabindex: "0", role: "application", "aria-label": "Dark town. Move the magnifying glass with the arrow keys and press Enter.",
+      style: { "--ar": game.w + " / " + game.h } }, [scene, things, dark, lens, say, overlay]);
+
+    var resStars = h("span.guide-results__stars", { "aria-hidden": "true" });
+    var resTitle = h("h2.guide-results__title", { id: "mh-results-title", tabindex: "-1" });
+    var resBest = h("p.guide-results__best");
+    var resNote = h("p.guide-results__note");
+    var againBtn = h("button.px-btn.guide-btn", { type: "button" }, "Play again");
+    var results = h("section.guide-results.run-results", { hidden: true, "aria-labelledby": "mh-results-title" }, [
+      resStars, resTitle, resBest, resNote,
+      h("div.guide-results__actions", null, [againBtn, h("a.px-btn.guide-btn.guide-btn--map", { href: mapHref }, "Tornar al mapa")])
+    ]);
+    var play = h("div.run-play.sort-play.mh-play", null, [banner, box]);
+    var root = h("div.view.view--sections.view--guide.view--sort.view--hunt", {
+      style: { "--c": section.color, "--cb": "#C29BFF", "--sc": section.color, "--tone": section.color }
+    }, [
+      PA.views.sections.buildHeader({ backHref: mapHref, backLabel: "Tornar al mapa",
+        context: course.label + " · " + unit.label + " · " + section.name, title: game.title }),
+      h("main.sections.dither.guide-page.sort-page.mh-page", null, [play, results])
+    ]);
+
+    var S, timer = 0, tick = 0, hidden = {};
+    function setLens(x, y) {
+      S.lx = Math.max(0, Math.min(100, x)); S.ly = Math.max(0, Math.min(100, y));
+      box.style.setProperty("--lx", S.lx + "%"); box.style.setProperty("--ly", S.ly + "%");
+    }
+    /* què hi ha al punt (x, y)? primer els objectes (són a sobre), després els llocs */
+    function hit(x, y) {
+      var ids = Object.keys(hidden);
+      for (var i = 0; i < ids.length; i++) { var b = hidden[ids[i]]; if (x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3]) return ids[i]; }
+      var ps = Object.keys(game.places);
+      for (var j = 0; j < ps.length; j++) { var c = game.places[ps[j]].box; if (x >= c[0] && x <= c[2] && y >= c[1] && y <= c[3]) return ps[j]; }
+      return null;
+    }
+    function nameOf(id) { return (game.places[id] || game.objects[id]).the; }
+
+    function newGame() {
+      clearTimeout(timer); clearInterval(tick);
+      S = { state: "start", order: shuffle(game.rounds).slice(0, game.perGame || game.rounds.length), ri: -1, mistakes: 0, perfect: 0, roundMistakes: 0, lx: 50, ly: 50 };
+      results.hidden = true; play.hidden = false; overlay.hidden = false; box.classList.remove("is-lit");
+      overlayText.textContent = game.prompt; countEl.textContent = ""; signEl.textContent = ""; say.textContent = "";
+      setLens(50, 50); timeBar.style.width = "100%";
+    }
+    function hideObjects() {
+      things.textContent = ""; hidden = {};
+      var spots = shuffle(game.spots);
+      Object.keys(game.objects).forEach(function (id, i) {
+        var s = spots[i], w = game.objectW || 6, hgt = w * game.w / game.h;
+        hidden[id] = [s[0] - w / 2, s[1] - hgt / 2, s[0] + w / 2, s[1] + hgt / 2];
+        things.appendChild(h("img.mh-thing", { src: PA.asset(game.folder + id + "-400.webp"), alt: "", draggable: "false",
+          style: { left: s[0] + "%", top: s[1] + "%", width: w + "%" } }));
+      });
+    }
+    function startRound() {
+      clearTimeout(timer); clearInterval(tick);
+      S.ri++;
+      if (S.ri >= S.order.length) return finish();
+      var r = S.order[S.ri];
+      S.state = "play"; S.roundMistakes = 0; box.classList.remove("is-lit");
+      countEl.textContent = (S.ri + 1) + "/" + S.order.length;
+      signEl.textContent = "Find " + nameOf(r) + "!";
+      say.textContent = "";
+      hideObjects();
+      var total = (game.seconds || 25) * 1000, t0 = Date.now();
+      timeBar.style.width = "100%";
+      tick = setInterval(function () {
+        if (!root.isConnected) return clearInterval(tick);
+        var left = Math.max(0, 1 - (Date.now() - t0) / total);
+        timeBar.style.width = (left * 100) + "%";
+        if (left <= 0 && S.state === "play") { clearInterval(tick); timeUp(); }
+      }, 100);
+      box.focus({ preventScroll: true });
+    }
+    function reveal(id) {
+      var b = hidden[id] || game.places[id].box;
+      setLens((b[0] + b[2]) / 2, (b[1] + b[3]) / 2);
+      box.classList.add("is-lit");
+    }
+    function timeUp() {
+      var r = S.order[S.ri];
+      S.state = "between"; S.mistakes++;
+      reveal(r);
+      say.textContent = "Time is up! Here is " + nameOf(r) + ".";
+      timer = setTimeout(function () { if (root.isConnected) startRound(); }, 2600);
+    }
+    function tryAt(x, y) {
+      if (S.state !== "play") return;
+      var r = S.order[S.ri], got = hit(x, y);
+      if (got === r) {
+        S.state = "between"; clearInterval(tick);
+        if (S.roundMistakes === 0) S.perfect++;
+        reveal(r);
+        say.textContent = "Yes! You found " + nameOf(r) + "!";
+        timer = setTimeout(function () { if (root.isConnected) startRound(); }, 2200);
+      } else {
+        S.mistakes++; S.roundMistakes++;
+        box.classList.remove("is-no"); void box.offsetWidth; box.classList.add("is-no");
+        say.textContent = got ? "Oops! This is " + nameOf(got) + "." : "Nothing here! Keep looking.";
+      }
+    }
+
+    function pos(e) { var rc = box.getBoundingClientRect(); return [(e.clientX - rc.left) / rc.width * 100, (e.clientY - rc.top) / rc.height * 100]; }
+    box.addEventListener("pointermove", function (e) { if (S && S.state === "play") { var p = pos(e); setLens(p[0], p[1]); } });
+    box.addEventListener("pointerdown", function (e) { if (S && S.state === "play") { var p = pos(e); setLens(p[0], p[1]); } });
+    box.addEventListener("click", function (e) { if (!S || S.state !== "play" || e.target.closest(".run-overlay")) return; var p = pos(e); tryAt(p[0], p[1]); });
+    box.addEventListener("keydown", function (e) {
+      if (!S || S.state !== "play") return;
+      var step = 3, k = e.key;
+      if (k === "ArrowLeft") setLens(S.lx - step, S.ly); else if (k === "ArrowRight") setLens(S.lx + step, S.ly);
+      else if (k === "ArrowUp") setLens(S.lx, S.ly - step); else if (k === "ArrowDown") setLens(S.lx, S.ly + step);
+      else if (k === "Enter" || k === " ") tryAt(S.lx, S.ly); else return;
+      e.preventDefault();
+    });
+
+    function finish() {
+      S.state = "end"; clearInterval(tick);
+      var stars = 0;
+      for (var i = 0; i < game.stars.length; i++) if (S.mistakes <= game.stars[i].maxMistakes) { stars = game.stars[i].stars; break; }
+      var res = PA.progression.record(map.stages, PA.progressStore.load(trackId), stageId, stars);
+      if (res.reason !== "locked") { PA.progressStore.save(trackId, res.saved); PA.views.map.setPendingResult(trackId, stageId, res); }
+      resStars.textContent = "";
+      for (var s = 1; s <= 3; s++) resStars.appendChild(h("img.px-star" + (s <= stars ? ".is-earned" : ""), { src: PA.asset(STAR), alt: "", width: "69", height: "67" }));
+      resTitle.textContent = "Super detective! " + S.perfect + " of " + S.order.length + " found at the first try.";
+      var bestStars = res.bestStars != null ? res.bestStars : stars;
+      resBest.textContent = "Mistakes: " + S.mistakes + " · Best score: " + bestStars + (bestStars === 1 ? " star" : " stars");
+      var notes = [];
+      if (res.newlyUnlocked && res.newlyUnlocked.length) {
+        var opened = map.stages.find(function (st) { return st.id === res.newlyUnlocked[0]; });
+        notes.push("Stage " + opened.index + " is now open on the map!");
+      }
+      resNote.textContent = notes.join(" "); resNote.hidden = !notes.length;
+      setTimeout(function () { play.hidden = true; results.hidden = false; resTitle.focus({ preventScroll: true }); }, 300);
+    }
+
+    overlayBtn.addEventListener("click", function (e) { e.stopPropagation(); overlay.hidden = true; startRound(); });
+    againBtn.addEventListener("click", newGame);
+    newGame();
+    return root;
+  }
+  return { build: build };
+})();
+
+</script>
+  <script>
+/*
+ * PIXEL ACADEMY — Footprint Trail (3r · Unit 6 · Vocabulary, mestre 29-11-2026)
+ * ------------------------------------------------------------
+ * Els detectius segueixen les petjades del gosset pel passeig de Pebble Bay. A cada cruïlla hi ha 3 llocs (o coses)
+ * i la pista diu «The footprints go to the library!». L'alumne toca el bo: les petjades hi caminen i es passa a la
+ * cruïlla següent. A l'última, es troba el gosset amb la gorra de James. Sense àudio (és Vocabulary).
+ * Dades: PA.trailGames (js/data/town-unit6.js) · Estils: css/footprint-trail.css
+ */
+window.PA = window.PA || {};
+PA.views = PA.views || {};
+PA.trailGames = PA.trailGames || {};
+PA.getTrailGame = function (id) { return PA.trailGames[id] || null; };
+
+PA.views.footprintTrail = (function () {
+  var h = PA.h;
+  var STAR = "assets/img/map-nodes/stars/star-gold.png";
+  var SLOTS = [22, 50, 78];
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  /* petjada de gos (SVG senzill, sense text) */
+  function paw() {
+    var ns = "http://www.w3.org/2000/svg", s = document.createElementNS(ns, "svg");
+    s.setAttribute("viewBox", "0 0 20 20"); s.setAttribute("class", "ft-paw"); s.setAttribute("aria-hidden", "true");
+    [[10, 13, 5], [4, 7, 2.2], [8, 4, 2.2], [12, 4, 2.2], [16, 7, 2.2]].forEach(function (c) {
+      var e = document.createElementNS(ns, "circle"); e.setAttribute("cx", c[0]); e.setAttribute("cy", c[1]); e.setAttribute("r", c[2]); s.appendChild(e);
+    });
+    return s;
+  }
+
+  function build(course, unit, section, stageId) {
+    var map = PA.getMap(section.map);
+    var trackId = course.id + "/" + unit.id + "/" + section.id;
+    var stageData = map.stages.find(function (s) { return s.id === stageId; });
+    var game = PA.getTrailGame(stageData.activity);
+    var mapHref = PA.router.sectionHref(course.id, unit.id, section.id);
+
+    var countEl = h("span.sort-count");
+    var clueEl = h("p.ft-clue", { "aria-live": "polite" });
+    var banner = h("div.run-banner.sort-banner.ft-banner", null, [countEl, clueEl]);
+    var scene = h("img.ft-scene", { src: PA.asset(game.scene + "-1672.webp"), alt: game.sceneAlt || "", width: "1672", height: "941", draggable: "false" });
+    var stops = h("div.ft-stops", { role: "group", "aria-label": "Where do the footprints go?" });
+    var trail = h("div.ft-trail", { "aria-hidden": "true" });
+    var dog = h("img.ft-dog", { src: PA.asset(game.dog + "-400.webp"), alt: "", hidden: true, draggable: "false" });
+    var say = h("p.ft-say", { "aria-live": "polite" });
+    var overlayText = h("p.run-overlay__text");
+    var overlayBtn = h("button.px-btn.guide-btn.run-overlay__btn", { type: "button" }, "Start");
+    var overlay = h("div.run-overlay.ft-overlay", null, [overlayText, overlayBtn]);
+    var box = h("div.ft-box", null, [scene, trail, stops, dog, say, overlay]);
+
+    var resStars = h("span.guide-results__stars", { "aria-hidden": "true" });
+    var resTitle = h("h2.guide-results__title", { id: "ft-results-title", tabindex: "-1" });
+    var resBest = h("p.guide-results__best");
+    var resNote = h("p.guide-results__note");
+    var againBtn = h("button.px-btn.guide-btn", { type: "button" }, "Play again");
+    var results = h("section.guide-results.run-results", { hidden: true, "aria-labelledby": "ft-results-title" }, [
+      resStars, resTitle, resBest, resNote,
+      h("div.guide-results__actions", null, [againBtn, h("a.px-btn.guide-btn.guide-btn--map", { href: mapHref }, "Tornar al mapa")])
+    ]);
+    var play = h("div.run-play.sort-play.ft-play", null, [banner, box]);
+    var root = h("div.view.view--sections.view--guide.view--sort.view--trail", {
+      style: { "--c": section.color, "--cb": "#C29BFF", "--sc": section.color, "--tone": section.color }
+    }, [
+      PA.views.sections.buildHeader({ backHref: mapHref, backLabel: "Tornar al mapa",
+        context: course.label + " · " + unit.label + " · " + section.name, title: game.title }),
+      h("main.sections.dither.guide-page.sort-page.ft-page", null, [play, results])
+    ]);
+    var all = Object.keys(game.things);
+    all.forEach(function (id) { new Image().src = PA.asset(game.things[id].folder + id + "-400.webp"); });
+
+    var S, timer = 0;
+    function newGame() {
+      clearTimeout(timer);
+      S = { state: "start", order: shuffle(game.steps).slice(0, game.perGame || game.steps.length), i: -1, mistakes: 0, roundMistakes: 0, perfect: 0 };
+      results.hidden = true; play.hidden = false; overlay.hidden = false; dog.hidden = true;
+      overlayText.textContent = game.prompt; countEl.textContent = ""; clueEl.textContent = ""; say.textContent = "";
+      stops.textContent = ""; trail.textContent = "";
+    }
+    /* petjades des de baix a l'esquerra fins al lloc triat */
+    function walk(toX, done) {
+      trail.textContent = "";
+      var n = 9, fromX = 6, fromY = 96, toY = 62;
+      for (var k = 1; k <= n; k++) {
+        var t = k / n, p = paw();
+        p.style.left = (fromX + (toX - fromX) * t + (k % 2 ? -1.2 : 1.2)) + "%";
+        p.style.top = (fromY + (toY - fromY) * t) + "%";
+        p.style.animationDelay = (k * 0.09) + "s";
+        trail.appendChild(p);
+      }
+      timer = setTimeout(done, n * 90 + 500);
+    }
+    function startStep() {
+      S.i++;
+      if (S.i >= S.order.length) return found();
+      var st = S.order[S.i];
+      S.state = "play"; S.roundMistakes = 0;
+      countEl.textContent = (S.i + 1) + "/" + S.order.length;
+      clueEl.textContent = st.clue || ("The footprints go to " + game.things[st.go].the + "!");
+      say.textContent = "";
+      trail.textContent = "";
+      var pool = shuffle(all.filter(function (id) { return id !== st.go && game.things[id].kind === game.things[st.go].kind; })).slice(0, 2);
+      var ids = shuffle([st.go].concat(pool));
+      stops.textContent = "";
+      ids.forEach(function (id, k) {
+        var el = h("button.px-btn.sk-option.ft-stop", { type: "button", "aria-label": game.things[id].name, style: { left: SLOTS[k] + "%" } },
+          h("img.ft-stop__img", { src: PA.asset(game.things[id].folder + id + "-400.webp"), alt: "", draggable: "false" }));
+        el.addEventListener("click", function () { pick(id, el, SLOTS[k]); });
+        stops.appendChild(el);
+      });
+    }
+    function pick(id, el, x) {
+      if (S.state !== "play") return;
+      var st = S.order[S.i];
+      if (id === st.go) {
+        S.state = "between";
+        if (S.roundMistakes === 0) S.perfect++;
+        el.classList.add("is-ok");
+        [].forEach.call(stops.children, function (b) { b.disabled = true; if (b !== el) b.classList.add("is-out"); });
+        say.textContent = "Yes! " + (st.done || "The footprints go to " + game.things[id].the + ".");
+        walk(x, function () { if (root.isConnected) timer = setTimeout(startStep, 900); });
+      } else {
+        S.mistakes++; S.roundMistakes++;
+        el.classList.remove("is-no"); void el.offsetWidth; el.classList.add("is-no");
+        say.textContent = "No footprints here! This is " + game.things[id].the + ".";
+      }
+    }
+    function found() {
+      S.state = "found";
+      stops.textContent = ""; trail.textContent = "";
+      walk(50, function () {});
+      dog.hidden = false;
+      clueEl.textContent = game.endClue || "Look!";
+      say.textContent = game.endText || "You found the dog!";
+      timer = setTimeout(finish, 2600);
+    }
+    function finish() {
+      if (!root.isConnected) return;
+      S.state = "end";
+      var stars = 0;
+      for (var i = 0; i < game.stars.length; i++) if (S.mistakes <= game.stars[i].maxMistakes) { stars = game.stars[i].stars; break; }
+      var res = PA.progression.record(map.stages, PA.progressStore.load(trackId), stageId, stars);
+      if (res.reason !== "locked") { PA.progressStore.save(trackId, res.saved); PA.views.map.setPendingResult(trackId, stageId, res); }
+      resStars.textContent = "";
+      for (var s = 1; s <= 3; s++) resStars.appendChild(h("img.px-star" + (s <= stars ? ".is-earned" : ""), { src: PA.asset(STAR), alt: "", width: "69", height: "67" }));
+      resTitle.textContent = "Case closed! " + S.perfect + " of " + S.order.length + " steps at the first try.";
+      var bestStars = res.bestStars != null ? res.bestStars : stars;
+      resBest.textContent = "Mistakes: " + S.mistakes + " · Best score: " + bestStars + (bestStars === 1 ? " star" : " stars");
+      var notes = [];
+      if (res.newlyUnlocked && res.newlyUnlocked.length) {
+        var opened = map.stages.find(function (st) { return st.id === res.newlyUnlocked[0]; });
+        notes.push("Stage " + opened.index + " is now open on the map!");
+      }
+      resNote.textContent = notes.join(" "); resNote.hidden = !notes.length;
+      play.hidden = true; results.hidden = false; resTitle.focus({ preventScroll: true });
+    }
+    overlayBtn.addEventListener("click", function () { overlay.hidden = true; startStep(); });
+    againBtn.addEventListener("click", newGame);
+    newGame();
+    return root;
+  }
+  return { build: build };
+})();
+
+</script>
+  <script>
+/*
+ * PIXEL ACADEMY — Light the Way! (3r · Unit 6 · Vocabulary 7, repte final; mestre 29-11-2026)
+ * ------------------------------------------------------------
+ * De nit al port de Pebble Bay. El far (a baix al mig) escombra el cel amb la seva llum, d'esquerra a dreta i tornada,
+ * per sobre de 7 cartes posades en arc (llocs, coses i extres de la unitat). El cartell diu «Light up the fire station!»
+ * i l'alumne prem STOP (o la barra d'espai) quan la llum és damunt la carta bona. Cada ronda la llum va més de pressa.
+ * Sense àudio (és Vocabulary). Dades: PA.beamGames (js/data/town-unit6.js) · Estils: css/light-the-way.css
+ */
+window.PA = window.PA || {};
+PA.views = PA.views || {};
+PA.beamGames = PA.beamGames || {};
+PA.getBeamGame = function (id) { return PA.beamGames[id] || null; };
+
+PA.views.lightTheWay = (function () {
+  var h = PA.h;
+  var STAR = "assets/img/map-nodes/stars/star-gold.png";
+  var N = 7, A0 = -70, A1 = 70;                 /* graus des de la vertical: l'arc de les cartes */
+  var CX = 50, CY = 68, RX = 40, RY = 54;       /* centre (llum del far) i radis de l'arc, en % de la caixa */
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  function build(course, unit, section, stageId) {
+    var map = PA.getMap(section.map);
+    var trackId = course.id + "/" + unit.id + "/" + section.id;
+    var stageData = map.stages.find(function (s) { return s.id === stageId; });
+    var game = PA.getBeamGame(stageData.activity);
+    var mapHref = PA.router.sectionHref(course.id, unit.id, section.id);
+
+    var countEl = h("span.sort-count");
+    var signEl = h("p.lw-sign", { "aria-live": "polite" });
+    var banner = h("div.run-banner.sort-banner.lw-banner", null, [countEl, signEl]);
+    var scene = h("img.lw-scene", { src: PA.asset(game.scene + "-1672.webp"), alt: game.sceneAlt || "", width: "1672", height: "941", draggable: "false" });
+    var beam = h("div.lw-beam", { "aria-hidden": "true" });
+    var cardsEl = h("div.lw-cards");
+    var tower = h("img.lw-tower", { src: PA.asset(game.lighthouse + "-800.webp"), alt: "", draggable: "false" });
+    var stopBtn = h("button.px-btn.guide-btn.lw-stop", { type: "button" }, "STOP!");
+    var say = h("p.lw-say", { "aria-live": "polite" });
+    var overlayText = h("p.run-overlay__text");
+    var overlayBtn = h("button.px-btn.guide-btn.run-overlay__btn", { type: "button" }, "Start");
+    var overlay = h("div.run-overlay.lw-overlay", null, [overlayText, overlayBtn]);
+    var box = h("div.lw-box", null, [scene, beam, cardsEl, tower, stopBtn, say, overlay]);
+
+    var resStars = h("span.guide-results__stars", { "aria-hidden": "true" });
+    var resTitle = h("h2.guide-results__title", { id: "lw-results-title", tabindex: "-1" });
+    var resBest = h("p.guide-results__best");
+    var resNote = h("p.guide-results__note");
+    var againBtn = h("button.px-btn.guide-btn", { type: "button" }, "Play again");
+    var results = h("section.guide-results.run-results", { hidden: true, "aria-labelledby": "lw-results-title" }, [
+      resStars, resTitle, resBest, resNote,
+      h("div.guide-results__actions", null, [againBtn, h("a.px-btn.guide-btn.guide-btn--map", { href: mapHref }, "Tornar al mapa")])
+    ]);
+    var play = h("div.run-play.sort-play.lw-play", null, [banner, box]);
+    var root = h("div.view.view--sections.view--guide.view--sort.view--beam", {
+      style: { "--c": section.color, "--cb": "#C29BFF", "--sc": section.color, "--tone": section.color }
+    }, [
+      PA.views.sections.buildHeader({ backHref: mapHref, backLabel: "Tornar al mapa",
+        context: course.label + " · " + unit.label + " · " + section.name, title: game.title }),
+      h("main.sections.dither.guide-page.sort-page.lw-page", null, [play, results])
+    ]);
+    var all = Object.keys(game.things);
+    all.forEach(function (id) { new Image().src = PA.asset(game.things[id].folder + id + "-400.webp"); });
+
+    var S, raf = 0, timer = 0, cards = [];
+    var STEP = (A1 - A0) / (N - 1), HALF = STEP / 2;
+    function stopAnim() { cancelAnimationFrame(raf); raf = 0; }
+    function setBeam(a) { S.angle = a; beam.style.rotate = a + "deg"; cards.forEach(function (c) { c.el.classList.toggle("is-lit", Math.abs(c.a - a) < HALF); }); }
+    function litCard() { return cards.find(function (c) { return Math.abs(c.a - S.angle) < HALF; }); }
+
+    function newGame() {
+      stopAnim(); clearTimeout(timer);
+      S = { state: "start", order: shuffle(game.rounds), ri: -1, mistakes: 0, roundMistakes: 0, perfect: 0, angle: A0, dir: 1 };
+      results.hidden = true; play.hidden = false; overlay.hidden = false;
+      overlayText.textContent = game.prompt; countEl.textContent = ""; signEl.textContent = ""; say.textContent = "";
+      cardsEl.textContent = ""; cards = []; stopBtn.disabled = true; setBeam(A0);
+    }
+    function startRound() {
+      stopAnim(); clearTimeout(timer);
+      S.ri++;
+      if (S.ri >= S.order.length) return finish();
+      var r = S.order[S.ri];
+      S.state = "play"; S.roundMistakes = 0;
+      countEl.textContent = (S.ri + 1) + "/" + S.order.length;
+      signEl.textContent = "Light up " + game.things[r].the + "!";
+      say.textContent = "";
+      var ids = shuffle([r].concat(shuffle(all.filter(function (id) { return id !== r; })).slice(0, N - 1)));
+      cardsEl.textContent = "";
+      cards = ids.map(function (id, k) {
+        var a = A0 + k * STEP, rad = a * Math.PI / 180;
+        var el = h("div.lw-card", { role: "img", "aria-label": game.things[id].name,
+          style: { left: (CX + RX * Math.sin(rad)) + "%", top: (CY - RY * Math.cos(rad)) + "%" } },
+          h("img.lw-card__img", { src: PA.asset(game.things[id].folder + id + "-400.webp"), alt: "", draggable: "false" }));
+        cardsEl.appendChild(el);
+        return { id: id, a: a, el: el };
+      });
+      stopBtn.disabled = false; stopBtn.focus({ preventScroll: true });
+      var speed = Math.min(game.maxSpeed || 150, (game.speed || 55) + S.ri * (game.faster || 12));   /* graus per segon */
+      var last = performance.now();
+      function step(now) {
+        if (!root.isConnected) return stopAnim();
+        var dt = Math.min(0.05, (now - last) / 1000); last = now;
+        var a = S.angle + S.dir * speed * dt;
+        if (a > A1 + HALF) { a = A1 + HALF; S.dir = -1; } else if (a < A0 - HALF) { a = A0 - HALF; S.dir = 1; }
+        setBeam(a);
+        raf = requestAnimationFrame(step);
+      }
+      raf = requestAnimationFrame(step);
+    }
+    function stop() {
+      if (!S || S.state !== "play") return;
+      var r = S.order[S.ri], c = litCard();
+      if (c && c.id === r) {
+        S.state = "between"; stopAnim(); stopBtn.disabled = true;
+        if (S.roundMistakes === 0) S.perfect++;
+        c.el.classList.add("is-ok");
+        cards.forEach(function (o) { if (o !== c) o.el.classList.add("is-out"); });
+        say.textContent = "Yes! You lit up " + game.things[r].the + "!";
+        timer = setTimeout(function () { if (root.isConnected) startRound(); }, 2200);
+      } else {
+        S.mistakes++; S.roundMistakes++;
+        say.textContent = c ? "Oops! The light is on " + game.things[c.id].the + "." : "Oops! The light is on the sea.";
+        if (c) { c.el.classList.remove("is-no"); void c.el.offsetWidth; c.el.classList.add("is-no"); }
+      }
+    }
+    stopBtn.addEventListener("click", stop);
+    root.addEventListener("keydown", function (e) { if ((e.key === " " || e.key === "Enter") && S && S.state === "play" && e.target !== stopBtn) { e.preventDefault(); stop(); } });
+
+    function finish() {
+      S.state = "end"; stopAnim();
+      var stars = 0;
+      for (var i = 0; i < game.stars.length; i++) if (S.mistakes <= game.stars[i].maxMistakes) { stars = game.stars[i].stars; break; }
+      var res = PA.progression.record(map.stages, PA.progressStore.load(trackId), stageId, stars);
+      if (res.reason !== "locked") { PA.progressStore.save(trackId, res.saved); PA.views.map.setPendingResult(trackId, stageId, res); }
+      resStars.textContent = "";
+      for (var s = 1; s <= 3; s++) resStars.appendChild(h("img.px-star" + (s <= stars ? ".is-earned" : ""), { src: PA.asset(STAR), alt: "", width: "69", height: "67" }));
+      resTitle.textContent = "The lighthouse keeper says thank you! " + S.perfect + " of " + S.order.length + " at the first try.";
+      var bestStars = res.bestStars != null ? res.bestStars : stars;
+      resBest.textContent = "Mistakes: " + S.mistakes + " · Best score: " + bestStars + (bestStars === 1 ? " star" : " stars");
+      var notes = [];
+      if (res.newlyUnlocked && res.newlyUnlocked.length) {
+        var opened = map.stages.find(function (st) { return st.id === res.newlyUnlocked[0]; });
+        notes.push("Stage " + opened.index + " is now open on the map!");
+      }
+      resNote.textContent = notes.join(" "); resNote.hidden = !notes.length;
+      setTimeout(function () { play.hidden = true; results.hidden = false; resTitle.focus({ preventScroll: true }); }, 300);
+    }
+    overlayBtn.addEventListener("click", function () { overlay.hidden = true; startRound(); });
+    againBtn.addEventListener("click", newGame);
+    newGame();
+    return root;
+  }
+  return { build: build };
+})();
+
+</script>
+  <script>
+/*
+ * PIXEL ACADEMY — Where is the Dog? (3r · Unit 6 · Grammar 6, mestre 29-11-2026)
+ * ------------------------------------------------------------
+ * Fet i amagar a la ciutat que s'ha construït a Town Builder (mateix plànol i mateixos edificis).
+ * El gosset s'amaga darrere un edifici. El codi tria l'amagatall i escriu 2-3 pistes amb preposicions
+ * («It is next to the café.» «It isn't opposite the park.») que el deixen en un sol lloc; cada partida és diferent.
+ * L'alumne toca l'edifici: si l'encerta, surt el gosset; si no, l'edifici diu per què no («This is the cinema.
+ * It isn't next to the café.»). Sense àudio (és Grammar). Opcions sense color fins a respondre (BIBLIA).
+ * Dades: PA.dogGames (js/data/grammar-unit6.js) · Estils: css/where-dog.css (fa servir també css/town-builder.css)
+ */
+window.PA = window.PA || {};
+PA.views = PA.views || {};
+PA.dogGames = PA.dogGames || {};
+PA.getDogGame = function (id) { return PA.dogGames[id] || null; };
+
+PA.views.whereDog = (function () {
+  var h = PA.h;
+  var STAR = "assets/img/map-nodes/stars/star-gold.png";
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function rel(p, q) { return p.row === q.row && Math.abs(p.col - q.col) === 1 ? "next" : (p.col === q.col && p.row !== q.row ? "opposite" : null); }
+
+  /* pistes perquè només un edifici quedi possible: primer les positives, després «isn't» si cal */
+  function makeClues(game, target) {
+    var plots = game.plots, at = {};
+    Object.keys(game.layout).forEach(function (b) { at[game.layout[b]] = b; });
+    var tp = plots.find(function (p) { return p.id === game.layout[target]; });
+    var others = plots.filter(function (p) { return p !== tp && at[p.id]; });
+    var cands = [];
+    others.forEach(function (q) {
+      var r = rel(tp, q);
+      if (r) cands.push({ pos: true, kind: r, ref: at[q.id] });
+      else cands.push({ pos: false, kind: Math.random() < 0.5 ? "next" : "opposite", ref: at[q.id] });
+    });
+    function ok(p, c) { var q = plots.find(function (x) { return x.id === game.layout[c.ref]; }); var r = rel(p, q); return c.pos ? r === c.kind : r !== c.kind; }
+    function left(cl) { return plots.filter(function (p) { return at[p.id] && cl.every(function (c) { return ok(p, c); }); }); }
+    var pos = shuffle(cands.filter(function (c) { return c.pos; })), neg = shuffle(cands.filter(function (c) { return !c.pos; }));
+    /* comença per un «next to» (n'hi pot haver dos de possibles); «opposite» sol ja diria el lloc */
+    pos.sort(function (a, b) { return (a.kind === "next" ? 0 : 1) - (b.kind === "next" ? 0 : 1); });
+    var chosen = [pos[0]];
+    var pool = pos.slice(1).concat(neg);
+    while (left(chosen).length > 1 && pool.length) {
+      /* la pista que més en treu */
+      pool.sort(function (a, b) { return left(chosen.concat([a])).length - left(chosen.concat([b])).length; });
+      chosen.push(pool.shift());
+    }
+    /* sempre almenys 2 pistes: si en sobra una, una negativa que també es compleix */
+    if (chosen.length < 2) { var extra = neg.find(function (c) { return chosen.indexOf(c) < 0; }); if (extra) chosen.push(extra); }
+    return chosen.map(function (c) {
+      var w = c.kind === "next" ? "next to" : "opposite";
+      return { text: "It " + (c.pos ? "is" : "isn't") + " " + w + " " + game.buildings[c.ref].name + ".", c: c };
+    });
+  }
+
+  function build(course, unit, section, stageId) {
+    var map = PA.getMap(section.map);
+    var trackId = course.id + "/" + unit.id + "/" + section.id;
+    var stageData = map.stages.find(function (s) { return s.id === stageId; });
+    var game = PA.getDogGame(stageData.activity);
+    var mapHref = PA.router.sectionHref(course.id, unit.id, section.id);
+
+    var countEl = h("span.sort-count");
+    var cluesEl = h("div.wd-clues", { "aria-live": "polite" });
+    var banner = h("div.run-banner.sort-banner.wd-banner", null, [countEl, cluesEl]);
+    var scene = h("img.tb-scene", { src: PA.asset(game.scene + "-1672.webp"), alt: game.sceneAlt || "", width: "1672", height: "941", draggable: "false" });
+    var plotsEl = h("div.tb-plots");
+    var say = h("p.tb-say", { "aria-live": "polite" });
+    var overlayText = h("p.run-overlay__text");
+    var overlayBtn = h("button.px-btn.guide-btn.run-overlay__btn", { type: "button" }, "Start");
+    var overlay = h("div.run-overlay.tb-overlay", null, [overlayText, overlayBtn]);
+    var box = h("div.tb-box.wd-box", null, [scene, plotsEl, say, overlay]);
+
+    var resStars = h("span.guide-results__stars", { "aria-hidden": "true" });
+    var resTitle = h("h2.guide-results__title", { id: "wd-results-title", tabindex: "-1" });
+    var resBest = h("p.guide-results__best");
+    var resNote = h("p.guide-results__note");
+    var againBtn = h("button.px-btn.guide-btn", { type: "button" }, "Play again");
+    var results = h("section.guide-results.run-results", { hidden: true, "aria-labelledby": "wd-results-title" }, [
+      resStars, resTitle, resBest, resNote,
+      h("div.guide-results__actions", null, [againBtn, h("a.px-btn.guide-btn.guide-btn--map", { href: mapHref }, "Tornar al mapa")])
+    ]);
+    var play = h("div.run-play.sort-play.wd-play", null, [banner, box]);
+    var root = h("div.view.view--sections.view--guide.view--sort.view--dog", {
+      style: { "--c": section.color, "--cb": "#C29BFF", "--sc": section.color, "--tone": section.color }
+    }, [
+      PA.views.sections.buildHeader({ backHref: mapHref, backLabel: "Tornar al mapa",
+        context: course.label + " · " + unit.label + " · " + section.name, title: game.title }),
+      h("main.sections.dither.guide-page.sort-page.wd-page", null, [play, results])
+    ]);
+
+    var S, timer = 0, els = {};
+    function drawTown() {
+      plotsEl.textContent = ""; els = {};
+      Object.keys(game.layout).forEach(function (b) {
+        var p = game.plots.find(function (x) { return x.id === game.layout[b]; });
+        var el = h("button.tb-plot.is-built.wd-house", { type: "button", "aria-label": game.buildings[b].name,
+          style: { left: p.x + "%", top: p.y + "%", width: p.w + "%" } },
+          [h("img.wd-dog", { src: PA.asset(game.dog + "-400.webp"), alt: "", draggable: "false" }),
+           h("img.tb-building", { src: PA.asset(game.folder + b + "-400.webp"), alt: "", draggable: "false" })]);
+        el.addEventListener("click", function () { guess(b, el); });
+        els[b] = el; plotsEl.appendChild(el);
+      });
+    }
+    function newGame() {
+      clearTimeout(timer);
+      S = { state: "start", order: shuffle(Object.keys(game.layout)).slice(0, game.rounds || 6), ri: -1, mistakes: 0, roundMistakes: 0, perfect: 0, clues: [] };
+      results.hidden = true; play.hidden = false; overlay.hidden = false;
+      overlayText.textContent = game.prompt; countEl.textContent = ""; cluesEl.textContent = ""; say.textContent = "";
+      drawTown();
+    }
+    function startRound() {
+      S.ri++;
+      if (S.ri >= S.order.length) return finish();
+      var target = S.order[S.ri];
+      S.state = "play"; S.roundMistakes = 0;
+      countEl.textContent = (S.ri + 1) + "/" + S.order.length;
+      S.clues = makeClues(game, target);
+      cluesEl.textContent = "";
+      cluesEl.appendChild(h("p.wd-clue.wd-clue--q", null, "Where is the dog?"));
+      S.clues.forEach(function (c) { cluesEl.appendChild(h("p.wd-clue", null, c.text)); });
+      say.textContent = "Tap the building!";
+      Object.keys(els).forEach(function (b) { els[b].className = "tb-plot is-built wd-house"; els[b].disabled = false; });
+    }
+    function guess(b, el) {
+      if (S.state !== "play") return;
+      var target = S.order[S.ri];
+      if (b === target) {
+        S.state = "between";
+        if (S.roundMistakes === 0) S.perfect++;
+        el.classList.add("is-found");
+        Object.keys(els).forEach(function (k) { els[k].disabled = true; });
+        say.textContent = "Woof! Here is the dog! It is behind " + game.buildings[b].name + ".";
+        timer = setTimeout(function () { if (root.isConnected) startRound(); }, 2600);
+      } else {
+        S.mistakes++; S.roundMistakes++;
+        el.classList.add("is-empty"); el.disabled = true;
+        /* la primera pista que no compleix aquest edifici */
+        var p = game.plots.find(function (x) { return x.id === game.layout[b]; }), why = "";
+        S.clues.some(function (c) {
+          var q = game.plots.find(function (x) { return x.id === game.layout[c.c.ref]; }), r = rel(p, q);
+          var fine = c.c.pos ? r === c.c.kind : r !== c.c.kind;
+          if (!fine) why = " It " + (c.c.pos ? "isn't" : "is") + " " + (c.c.kind === "next" ? "next to" : "opposite") + " " + game.buildings[c.c.ref].name + ".";
+          return !fine;
+        });
+        say.textContent = "Not here! This is " + game.buildings[b].name + "." + why;
+      }
+    }
+    function finish() {
+      S.state = "end";
+      var stars = 0;
+      for (var i = 0; i < game.stars.length; i++) if (S.mistakes <= game.stars[i].maxMistakes) { stars = game.stars[i].stars; break; }
+      var res = PA.progression.record(map.stages, PA.progressStore.load(trackId), stageId, stars);
+      if (res.reason !== "locked") { PA.progressStore.save(trackId, res.saved); PA.views.map.setPendingResult(trackId, stageId, res); }
+      resStars.textContent = "";
+      for (var s = 1; s <= 3; s++) resStars.appendChild(h("img.px-star" + (s <= stars ? ".is-earned" : ""), { src: PA.asset(STAR), alt: "", width: "69", height: "67" }));
+      resTitle.textContent = "Great detective work! " + S.perfect + " of " + S.order.length + " at the first try.";
+      var bestStars = res.bestStars != null ? res.bestStars : stars;
+      resBest.textContent = "Mistakes: " + S.mistakes + " · Best score: " + bestStars + (bestStars === 1 ? " star" : " stars");
+      var notes = [];
+      if (res.newlyUnlocked && res.newlyUnlocked.length) {
+        var opened = map.stages.find(function (st) { return st.id === res.newlyUnlocked[0]; });
+        notes.push("Stage " + opened.index + " is now open on the map!");
+      }
+      resNote.textContent = notes.join(" "); resNote.hidden = !notes.length;
+      setTimeout(function () { play.hidden = true; results.hidden = false; resTitle.focus({ preventScroll: true }); }, 300);
+    }
+    overlayBtn.addEventListener("click", function () { overlay.hidden = true; startRound(); });
+    againBtn.addEventListener("click", newGame);
+    newGame();
+    return root;
+  }
+  return { build: build, makeClues: makeClues };
+})();
+
+</script>
+  <script>
+/*
  * PIXEL ACADEMY — Pizza Maker! (repte final de Vocabulary, 3r · Unit 3)
  * ------------------------------------------------------------
  * Idea del mestre (22-11-2026): una pizza buida al davant; una comanda diu què ha
@@ -20903,7 +21803,15 @@ PA.views.unit = (function () {
         root = build(course, unit);                                   /* pantalla provisional (sense canvis) */
       } else if (guideStage) {
         /* etapa amb activitat real: guia de camp, Safari Snap!, Secret Zoo Signs, Zoo Express, Find the Action!, Open the Zoo! o les activitats de Grammar */
-        root = PA.getTownGame && PA.getTownGame(guideStage.activity)
+        root = PA.getHuntGame && PA.getHuntGame(guideStage.activity)
+          ? PA.views.magnifyHunt.build(course, unit, section, guideStage.id)            /* Magnifying Glass Hunt (U6) */
+          : PA.getTrailGame && PA.getTrailGame(guideStage.activity)
+          ? PA.views.footprintTrail.build(course, unit, section, guideStage.id)         /* Footprint Trail (U6) */
+          : PA.getBeamGame && PA.getBeamGame(guideStage.activity)
+          ? PA.views.lightTheWay.build(course, unit, section, guideStage.id)            /* Light the Way! (U6) */
+          : PA.getDogGame && PA.getDogGame(guideStage.activity)
+          ? PA.views.whereDog.build(course, unit, section, guideStage.id)               /* Where is the Dog? (U6) */
+          : PA.getTownGame && PA.getTownGame(guideStage.activity)
           ? PA.views.townBuilder.build(course, unit, section, guideStage.id)            /* Town Builder (U6) */
           : PA.getBusGame && PA.getBusGame(guideStage.activity)
           ? PA.views.busStop.build(course, unit, section, guideStage.id)                /* Bus Stop! (U6) */
@@ -20958,7 +21866,7 @@ PA.views.unit = (function () {
       if (PA.fit) PA.fit[fitMain ? "watch" : "stop"](fitMain);
 
       var activity = route.activityId ? PA.getActivity(section.activities, route.activityId) : null;
-      var guide = guideStage ? ((PA.getTownGame && PA.getTownGame(guideStage.activity)) || (PA.getBusGame && PA.getBusGame(guideStage.activity)) || (PA.getWhoGame && PA.getWhoGame(guideStage.activity)) || (PA.getDressGame && PA.getDressGame(guideStage.activity)) || (PA.getRunGame && PA.getRunGame(guideStage.activity)) || (PA.getSortGame && PA.getSortGame(guideStage.activity)) || (PA.getPizzaMaker && PA.getPizzaMaker(guideStage.activity)) || PA.getFieldGuide(guideStage.activity) || PA.getSafariGame(guideStage.activity) || PA.getWordSigns(guideStage.activity) || PA.getExpressGame(guideStage.activity) || PA.getFindActionGame(guideStage.activity) || PA.getOpenZooGame(guideStage.activity) || PA.getGrammarActivity(guideStage.activity) || (PA.getSkillActivity && PA.getSkillActivity(guideStage.activity))) : null;
+      var guide = guideStage ? ((PA.getHuntGame && PA.getHuntGame(guideStage.activity)) || (PA.getTrailGame && PA.getTrailGame(guideStage.activity)) || (PA.getBeamGame && PA.getBeamGame(guideStage.activity)) || (PA.getDogGame && PA.getDogGame(guideStage.activity)) || (PA.getTownGame && PA.getTownGame(guideStage.activity)) || (PA.getBusGame && PA.getBusGame(guideStage.activity)) || (PA.getWhoGame && PA.getWhoGame(guideStage.activity)) || (PA.getDressGame && PA.getDressGame(guideStage.activity)) || (PA.getRunGame && PA.getRunGame(guideStage.activity)) || (PA.getSortGame && PA.getSortGame(guideStage.activity)) || (PA.getPizzaMaker && PA.getPizzaMaker(guideStage.activity)) || PA.getFieldGuide(guideStage.activity) || PA.getSafariGame(guideStage.activity) || PA.getWordSigns(guideStage.activity) || PA.getExpressGame(guideStage.activity) || PA.getFindActionGame(guideStage.activity) || PA.getOpenZooGame(guideStage.activity) || PA.getGrammarActivity(guideStage.activity) || (PA.getSkillActivity && PA.getSkillActivity(guideStage.activity))) : null;
       document.title = (guide ? guide.title + " · " : "") +
         (activity ? activity.title + " · " : "") + (section ? section.name + " · " : "") +
         unit.label + ": " + unit.title + " – Pixel Academy";
