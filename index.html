@@ -3711,7 +3711,7 @@ span.letter-slot.is-filled {
 .rg-overlay { z-index: 6; }
 .rg-say { margin: .6em 0 0; min-height: 1.3em; text-align: center; font-weight: 700; color: #0b1460; font-size: clamp(.95rem, 1.7cqw, 1.3rem); }
 .rg-body { display: grid; gap: 1.6cqw; align-items: start; }
-.rg-body--guide, .rg-body--news { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+.rg-body--guide { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
 .rg-body--order { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
 .rg-body--lost { grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); align-items: center; }
 
@@ -3719,9 +3719,6 @@ span.letter-slot.is-filled {
 .rg-text { background: #fffdf4; box-shadow: 0 0 0 var(--px) var(--outline), 0 calc(var(--px) * 2) 0 0 var(--shadow); padding: 1.2cqw 1.6cqw; }
 .rg-text__title { margin: 0 0 .4em; color: #c0392b; font-size: clamp(1.05rem, 1.9cqw, 1.5rem); }
 .rg-text__p { margin: 0 0 .35em; color: #0b1460; line-height: 1.3; font-size: clamp(.92rem, 1.55cqw, 1.2rem); }
-.rg-text--news { background: #f4f1e8; font-family: Georgia, "Times New Roman", serif; }
-.rg-text--news .rg-text__title { font-family: inherit; color: #1b1b1b; border-bottom: 3px double #1b1b1b; padding-bottom: .2em; }
-.rg-text--news .rg-text__p { color: #222; }
 
 /* guide: escena amb zones per tocar */
 .rg-scenebox { position: relative; aspect-ratio: 4 / 3; width: 100%; max-height: calc(100vh - var(--inner-hero-h) - 175px); justify-self: center;
@@ -3759,20 +3756,37 @@ span.letter-slot.is-filled {
 .px-btn.sk-option.rg-thing img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; pointer-events: none; }
 .px-btn.sk-option.rg-thing.is-out { opacity: .45; }
 
-/* news: frase amb paraules per tocar */
-.rg-newscol { display: grid; gap: 1.2cqw; align-content: start; }
-.rg-newscol__q { margin: 0; font-weight: 700; color: #c0392b; font-size: clamp(1rem, 1.8cqw, 1.4rem); }
-.rg-sentence { margin: 0; line-height: 2.1; font-size: clamp(1.1rem, 2.1cqw, 1.7rem); }
+/* news (mestre 29-11: diari gran i ample a dalt, la frase per corregir a sota) */
+.rg-body--news { grid-template-columns: 1fr; gap: 1.2cqw; }
+.rg-paper { background: #f6f1e1; color: #1d1d1d; font-family: Georgia, "Times New Roman", serif; padding: 1cqw 1.8cqw 1.4cqw;
+  box-shadow: 0 0 0 var(--px) var(--outline), 0 calc(var(--px) * 2) 0 0 var(--shadow), inset 0 0 3cqw rgba(140, 110, 40, .12); rotate: -.4deg; }
+.rg-paper__mast { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 1cqw; border-bottom: .45cqw double #1d1d1d; padding-bottom: .4cqw; }
+.rg-paper__mast .rg-paper__date { font-style: italic; font-size: clamp(.8rem, 1.25cqw, 1rem); }
+.rg-paper__mast .rg-paper__date:last-child { text-align: right; }
+.rg-paper__name { margin: 0; font-size: clamp(1.6rem, 3.6cqw, 2.9rem); letter-spacing: .06em; font-weight: 900; line-height: 1; }
+.rg-paper__body { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); gap: 1.6cqw; margin-top: .9cqw; align-items: start; }
+.rg-paper__story { columns: 2; column-gap: 1.6cqw; column-rule: 1px solid #b9ad8c; }
+.rg-paper__headline { column-span: all; margin: 0 0 .5cqw; font-size: clamp(1.15rem, 2.2cqw, 1.8rem); color: #b0281b; }
+.rg-paper__p { margin: 0 0 .55em; line-height: 1.35; font-size: clamp(.95rem, 1.7cqw, 1.35rem); break-inside: avoid; }
+.rg-paper__photo { margin: 0; padding: .5cqw; background: #fff; box-shadow: 0 0 0 calc(var(--px) * .7) #1d1d1d; rotate: 1.2deg; }
+.rg-paper__photo img { display: block; width: 100%; height: auto; filter: sepia(.15); }
+
+.rg-desk { background: #fff; padding: 1cqw 1.6cqw; box-shadow: 0 0 0 var(--px) var(--outline), 0 calc(var(--px) * 2) 0 0 var(--shadow);
+  display: grid; grid-template-columns: auto 1fr; grid-template-areas: "q s" "q f"; column-gap: 2cqw; row-gap: 1.4cqw; align-items: center; }
+.rg-desk__q { grid-area: q; margin: 0; max-width: 13cqw; font-weight: 700; color: #c0392b; line-height: 1.2; font-size: clamp(1rem, 1.8cqw, 1.4rem); }
+.rg-sentence { grid-area: s; margin: 0; line-height: 1.6; font-size: clamp(1.1rem, 2.1cqw, 1.7rem); }
 .rg-word { border: 0; background: #fff; box-shadow: 0 0 0 .25cqw #0b1460; padding: .1em .35em; font: inherit; font-weight: 700; color: #0b1460; cursor: pointer; }
 .rg-word:hover, .rg-word:focus-visible { background: #fff3c4; }
 .rg-word.is-found { background: #ffe27a; text-decoration: line-through; }
 .rg-word.is-fixed { background: #bff0c8; }
 .rg-word.is-no { background: #ffd0c8; }
-.rg-fix { display: flex; flex-wrap: wrap; gap: 1cqw; }
-.px-btn.sk-option.rg-fixbtn { font-size: clamp(1rem, 1.9cqw, 1.5rem); padding: .3em 1em; }
+.rg-fix { grid-area: f; display: flex; flex-wrap: wrap; gap: 1cqw; min-height: 3.6cqw; }
+.px-btn.sk-option.rg-fixbtn { font-size: clamp(1rem, 1.9cqw, 1.5rem); padding: .2em 1em; }
 
 @media (max-width: 899px) {
   .rg-body--guide, .rg-body--news, .rg-body--lost { grid-template-columns: 1fr; }
+  .rg-desk { grid-template-columns: 1fr; grid-template-areas: "q" "s" "f"; }
+  .rg-desk__q { max-width: none; }
   .rg-body--order { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
   .rg-story__part { grid-template-columns: 14cqw 1fr; }
   .rg-tray { grid-template-columns: 1fr 1fr; }
@@ -11065,11 +11079,14 @@ PA.readGames = PA.readGames || {};
     stars: [{ maxMistakes: 1, stars: 3 }, { maxMistakes: 3, stars: 2 }, { maxMistakes: 999, stars: 1 }]
   };
 
-  /* R4 · Pebble Bay News — notícia (valor: cuidar les coses) + frases amb una paraula equivocada */
+  /* R4 · Pebble Bay News — notícia (valor: cuidar les coses) + frases amb una paraula equivocada.
+     «wrong» és la PARAULA equivocada (mestre 29-11: amb l'índex es marcava la paraula del costat). */
   PA.readGames["3r-u6-r4"] = {
     mode: "news",
     prompt: "Read the Pebble Bay News. Then find the wrong word in each sentence and fix it!",
     textTitle: "PEBBLE BAY NEWS · The Missing Cap",
+    masthead: "PEBBLE BAY NEWS", dateline: "Saturday", headline: "The Missing Cap",
+    photo: K + "mc-4", photoAlt: "In the park, a little brown dog has got James's orange cap.",
     text: [
       "It is Saturday morning. The wind blows James's orange cap away at the bus stop.",
       "His friends Emma, Oscar and Pix help him. Oscar has got a magnifying glass.",
@@ -11078,14 +11095,14 @@ PA.readGames = PA.readGames || {};
       "«Look after your things!» says James. «And look after the dogs too!»"
     ],
     rounds: [
-      { text: "It is Sunday morning.",                           wrong: 2, right: "Saturday", others: ["Monday", "Friday"] },
-      { text: "The wind blows James's blue cap away.",            wrong: 4, right: "orange",   others: ["red", "green"] },
-      { text: "His friends Emma, Oscar and Ruby help him.",       wrong: 5, right: "Pix",      others: ["Mum", "Mr Hill"] },
-      { text: "Oscar has got a magnifying phone.",                wrong: 4, right: "glass",    others: ["cap", "bone"] },
-      { text: "They follow the cat's footprints.",                wrong: 3, right: "dog's",    others: ["bird's", "horse's"] },
-      { text: "They go past the café and the cinema.",            wrong: 6, right: "library",  others: ["school", "farm"] },
-      { text: "In the shop they find a little brown dog.",        wrong: 2, right: "park",     others: ["school", "bus"] },
-      { text: "Emma gives the dog a scarf.",                      wrong: 4, right: "bone",     others: ["phone", "cap"] }
+      { text: "It is Sunday morning.",                           wrong: "Sunday", right: "Saturday", others: ["Monday", "Friday"] },
+      { text: "The wind blows James's blue cap away.",            wrong: "blue", right: "orange",   others: ["red", "green"] },
+      { text: "His friends Emma, Oscar and Ruby help him.",       wrong: "Ruby", right: "Pix",      others: ["Mum", "Mr Hill"] },
+      { text: "Oscar has got a magnifying phone.",                wrong: "phone", right: "glass",    others: ["cap", "bone"] },
+      { text: "They follow the cat's footprints.",                wrong: "cat's", right: "dog's",    others: ["bird's", "horse's"] },
+      { text: "They go past the café and the cinema.",            wrong: "cinema", right: "library",  others: ["school", "farm"] },
+      { text: "In the shop they find a little brown dog.",        wrong: "shop", right: "park",     others: ["school", "bus"] },
+      { text: "Emma gives the dog a scarf.",                      wrong: "scarf", right: "bone",     others: ["phone", "cap"] }
     ],
     stars: [{ maxMistakes: 1, stars: 3 }, { maxMistakes: 4, stars: 2 }, { maxMistakes: 999, stars: 1 }]
   };
@@ -21129,11 +21146,29 @@ PA.views.readingGames = (function () {
 
   /* ---------- news: tocar la paraula equivocada i triar la bona ---------- */
   function news(F, game) {
-    var paper = textPanel(game.textTitle, game.text, "rg-text--news");
+    /* diari a tota l'amplada (capçalera, titular, text a dues columnes i foto) i, a sota, la taula de correccions */
+    var paper = h("article.rg-paper", null, [
+      h("header.rg-paper__mast", null, [
+        h("span.rg-paper__date", null, game.dateline || ""),
+        h("h3.rg-paper__name", null, game.masthead || game.textTitle),
+        h("span.rg-paper__date", null, "Town news")
+      ]),
+      h("div.rg-paper__body", null, [
+        h("div.rg-paper__story", null, [h("h4.rg-paper__headline", null, game.headline || "")].concat(
+          game.text.map(function (p) { return h("p.rg-paper__p", null, p); }))),
+        game.photo ? h("figure.rg-paper__photo", null, h("img", { src: PA.asset(game.photo + "-724.webp"), alt: game.photoAlt || "", width: "724", height: "543", draggable: "false" })) : null
+      ].filter(Boolean))
+    ]);
     var sentence = h("p.rg-sentence", { role: "group", "aria-label": "Sentence" });
     var fix = h("div.rg-fix", { role: "group", "aria-label": "Right words" });
     F.body.appendChild(paper);
-    F.body.appendChild(h("div.rg-newscol", null, [h("p.rg-newscol__q", null, "One word is wrong. Tap it!"), sentence, fix]));
+    F.body.appendChild(h("section.rg-desk", null, [h("p.rg-desk__q", null, "One word is wrong. Tap it!"), sentence, fix]));
+    function clean(w) { return w.replace(/[.,!?«»]/g, ""); }
+    function wrongIndex(r) {
+      var k = r.text.split(" ").map(clean).indexOf(r.wrong);
+      if (k === -1 && window.console) console.warn("Pebble Bay News: no trobo «" + r.wrong + "» a «" + r.text + "»");
+      return k;
+    }
     var S;
     function start() { S = { i: -1, mistakes: 0, order: shuffle(game.rounds), state: "find" }; next(); }
     function next() {
@@ -21154,7 +21189,7 @@ PA.views.readingGames = (function () {
     function tap(k, b) {
       if (S.state !== "find") return;
       var r = S.order[S.i];
-      if (k === r.wrong) {
+      if (k === wrongIndex(r)) {
         S.state = "fix"; b.classList.add("is-found");
         F.say.textContent = "Yes, this word is wrong! Now choose the right word.";
         shuffle([r.right].concat(r.others)).forEach(function (o) {
@@ -21173,7 +21208,8 @@ PA.views.readingGames = (function () {
       var r = S.order[S.i];
       if (o === r.right) {
         S.state = "between"; c.classList.add("is-ok");
-        b.textContent = r.right + (/[.!?]$/.test(r.text.split(" ")[r.wrong]) ? r.text.split(" ")[r.wrong].slice(-1) : "");
+        var orig = r.text.split(" ")[wrongIndex(r)];
+        b.textContent = r.right + (/[.!?]$/.test(orig) ? orig.slice(-1) : "");
         b.classList.remove("is-found"); b.classList.add("is-fixed");
         [].forEach.call(fix.children, function (x) { x.disabled = true; });
         F.say.textContent = "Well done!";
