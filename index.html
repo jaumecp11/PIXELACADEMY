@@ -6473,7 +6473,7 @@ PA.mapScenes = {
   theatre: {
     name: "Stage",
     alt: "Mapa de darrere l'escenari del teatre de l'escola: un sol camí de fusta surt de la porta de baix a l'esquerra, passa pel penja-robes, torna per sota del mirall, puja pel bagul i el castell de cartró i arriba a l'escenari amb el teló vermell.",
-    background: "assets/img/maps/theatre",   /* v2 (29-11, mestre): un sol camí continu; v1 a assets/source/u5/_historic */
+    background: "assets/img/maps/theatre",   /* v3 (29-11, mestre): un sol camí continu, fet amb els mapes d'altres unitats com a referència; v1 a assets/source/u5/_historic (el v2, rebutjat, no es va desar) */
     width: 1484,
     height: 1060,
     nodeWidth: 11,
@@ -10492,7 +10492,8 @@ PA.comicGames["3r-u5-r2"] = {
     ]
   };
 
-  /* L4 · Green Team Radio — escoltar i tocar a l'escena del parc (la de G6, frases noves) */
+  /* L4 · Green Team Radio — escoltar i tocar a l'escena del parc (la de G6). Reunió U5: frases diferents de G6,
+     sobretot de l'aspecte (has got: roba i colors), perquè no sigui el mateix joc amb so */
   PA.skillActivities["3r-u5-l4"] = {
     title: "Green Team Radio", kind: "tap", mode: "listen",
     instruction: "Listen. Tap the right person in the park!",
@@ -10508,14 +10509,14 @@ PA.comicGames["3r-u5-r2"] = {
     ],
     stars: [3, 5, 7],
     items: [
-      { board: "tap", max: 1, say: "Find the girl. She is saving water.", answer: "ruby" },
-      { board: "tap", max: 1, say: "Find the boy. He is planting a tree.", answer: "james" },
-      { board: "tap", max: 1, say: "Find the girl. She is picking up litter.", answer: "emma" },
-      { board: "tap", max: 1, say: "Oh no! This boy is dropping litter.", answer: "oscar" },
-      { board: "tap", max: 1, say: "Who is wasting water? Find him!", answer: "pix" },
-      { board: "tap", max: 1, say: "She {isn't} saving water. She is picking up litter.", answer: "emma" },
-      { board: "tap", max: 1, say: "He {isn't} dropping litter. He is planting a tree.", answer: "james" },
-      { board: "tap", max: 1, say: "She {isn't} picking up litter. She is saving water.", answer: "ruby" }
+      { board: "tap", max: 1, say: "This boy has got an orange cap.", answer: "james" },
+      { board: "tap", max: 1, say: "This girl has got a red coat and yellow boots.", answer: "ruby" },
+      { board: "tap", max: 1, say: "This boy has got curly hair and a backpack.", answer: "oscar" },
+      { board: "tap", max: 1, say: "This girl has got long hair and a yellow bow.", answer: "emma" },
+      { board: "tap", max: 1, say: "He has got blue headphones. He is wasting water!", answer: "pix" },
+      { board: "tap", max: 1, say: "She has got yellow gloves. She is picking up litter.", answer: "emma" },
+      { board: "tap", max: 1, say: "He has got glasses. Oh no! He is dropping litter.", answer: "oscar" },
+      { board: "tap", max: 1, say: "He has got a watering can. He is planting a tree.", answer: "james" }
     ]
   };
 })();
@@ -10572,10 +10573,10 @@ PA.callGames["3r-u5-l3"] = {
       sat: ["beard", "wand"], sun: ["moustache", "pirate-hat"], no: ["crown", "red-nose"] },
     { text: "Hi again! In the dressing room, James has got a wizard hat and a cloak. Emma has got a mask and glasses.",
       sat: ["wizard-hat", "cloak"], sun: ["mask", "glasses"], no: ["wig", "slippers"] },
-    { text: "Guess what! It is very funny! James has got a wig and a big nose. Emma has got a crown and a wand.",
-      sat: ["wig", "red-nose"], sun: ["crown", "wand"], no: ["beard", "moustache"] },
-    { text: "Hello! It is Ruby again. James hasn't got a beard now. He has got glasses and a moustache. Emma has got a cloak and big feet!",
-      sat: ["glasses", "moustache"], sun: ["cloak", "slippers"], no: ["beard", "wizard-hat"] }
+    { text: "Guess what! In the dressing room, James has got a purple wig and a wand. Emma has got glasses and a moustache.",
+      sat: ["wig", "wand"], sun: ["glasses", "moustache"], no: ["crown", "slippers"] },
+    { text: "Hello! It is Ruby again. James hasn't got a wig now. He has got a beard and a cloak. Emma has got a mask and a pirate hat.",
+      sat: ["beard", "cloak"], sun: ["mask", "pirate-hat"], no: ["wig", "red-nose"] }
   ]
 };
 
@@ -10874,14 +10875,14 @@ PA.whoGames = PA.whoGames || {};
       "oscar-moustache": { she: false, has: ["a moustache", "glasses", "curly hair"], alt: "Oscar with a moustache" }
     },
     rounds: [
-      { answer: "emma-pirate",     she: true,  has: ["a moustache"], hasnt: ["glasses"],  clues: ["She has got a moustache.", "She hasn't got glasses."], done: "It is Emma, the pirate!" },
-      { answer: "oscar-moustache", she: false, has: ["a moustache", "glasses"],           clues: ["He has got a moustache.", "He has got glasses."], done: "It is Oscar with a moustache!" },
-      { answer: "ruby-queen",      she: true,  has: ["a cloak"], hasnt: ["a mask"],       clues: ["She has got a cloak.", "She hasn't got a mask."], done: "It is Ruby, the queen!" },
-      { answer: "james-wizard",    she: false, has: ["a beard", "a cloak"],               clues: ["He has got a beard.", "He has got a cloak."], done: "It is James, the wizard!" },
-      { answer: "emma-glasses",    she: true,  has: ["glasses"], hasnt: ["a moustache"],  clues: ["She has got glasses.", "She hasn't got a moustache."], done: "It is Emma with big glasses!" },
-      { answer: "oscar-giant",     she: false, has: ["big feet", "glasses"],              clues: ["He has got big feet.", "He has got glasses."], done: "It is Oscar, the giant!" },
-      { answer: "james-wig",       she: false, has: ["a wig"], hasnt: ["glasses"],        clues: ["He has got a wig.", "He hasn't got glasses."], done: "It is James with a wig!" },
-      { answer: "ruby-mask",       she: true,  has: ["a mask"], hasnt: ["a moustache"],   clues: ["She has got a mask.", "She hasn't got a moustache."], done: "It is Ruby with a mask!" }
+      { answer: "emma-pirate",     she: true,  has: ["a mask", "a moustache"],               clues: ["She has got a mask.", "She has got a moustache."], done: "It is Emma, the pirate!" },
+      { answer: "ruby-queen",      she: true,  has: ["curly hair"], hasnt: ["a mask"],       clues: ["She has got curly hair.", "She hasn't got a mask."], done: "It is Ruby, the queen!" },
+      { answer: "ruby-mask",       she: true,  has: ["curly hair"], hasnt: ["a crown"],      clues: ["She has got curly hair.", "She hasn't got a crown."], done: "It is Ruby with a mask!" },
+      { answer: "oscar-giant",     she: false, has: ["glasses"], hasnt: ["a moustache"],     clues: ["He has got glasses.", "He hasn't got a moustache."], done: "It is Oscar, the giant!" },
+      { answer: "oscar-moustache", she: false, has: ["glasses"], hasnt: ["big feet"],        clues: ["He has got glasses.", "He hasn't got big feet."], done: "It is Oscar with a moustache!" },
+      { answer: "james-wig",       she: false, hasnt: ["glasses", "a beard"],                clues: ["He hasn't got glasses.", "He hasn't got a beard."], done: "It is James with a wig!" },
+      { answer: "james-wizard",    she: false, has: ["a cloak"], hasnt: ["glasses"],         clues: ["He hasn't got glasses.", "He has got a cloak."], done: "It is James, the wizard!" },
+      { answer: "emma-glasses",    she: true,  hasnt: ["a mask", "curly hair"],              clues: ["She hasn't got a mask.", "She hasn't got curly hair."], done: "It is Emma with big glasses!" }
     ],
     stars: [{ maxMistakes: 1, stars: 3 }, { maxMistakes: 4, stars: 2 }, { maxMistakes: 999, stars: 1 }]
   };
@@ -11218,8 +11219,9 @@ window.PA = window.PA || {};
      un cop visible, no s'amaga fins que se surt de l'activitat. Si l'activitat ja porta un Pix
      (Pizza Maker, Pizza Order, The Tuna Thief) o no hi ha lloc al costat, no surt (llavors el
      quadre de resultats porta el seu Pix, css/pix.css). */
-  /* escenes on en Pix ja hi és dibuixat (U2: arribada, a peu, la corda de la campana · U3: dinar, Tuna Thief) */
-  var SCENES_WITH_MASCOT = /skills\/curs-3\/unit-[23]\/(arrivals|getting-walk|bell-\d|lunch|tuna-\d)-\d+\.webp/;
+  /* escenes on en Pix ja hi és dibuixat (U2: arribada, a peu, la corda de la campana · U3: dinar, Tuna Thief ·
+     U5: parc del Green Team Day, còmic Pix and the Hose i la carta d'en Pix amb la mànega, reunió U5 29-11) */
+  var SCENES_WITH_MASCOT = /skills\/curs-3\/unit-[23]\/(arrivals|getting-walk|bell-\d|lunch|tuna-\d)-\d+\.webp|skills\/curs-3\/unit-5\/(gt-park|cb-\d)-\d+\.webp|field-guides\/showtime\/pix-[a-z-]+-\d+\.webp/;
   var SAY = { explica: "Let's learn!", pensa: "Think!", celebra: "Amazing!", anima: "Well done!", retry: "Try again!" };
   var side = null, sideImg = null, sideSay = null, raf = 0, routeKey = null, blocked = false, shown = false;
   function ensureSide() {
@@ -18337,6 +18339,15 @@ PA.views.whoIsIt = (function () {
     return true;
   }
 
+  /* quantes condicions de la ronda compleix un actor que no és el bo */
+  function near(actor, r) {
+    var n = 0;
+    if (r.she === undefined || actor.she === r.she) n++;
+    (r.has || []).forEach(function (f) { if (actor.has.indexOf(f) !== -1) n++; });
+    (r.hasnt || []).forEach(function (f) { if (actor.has.indexOf(f) === -1) n++; });
+    return n;
+  }
+
   function build(course, unit, section, stageId) {
     var map = PA.getMap(section.map);
     var trackId = course.id + "/" + unit.id + "/" + section.id;
@@ -18392,7 +18403,9 @@ PA.views.whoIsIt = (function () {
       r.clues.forEach(function (c) { clueEl.appendChild(h("p.wi-clue", null, c)); });
       say.textContent = "Who is it? Tap the actor!";
       /* 5 actors que no compleixen les pistes + l'actor bo */
-      var others = shuffle(Object.keys(game.actors).filter(function (id) { return id !== r.answer && !matches(game.actors[id], r); }));
+      /* els que s'hi assemblen més van primer (mateix pronom, alguna pista bona): així cal llegir totes les pistes (reunió U5) */
+      var others = shuffle(Object.keys(game.actors).filter(function (id) { return id !== r.answer && !matches(game.actors[id], r); }))
+        .sort(function (a, b) { return near(game.actors[b], r) - near(game.actors[a], r); });
       var ids = shuffle([r.answer].concat(others.slice(0, (game.perRound || 6) - 1)));
       grid.textContent = "";
       ids.forEach(function (id) {
