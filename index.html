@@ -3029,6 +3029,13 @@ span.letter-slot.is-filled {
 .run-arrow { width: 56px; height: 56px; font-size: 1.4rem; padding: 0; opacity: 0.9; }
 @media (pointer: coarse) { .run-arrows { display: flex; } }
 @media (max-width: 640px) { .run-banner { grid-template-columns: auto 1fr auto; } .run-stats { grid-column: 1 / -1; justify-content: center; } }
+
+/* Mestre 29-11-2026: cap capa fosca a l'inici (js/views/start-bar.js). Als jocs amb temps només hi queda el botó Start,
+   sense fons ni text a sobre: l'enunciat va a la barra blanca. */
+.run-overlay.pa-startbar { background: none; pointer-events: none; justify-content: center !important; padding: 16px !important; }
+.run-overlay.pa-startbar > :not(.run-overlay__btn) { display: none; }
+.run-overlay.pa-startbar .run-overlay__btn { pointer-events: auto; margin: 0 !important; font-size: clamp(1.2rem, 2.4vw, 1.9rem); padding: .35em 1.6em; }
+.pa-prompt-line { margin: 0; text-align: center; font-weight: 700; color: #0b1460; grid-column: 1 / -1; font-size: clamp(1rem, 1.9vw, 1.5rem); }
 /* PIXEL ACADEMY — Sort v2 («Fruit or Vegetable?», 3r · Unit 3): escena estàtica amb dues parades.
    Reaprofita la barra i la capa de School Run (css/school-run.css). v1 (caiguda): css/_sort-game-v1-caiguda.css.txt */
 .sort-banner { grid-template-columns: auto 1fr auto; }
@@ -17574,6 +17581,80 @@ PA.fit = (function () {
   }
 
   return { watch: watch, stop: stop };
+})();
+
+</script>
+  <script>
+/*
+ * PIXEL ACADEMY — Sense pantalla de «Start» que tapi l'exercici (mestre 29-11-2026, 21:27)
+ * ------------------------------------------------------------
+ * «Tenim la barra blanca a sobre per a l'enunciat i surt buida; no vull estar al mig de l'exercici amb el fons opac.»
+ * La capa .run-overlay (fons fosc + text + Start) va néixer per a School Run (joc amb temps) i es va copiar a jocs que
+ * no en tenen. Aquest fitxer ho arregla per a tots els motors, sense tocar-los un per un:
+ *   · Jocs SENSE temps: el Start es prem sol en aparèixer (abans que es pinti), l'enunciat va a la barra blanca
+ *     i l'exercici es veu i es juga de seguida.
+ *   · Jocs AMB temps (School Run, Kite Catcher, Light the Way!, Bus Stop!, Musical Statues): es queda el botó Start,
+ *     però sense fons fosc ni text a sobre; l'enunciat va a la barra blanca.
+ * Les altres capes (Paused, final de ronda…) no es toquen: només la d'inici, la que té el botó «Start».
+ */
+window.PA = window.PA || {};
+(function () {
+  var TIMED = ".view--run, .view--kites, .view--beam, .view--bus, .view--statues";
+
+  function bannerLine(view) {
+    var banner = view.querySelector(".run-banner");
+    if (!banner) return null;
+    var ps = banner.querySelectorAll("p");
+    for (var i = 0; i < ps.length; i++) if (!ps[i].closest(".run-stats")) return ps[i];
+    var p = document.createElement("p");
+    p.className = "pa-prompt-line";
+    banner.appendChild(p);
+    return p;
+  }
+  function promptOf(ov) {
+    var t = ov.querySelector(".run-overlay__text");
+    return t ? t.textContent.trim() : "";
+  }
+  function handle(ov) {
+    if (ov.hidden || ov.getAttribute("data-pa-done") === "1") return;
+    var btn = ov.querySelector(".run-overlay__btn");
+    if (!btn || btn.textContent.trim() !== "Start") return;
+    var view = ov.closest(".view"); if (!view) return;
+    var prompt = promptOf(ov), line = bannerLine(view);
+    if (view.matches(TIMED)) {
+      ov.classList.add("pa-startbar");
+      if (line && prompt) { line.textContent = prompt; line.setAttribute("data-pa-prompt", prompt); }
+      if (!btn.getAttribute("data-pa-wired")) {
+        btn.setAttribute("data-pa-wired", "1");
+        btn.addEventListener("click", function () {
+          var l = bannerLine(view);
+          if (l && l.getAttribute("data-pa-prompt") === l.textContent) l.textContent = "";
+          if (l) l.removeAttribute("data-pa-prompt");
+        }, true);
+      }
+      return;
+    }
+    /* sense temps: comença sol */
+    ov.setAttribute("data-pa-done", "1");
+    btn.click();
+    ov.hidden = true;
+    ov.removeAttribute("data-pa-done");
+    if (line && !line.textContent.trim() && prompt) line.textContent = prompt;
+  }
+  function scan(root) {
+    var list = (root.querySelectorAll ? root.querySelectorAll(".run-overlay") : []);
+    for (var i = 0; i < list.length; i++) handle(list[i]);
+    if (root.classList && root.classList.contains("run-overlay")) handle(root);
+  }
+  var mo = new MutationObserver(function (muts) {
+    for (var i = 0; i < muts.length; i++) {
+      var m = muts[i];
+      if (m.type === "attributes") { if (m.target.classList && m.target.classList.contains("run-overlay")) handle(m.target); }
+      else for (var k = 0; k < m.addedNodes.length; k++) if (m.addedNodes[k].nodeType === 1) scan(m.addedNodes[k]);
+    }
+  });
+  function go() { mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden"] }); scan(document.body); }
+  if (document.body) go(); else document.addEventListener("DOMContentLoaded", go);
 })();
 
 </script>
