@@ -3998,15 +3998,15 @@ span.letter-slot.is-filled {
 .sr2-stage.is-slow .sr2-bg { animation-play-state: paused; }
 .sr2-stage.is-slow::after { content: ""; position: absolute; inset: 0; background: rgba(120, 170, 255, .18); pointer-events: none; }
 .sr2-items { position: absolute; inset: 0; }
-.sr2-obj { position: absolute; width: 11%; aspect-ratio: 1; translate: -50% 0; pointer-events: none; }
+.sr2-obj { position: absolute; width: 7.5%; aspect-ratio: 1; translate: -50% 0; pointer-events: none; transition: opacity .3s; }
+.sr2-obj.is-wait { opacity: .55; }
 .sr2-obj img { width: 100%; height: 100%; object-fit: contain; }
-.sr2-obj--word { border-radius: 50%; background: #fff; padding: .4%; box-shadow: 0 0 0 .35vw #0b1460, 0 .5vw 0 .2vw rgba(0, 0, 0, .25); }
-.sr2-obj--word img { border-radius: 50%; object-fit: cover; }
+.sr2-obj--word img { border-radius: 12%; object-fit: cover; box-shadow: 0 0 0 .2vw #0b1460, 0 .35vw 0 .1vw rgba(0, 0, 0, .25); }
 .sr2-obj--hazard img, .sr2-obj--bonus img { filter: drop-shadow(0 .4vw 0 rgba(0, 0, 0, .25)); }
 .sr2-obj--bonus { animation: sr2-bob .6s steps(2, end) infinite; }
 @keyframes sr2-bob { 50% { translate: -50% -6%; } }
-.sr2-obj.is-ok { box-shadow: 0 0 0 .45vw #2e9f4a; }
-.sr2-obj.is-no { box-shadow: 0 0 0 .45vw #c0392b; }
+.sr2-obj.is-ok img { box-shadow: 0 0 0 .4vw #2e9f4a; }
+.sr2-obj.is-no img { box-shadow: 0 0 0 .4vw #c0392b; }
 .sr2-obj.is-pop { animation: sr2-pop .45s steps(3, end) forwards; }
 .sr2-obj.is-land { animation: sr2-land .45s steps(3, end) forwards; }
 @keyframes sr2-pop { to { scale: 1.5; opacity: 0; } }
@@ -4025,6 +4025,17 @@ span.letter-slot.is-filled {
 .sr2-toast.is-bad { color: #c0392b; }
 @keyframes sr2-pop-in { from { scale: 1.4; } }
 @media (max-width: 899px) { .sr2-pad { display: none; } .sr2-wrap { grid-template-columns: 1fr; } .sr2-stats { display: none; } }
+
+/* rètol gran amb la frase, a dalt de l'escena (mestre 30-11): els dibuixos surten de sota seu */
+.sr2-sign { position: absolute; left: 50%; top: 3%; translate: -50% 0; z-index: 2; margin: 0; max-width: 86%; padding: .35em 1.1em;
+  text-align: center; font-weight: 700; color: #0b1460; line-height: 1.15; font-size: clamp(1.3rem, 3.6cqw, 3rem);
+  background: #fffdf2; border-radius: .5em; box-shadow: 0 0 0 .25em #0b1460, 0 .45em 0 .1em rgba(11, 20, 96, .3); }
+.sr2-sign::before, .sr2-sign::after { content: ""; position: absolute; top: -40%; width: .25em; height: 40%; background: #8a5726; }
+.sr2-sign::before { left: 12%; } .sr2-sign::after { right: 12%; }
+.sr2-sign.is-new { animation: sr2-pop-in .35s steps(3, end); }
+.sr2-sign .sr2-neg { color: #c0392b; }
+.sr2-stage { container-type: inline-size; }
+.sr2-toast { top: auto; bottom: 3%; }
 /* PIXEL ACADEMY — Pizza Maker! (3r · Unit 3 · Vocabulary, repte final) */
 .pm-page { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 1.6vh, 18px); }
 .pm-play { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 1.8vh, 20px); width: min(100%, 1180px); }
@@ -11778,11 +11789,13 @@ PA.run2Games["find-the-way"] = {
   cardFolder: "assets/img/field-guides/school/",     /* <word>-400.webp dins les bombolles */
   folder: "assets/img/safari/school-run2/",           /* fons, James i objectes nous (ChatGPT) */
   streak: 5,
+  read: 1.8,                 /* segons per llegir la frase abans que caiguin els dibuixos (mestre 30-11: massa ràpid) */
+  /* hazards: obstacles per ronda (0.5 = una ronda sí i una no); fall: segons que triga a caure */
   levels: [
-    { id: "walk",    name: "Walking",  bg: "bg-village", sprite: ["james-walk-1", "james-walk-2"], height: 27, width: 9, move: 34, fall: 4.6, every: 4.9, hazards: 0, pool: "go" },
-    { id: "scooter", name: "Scooter",  bg: "bg-country", sprite: ["james-scooter"],                height: 27, width: 10, move: 42, fall: 3.9, every: 4.3, hazards: 1, pool: "places" },
-    { id: "bike",    name: "Bike",     bg: "bg-river",   sprite: ["james-bike"],                   height: 27, width: 12, move: 50, fall: 3.4, every: 3.9, hazards: 1, pool: "mix" },
-    { id: "bus",     name: "Bus",      bg: "bg-school",  sprite: ["james-bus"],                    height: 25, width: 23, move: 46, fall: 3.0, every: 3.6, hazards: 2, pool: "rush" }
+    { id: "walk",    name: "Walking",  bg: "bg-village", sprite: ["james-walk-1", "james-walk-2"], height: 27, width: 9, move: 34, fall: 7.5, hazards: 0, pool: "go" },
+    { id: "scooter", name: "Scooter",  bg: "bg-country", sprite: ["james-scooter"],                height: 27, width: 10, move: 40, fall: 6.6, hazards: 0.5, pool: "places" },
+    { id: "bike",    name: "Bike",     bg: "bg-river",   sprite: ["james-bike"],                   height: 27, width: 12, move: 46, fall: 5.9, hazards: 0.8, pool: "mix" },
+    { id: "bus",     name: "Bus",      bg: "bg-school",  sprite: ["james-bus"],                    height: 25, width: 23, move: 44, fall: 5.3, hazards: 1.2, pool: "rush" }
   ],
   words: ["bus", "bike", "scooter", "walk", "village", "mountains", "river", "bridge", "rope"],
   pools: {
@@ -11818,7 +11831,7 @@ PA.run2Games["find-the-way"] = {
   },
   hazards: ["hz-cloud", "hz-pot", "hz-ball"],
   bonuses: { shield: "bn-shield", slow: "bn-clock", star: "bn-star" },
-  bonusChance: 0.22,
+  bonusChance: 0.18,
   stars: { scooter: 1, bike: 2, school: 3 }
 };
 
@@ -22645,7 +22658,8 @@ PA.views = PA.views || {};
 PA.views.schoolRun2 = (function () {
   var h = PA.h;
   var STAR = "assets/img/map-nodes/stars/star-gold.png";
-  var GROUND = 82, MAX_WAVES = 48, ITEM = 11;     /* terra (% alçada), rondes màximes, mida bombolla (% amplada) */
+  var GROUND = 82, MAX_WAVES = 48, ITEM = 7.5, TOP = 22;   /* terra i sortida (% alçada), rondes màximes, mida objecte (% amplada)
+     Mestre 30-11 (18:07): objectes més petits i sense bombolla, més lents i menys, i la frase gran en un rètol a dalt. */
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function rich(el, s) {
     el.textContent = "";
@@ -22677,10 +22691,11 @@ PA.views.schoolRun2 = (function () {
     var items = h("div.sr2-items");
     var hero = h("div.sr2-hero", null, [h("img.sr2-hero__img", { alt: "James", draggable: "false" }), h("span.sr2-hero__shield", { "aria-hidden": "true" })]);
     var toast = h("p.sr2-toast", { "aria-live": "assertive" });
+    var sign = h("p.sr2-sign", { "aria-hidden": "true" });
     var overlayBtn = h("button.px-btn.guide-btn.run-overlay__btn", { type: "button" }, "Start");
     var overlay = h("div.run-overlay", null, [h("p.run-overlay__title", null, game.title),
       h("p.run-overlay__text", null, "Read the sentence and stand under the right picture! 5 in a row: scooter, bike and bus to school."), overlayBtn]);
-    var stage = h("div.sr2-stage", { role: "application", "aria-label": "School Run: move left and right" }, [bgTrack, items, hero, toast, overlay]);
+    var stage = h("div.sr2-stage", { role: "application", "aria-label": "School Run: move left and right" }, [bgTrack, sign, items, hero, toast, overlay]);
     var leftBtn = h("button.px-btn.sr2-pad", { type: "button", "aria-label": "Left" }, "◀");
     var rightBtn = h("button.px-btn.sr2-pad", { type: "button", "aria-label": "Right" }, "▶");
 
@@ -22726,9 +22741,9 @@ PA.views.schoolRun2 = (function () {
       clearTimeout(S.toastT); S.toastT = setTimeout(function () { toast.className = "sr2-toast"; }, 1400);
     }
     function spawnObj(kind, src, x, extra) {
-      var el = h("div.sr2-obj.sr2-obj--" + kind, { style: { left: x + "%", top: "-14%" } }, [h("img", { src: src, alt: extra && extra.alt || "", draggable: "false" })]);
+      var el = h("div.sr2-obj.sr2-obj--" + kind, { style: { left: x + "%", top: TOP + "%" } }, [h("img", { src: src, alt: extra && extra.alt || "", draggable: "false" })]);
       items.appendChild(el);
-      var o = { el: el, kind: kind, x: x, y: -14, speed: (GROUND + 14) / lv().fall * (extra && extra.speedK || 1) };
+      var o = { el: el, kind: kind, x: x, y: TOP, speed: (GROUND - TOP) / lv().fall * (extra && extra.speedK || 1), delay: extra && extra.delay || 0 };
       for (var k in extra) o[k] = extra[k];
       S.objs.push(o); return o;
     }
@@ -22747,16 +22762,17 @@ PA.views.schoolRun2 = (function () {
       var L = lv(), pool = game.pools[L.pool];
       var r; do { r = pool[Math.floor(Math.random() * pool.length)]; } while (pool.length > 1 && r === S.lastR);
       S.lastR = r; S.wave = { r: r, live: true };
-      rich(sentence, r.say);
+      sentence.textContent = "Read the sign. Stand under the right picture!"; rich(sign, r.say); sign.classList.remove("is-new"); void sign.offsetWidth; sign.classList.add("is-new");
       var others = shuffle(game.words.filter(function (w) { return w !== r.answer; })).slice(0, 2);
-      var n = 3 + L.hazards + (Math.random() < game.bonusChance ? 1 : 0);
-      var xs = freeXs(n, 15);
+      var hz = Math.floor(L.hazards) + (Math.random() < L.hazards % 1 ? 1 : 0);
+      var n = 3 + hz + (Math.random() < game.bonusChance ? 1 : 0);
+      var xs = freeXs(n, 13);
       shuffle([r.answer].concat(others)).forEach(function (w, k) {
-        spawnObj("word", PA.asset(game.cardFolder + w + "-400.webp"), xs[k], { word: w, alt: w, wave: S.wave, speedK: 0.92 + Math.random() * 0.16 });
+        spawnObj("word", PA.asset(game.cardFolder + w + "-400.webp"), xs[k], { word: w, alt: w, wave: S.wave, speedK: 0.92 + Math.random() * 0.16, delay: game.read });
       });
       var k = 3;
-      for (var z = 0; z < L.hazards; z++, k++) spawnObj("hazard", A(game.hazards[Math.floor(Math.random() * game.hazards.length)], 400), xs[k], { speedK: 1.05 + Math.random() * 0.25 });
-      if (k < n) { var bk = Object.keys(game.bonuses)[Math.floor(Math.random() * 3)]; spawnObj("bonus", A(game.bonuses[bk], 400), xs[k], { bonus: bk, speedK: 1.1 }); }
+      for (var z = 0; z < hz; z++, k++) spawnObj("hazard", A(game.hazards[Math.floor(Math.random() * game.hazards.length)], 400), xs[k], { speedK: 1 + Math.random() * 0.15, delay: game.read + 0.6 + Math.random() });
+      if (k < n) { var bk = Object.keys(game.bonuses)[Math.floor(Math.random() * 3)]; spawnObj("bonus", A(game.bonuses[bk], 400), xs[k], { bonus: bk, speedK: 1.05, delay: game.read + 0.4 }); }
     }
     function endWave(delay) {
       if (!S.wave || !S.wave.live) return;
@@ -22813,16 +22829,17 @@ PA.views.schoolRun2 = (function () {
       var heroTop = GROUND - L.height + 3;
       S.objs.forEach(function (o) {
         if (o.dead) return;
+        if (o.delay > 0) { o.delay -= dt; o.el.classList.toggle("is-wait", o.delay > 0); return; }
         o.y += o.speed * slow * dt;
         o.el.style.top = o.y + "%";
-        var bottom = o.y + ITEM * 1.6;
+        var bottom = o.y + ITEM * 1.78;
         if (bottom >= heroTop && o.y < GROUND && Math.abs(o.x - S.x) < L.width / 2 + ITEM * 0.3) {
           if (o.kind === "word") { if (o.wave && o.wave.live) { o.dead = true; (o.word === o.wave.r.answer ? correct : wrong)(o); } }
           else if (o.kind === "hazard") hitHazard(o);
           else takeBonus(o);
           return;
         }
-        if (o.y >= GROUND - ITEM * 1.2) {
+        if (o.y >= GROUND - ITEM * 1.5) {
           o.dead = true; o.el.classList.add("is-land");
           if (o.kind === "word" && o.wave && o.wave.live && o.word === o.wave.r.answer) { S.streak = 0; drawDots(); say("Oops! You missed it.", "bad"); endWave(1); }
         }
