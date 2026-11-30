@@ -292,6 +292,19 @@ html.pa-noscroll, html.pa-noscroll body { overflow: hidden; overscroll-behavior:
 @media (max-width: 600px) {
   .brand { top: 13%; }
 }
+
+/* Botó del so dels clics (js/views/home.js · mestre 30-11-2026): dalt a l'esquerra de la capçalera */
+.sound-toggle {
+  position: absolute; top: 12px; left: 12px; z-index: 3;
+  display: grid; place-items: center; width: 52px; height: 46px; padding: 0; cursor: pointer;
+  color: #fff; background: #3b6fd8; border: 0;
+  box-shadow: 0 0 0 3px var(--outline, #0b1460), inset 0 -5px 0 rgba(0, 0, 0, .22), 0 5px 0 0 var(--outline, #0b1460);
+  transition: translate .1s steps(2, end);
+}
+.sound-toggle:hover, .sound-toggle:focus-visible { background: #4f82ea; }
+.sound-toggle:active { translate: 0 3px; box-shadow: 0 0 0 3px var(--outline, #0b1460), inset 0 -3px 0 rgba(0, 0, 0, .22), 0 2px 0 0 var(--outline, #0b1460); }
+.sound-toggle.is-off { background: #8a8fa8; }
+.sound-toggle__icon { width: 30px; height: 24px; }
 /* ============================================================
    Selector de cursos: sis botons rectangulars pixelats
    ============================================================ */
@@ -13434,6 +13447,37 @@ PA.views.home = (function () {
     return h("nav.course-nav", { "aria-label": "Tria el curs" }, h("ul.course-nav__list", null, links));
   }
 
+  /* Botó del so dels clics (mestre 30-11-2026): altaveu amb ones = sona · altaveu amb creu = parat */
+  function soundIcon(isOn) {
+    var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 13 10"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("shape-rendering", "crispEdges");
+    svg.setAttribute("class", "sound-toggle__icon");
+    var r = [[0, 3, 2, 4], [2, 2, 1, 6], [3, 1, 1, 8], [4, 0, 1, 10]];
+    r = r.concat(isOn ? [[6, 3, 1, 4], [8, 1, 1, 2], [9, 3, 1, 4], [8, 7, 1, 2]]
+                      : [[7, 2, 1, 1], [8, 3, 1, 1], [9, 4, 1, 1], [10, 5, 1, 1], [11, 6, 1, 1], [11, 2, 1, 1], [10, 3, 1, 1], [8, 5, 1, 1], [7, 6, 1, 1]]);
+    r.forEach(function (q) { var e = document.createElementNS(NS, "rect"); e.setAttribute("x", q[0]); e.setAttribute("y", q[1]);
+      e.setAttribute("width", q[2]); e.setAttribute("height", q[3]); e.setAttribute("fill", "currentColor"); svg.appendChild(e); });
+    return svg;
+  }
+  function buildSoundToggle() {
+    var btn = h("button.sound-toggle", { type: "button" });
+    function draw() {
+      var isOn = !PA.clickOn || PA.clickOn();
+      btn.textContent = ""; btn.appendChild(soundIcon(isOn));
+      btn.classList.toggle("is-off", !isOn);
+      btn.setAttribute("aria-pressed", isOn ? "true" : "false");
+      btn.setAttribute("aria-label", isOn ? "So dels botons: activat. Prem per parar-lo" : "So dels botons: parat. Prem per activar-lo");
+      btn.title = isOn ? "So dels botons: activat" : "So dels botons: parat";
+    }
+    btn.addEventListener("click", function () {
+      if (!PA.setClickOn) return;
+      PA.setClickOn(!PA.clickOn()); draw();
+      if (PA.clickOn()) PA.clickSound();   /* en activar-lo, se sent un clic per confirmar */
+    });
+    draw();
+    return btn;
+  }
+
   function buildHeader() {
     var img = h("img.site-header__bg", Object.assign({
       alt: "", width: "2172", height: "724", decoding: "async", fetchpriority: "high"
@@ -13445,7 +13489,8 @@ PA.views.home = (function () {
         buildTitle(),
         h("p.subject-tag", null, PA.subject)
       ]),
-      buildCourseNav()
+      buildCourseNav(),
+      buildSoundToggle()
     ]);
   }
 
@@ -18262,7 +18307,13 @@ window.PA = window.PA || {};
   function fallback() {   /* si Web Audio no va: element <audio> */
     try { if (!tag) tag = new Audio(DATA); tag.volume = VOLUME; tag.currentTime = 0; var p = tag.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
   }
+  /* Botó de la portada (js/views/home.js · mestre 30-11-2026): activar o parar el clic; es recorda en aquest navegador */
+  var on = true;
+  try { on = localStorage.getItem("pa-click") !== "off"; } catch (e) {}
+  PA.clickOn = function () { return on; };
+  PA.setClickOn = function (v) { on = !!v; try { localStorage.setItem("pa-click", on ? "on" : "off"); } catch (e) {} };
   PA.clickSound = function () {
+    if (!on) return;
     if (!ctx || !buf) return fallback();
     if (ctx.state === "suspended" && ctx.resume) ctx.resume();
     var src = ctx.createBufferSource(), g = ctx.createGain();
