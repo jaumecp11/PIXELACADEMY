@@ -7502,8 +7502,8 @@ PA.activitySets = {
   "3r/unit-1/listening": { screen: "listening", items: [
     { id: "1", title: "Who Am I?",             maxStars: 3, activity: "3r-u1-l1" },
     { id: "2", title: "Animal Action Radio",   maxStars: 3, activity: "3r-u1-l2" },
-    { id: "3", title: "The Zoo Interview",     maxStars: 3, activity: "3r-u1-l3" },
-    { id: "4", title: "Zoo Rescue Mission!",   maxStars: 3, activity: "3r-u1-l4" }
+    { id: "3", title: "The Park Interview",     maxStars: 3, activity: "3r-u1-l3" },
+    { id: "4", title: "Rescue Mission!",   maxStars: 3, activity: "3r-u1-l4" }
   ] }
 };
 
@@ -8985,7 +8985,7 @@ PA.skillActivities = PA.skillActivities || {};
 
   /* L3: l'àudio diu només la pregunta; l'alumne respon segons el que veu */
   PA.skillActivities["3r-u1-l3"] = {
-    title: "The Zoo Interview", kind: "yesno",
+    title: "The Park Interview", kind: "yesno",
     instruction: "Listen to the question. Look and answer!",
     stars: [1, 3, 5],
     answers: ["Yes, they are.", "No, they aren't."],
@@ -9000,9 +9000,9 @@ PA.skillActivities = PA.skillActivities || {};
   };
 
   PA.skillActivities["3r-u1-l4"] = {
-    title: "Zoo Rescue Mission!", kind: "pick", mode: "listen",
+    title: "Rescue Mission!", kind: "pick", mode: "listen",
     instruction: "Listen carefully. Find the right animal!",
-    intro: "The zoo has lost its animal signs. Listen to the guide and help!",
+    intro: "The park has lost its animal signs. Listen to the guide and help!",
     stars: [1, 4, 7],
     items: [
       { say: "These animals are big. They drink water.",               options: ["hippo", "seal", "panda"],      answer: "hippo" },
@@ -9012,7 +9012,7 @@ PA.skillActivities = PA.skillActivities || {};
       { say: "These animals don't walk on land. They play in the sea.", options: ["tortoise", "dolphin", "tiger"], answer: "dolphin" },
       { say: "These animals aren't small. They live in the oceans.",   options: ["seal", "whale", "panda"],      answer: "whale" },
       { say: "These animals don't eat meat. They eat grass.",          options: ["tiger", "tortoise", "seal"],   answer: "tortoise" },
-      { say: "These animals sleep in trees. They don't eat meat.",     options: ["gorilla", "panda", "dolphin"], answer: "panda" }
+      { say: "These animals sleep in trees. They eat bamboo.",      options: ["gorilla", "panda", "dolphin"], answer: "panda" }
     ]
   };
 
