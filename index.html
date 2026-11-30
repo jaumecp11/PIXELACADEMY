@@ -295,7 +295,7 @@ html.pa-noscroll, html.pa-noscroll body { overflow: hidden; overscroll-behavior:
 
 /* Botó del so dels clics (js/views/home.js · mestre 30-11-2026): dalt a l'esquerra de la capçalera */
 .sound-toggle {
-  position: absolute; top: 12px; left: 12px; z-index: 3;
+  position: relative;
   display: grid; place-items: center; width: 52px; height: 46px; padding: 0; cursor: pointer;
   color: #fff; background: #3b6fd8; border: 0;
   box-shadow: 0 0 0 3px var(--outline, #0b1460), inset 0 -5px 0 rgba(0, 0, 0, .22), 0 5px 0 0 var(--outline, #0b1460);
@@ -305,6 +305,10 @@ html.pa-noscroll, html.pa-noscroll body { overflow: hidden; overscroll-behavior:
 .sound-toggle:active { translate: 0 3px; box-shadow: 0 0 0 3px var(--outline, #0b1460), inset 0 -3px 0 rgba(0, 0, 0, .22), 0 2px 0 0 var(--outline, #0b1460); }
 .sound-toggle.is-off { background: #8a8fa8; }
 .sound-toggle__icon { width: 30px; height: 24px; }
+.sound-toggles { position: absolute; top: 12px; left: 12px; z-index: 3; display: flex; gap: 14px; }
+.sound-toggle--music { background: #9b5bd6; }
+.sound-toggle--music:hover, .sound-toggle--music:focus-visible { background: #ad72e3; }
+.sound-toggle.is-off, .sound-toggle.is-off:hover, .sound-toggle.is-off:focus-visible { background: #8a8fa8; }
 /* ============================================================
    Selector de cursos: sis botons rectangulars pixelats
    ============================================================ */
@@ -13459,6 +13463,32 @@ PA.views.home = (function () {
       e.setAttribute("width", q[2]); e.setAttribute("height", q[3]); e.setAttribute("fill", "currentColor"); svg.appendChild(e); });
     return svg;
   }
+  /* Botó de la música (mestre 30-11-2026): nota musical = sona · nota amb creu = parada */
+  function musicIcon(isOn) {
+    var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 13 10"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("shape-rendering", "crispEdges");
+    svg.setAttribute("class", "sound-toggle__icon");
+    var r = [[1, 7, 3, 2], [0, 8, 1, 1], [3, 1, 1, 7], [4, 0, 4, 1], [7, 1, 1, 6], [5, 6, 3, 2], [4, 7, 1, 1], [4, 1, 3, 1]];
+    if (!isOn) r = r.concat([[9, 2, 1, 1], [10, 3, 1, 1], [11, 4, 1, 1], [12, 5, 1, 1], [12, 2, 1, 1], [11, 3, 1, 1], [10, 4, 1, 1], [9, 5, 1, 1]]);
+    r.forEach(function (q) { var e = document.createElementNS(NS, "rect"); e.setAttribute("x", q[0]); e.setAttribute("y", q[1]);
+      e.setAttribute("width", q[2]); e.setAttribute("height", q[3]); e.setAttribute("fill", "currentColor"); svg.appendChild(e); });
+    return svg;
+  }
+  function buildMusicToggle() {
+    var btn = h("button.sound-toggle.sound-toggle--music", { type: "button" });
+    function draw() {
+      var isOn = !PA.musicOn || PA.musicOn();
+      btn.textContent = ""; btn.appendChild(musicIcon(isOn));
+      btn.classList.toggle("is-off", !isOn);
+      btn.setAttribute("aria-pressed", isOn ? "true" : "false");
+      btn.setAttribute("aria-label", isOn ? "Música: activada. Prem per parar-la" : "Música: parada. Prem per activar-la");
+      btn.title = isOn ? "Música: activada" : "Música: parada";
+    }
+    btn.addEventListener("click", function () { if (!PA.setMusicOn) return; PA.setMusicOn(!PA.musicOn()); draw(); });
+    draw();
+    return btn;
+  }
+
   function buildSoundToggle() {
     var btn = h("button.sound-toggle", { type: "button" });
     function draw() {
@@ -13490,7 +13520,7 @@ PA.views.home = (function () {
         h("p.subject-tag", null, PA.subject)
       ]),
       buildCourseNav(),
-      buildSoundToggle()
+      h("div.sound-toggles", null, [buildSoundToggle(), buildMusicToggle()])
     ]);
   }
 
@@ -18334,6 +18364,57 @@ window.PA = window.PA || {};
   }, true);
   /* es prepara en carregar (el context queda en pausa fins al primer toc), així el primer clic ja sona */
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+
+</script>
+  <script>
+/*
+ * PIXEL ACADEMY — Música de fons (mestre 30-11-2026)
+ * ------------------------------------------------------------
+ * «A Very Expensive Mistake» (jazz de pizzicato, 1 min, en bucle), descarregada pel mestre.
+ * Original a assets/source/audio/; a la web, assets/audio/musica-fons.mp3 (96 kbps) com a fitxer de la versió
+ * (el magatzem no admet àudio). Decisions per defecte:
+ *   · sona fluixa (VOLUME) a tota la web i comença al primer toc (els navegadors no deixen que soni sol);
+ *   · es para als Listenings (hi ha la veu de George i la música de Musical Statues) i quan la pestanya no es veu;
+ *   · botó a la portada (js/views/home.js) per activar-la o parar-la; es recorda al navegador («pa-music»).
+ */
+window.PA = window.PA || {};
+(function () {
+  var SRC = "assets/audio/musica-fons.mp3";
+  var VOLUME = 0.16;
+  var on = true, audio = null, fadeT = null;
+  try { on = localStorage.getItem("pa-music") !== "off"; } catch (e) {}
+  function el() {
+    if (!audio) { audio = new Audio(SRC); audio.loop = true; audio.preload = "auto"; audio.volume = 0; }
+    return audio;
+  }
+  function want() { return on && !document.hidden && !(PA.audioOn && PA.audioOn()); }
+  function fade(to, ms, done) {
+    var a = el(), from = a.volume, t0 = performance.now();
+    clearInterval(fadeT);
+    fadeT = setInterval(function () {
+      var k = Math.min(1, (performance.now() - t0) / ms);
+      a.volume = Math.max(0, Math.min(1, from + (to - from) * k));
+      if (k >= 1) { clearInterval(fadeT); if (done) done(); }
+    }, 40);
+  }
+  var started = false;
+  function sync() {
+    var a = el();
+    if (want()) {
+      if (a.paused) { var p = a.play(); if (p && p.catch) p.catch(function () {}); }
+      fade(VOLUME, 600);
+    } else if (!a.paused) {
+      fade(0, 300, function () { if (!want()) a.pause(); });
+    }
+  }
+  PA.musicOn = function () { return on; };
+  PA.setMusicOn = function (v) { on = !!v; try { localStorage.setItem("pa-music", on ? "on" : "off"); } catch (e) {} started = true; sync(); };
+  /* primer toc: ara ja es pot sonar */
+  document.addEventListener("pointerdown", function () { if (!started) { started = true; sync(); } }, true);
+  document.addEventListener("keydown", function () { if (!started) { started = true; sync(); } }, true);
+  window.addEventListener("hashchange", function () { if (started) sync(); });
+  document.addEventListener("visibilitychange", function () { if (started) sync(); });
 })();
 
 </script>
