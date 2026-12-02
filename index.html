@@ -18451,20 +18451,21 @@ window.PA = window.PA || {};
  * PIXEL ACADEMY — Comptes amb Supabase (mestre 30-11-2026)
  * ------------------------------------------------------------
  * Correu + contrasenya. Projecte Supabase «pixel-academy» (eu-west-3): taules perfils i progres (RLS: cadascú el seu;
- * el mestre, jaume200211@gmail.com, ho pot llegir tot). Al donar-se d'alta, un disparador crea el perfil i el progrés.
+ * el mestre ho pot llegir tot). Al donar-se d'alta, un disparador crea el perfil i el progrés.
  * NOMÉS funciona a la versió de GitHub Pages: la web publicada a claude.ai bloqueja les connexions a Supabase (provat).
  * El build de GitHub posa window.PA_ACCOUNTS = true; a l'artifact el panell ho explica i no carrega res.
  * Progrés: tot el bloc de js/progress/store.js va a progres.dades. En entrar es fusiona (millors estrelles, etapes
  * obertes, recorreguts acabats) amb el d'aquest navegador si era de convidat o del mateix compte; si era d'un altre
  * compte, es fa servir el del núvol. En sortir s'esborra el progrés local (ordinadors compartits de l'escola).
- * El mestre entra i el mode mestre s'encén sol; en sortir s'apaga.
+ * El mestre entra i el mode mestre s'encén sol; en sortir s'apaga. Qui és el mestre ho decideix Supabase
+ * (funció es_mestre(), 2-12-2026): el correu del mestre ja no és escrit en aquest codi públic.
  */
 window.PA = window.PA || {};
 PA.account = (function () {
   var URL = "https://qrvqdmvvvyuimrjlgnkz.supabase.co";
   var KEY = "sb_publishable_RAHW17b1-B-sh_WUvldS4w_vBiNJNmd";   /* clau pública (segura al navegador amb RLS) */
   var LIB = "js/vendor/supabase.js";      /* supabase-js 2.45.4 (UMD), servit amb la web: sense dependre de cap CDN */
-  var TEACHER = "jaume200211@gmail.com";
+  var teacher = false;                   /* resposta de Supabase: public.es_mestre() */
   var OWNER = "pixel-academy.owner";     /* de quin compte és el progrés d'aquest navegador */
   var AUTO = "pixel-academy.mestre-auto";
   var enabled = !!window.PA_ACCOUNTS;
@@ -18485,8 +18486,8 @@ PA.account = (function () {
         if (!sb) return ok(null);
         sb.auth.getSession().then(function (r) {
           user = r && r.data && r.data.session ? r.data.session.user : null;
-          emit(); ok(sb);
-          if (user) pull(true);
+          ok(sb);
+          if (user) askTeacher().then(function () { emit(); pull(true); }); else emit();
         });
         sb.auth.onAuthStateChange(function (ev, session) {
           var u = session ? session.user : null;
@@ -18545,10 +18546,15 @@ PA.account = (function () {
     if (!on && lsGet(AUTO) === "1") { PA.mestre.set(false); lsSet(AUTO, null); return true; }
     return false;
   }
+  function askTeacher() {
+    if (!sb || !user) { teacher = false; return Promise.resolve(false); }
+    return sb.rpc("es_mestre").then(function (r) { teacher = !r.error && r.data === true; return teacher; }, function () { teacher = false; return false; });
+  }
   function afterLogin() {
-    var isT = user && String(user.email || "").toLowerCase() === TEACHER;
-    var flip = isT ? teacherMode(true) : false;
-    return pull(!flip).then(function () { if (flip) location.reload(); });
+    return askTeacher().then(function (isT) {
+      var flip = isT ? teacherMode(true) : false;
+      return pull(!flip).then(function () { if (flip) location.reload(); });
+    });
   }
 
   function msg(e) {
@@ -18564,7 +18570,7 @@ PA.account = (function () {
 
   return {
     enabled: function () { return enabled; },
-    teacherEmail: TEACHER,
+    isTeacher: function () { return teacher; },
     load: load,
     user: function () { return user; },
     onChange: function (f) { listeners.push(f); },
@@ -18695,7 +18701,7 @@ PA.views.settings = (function () {
           h("span.pa-win", { title: "Estrelles" }, [icon("star"), h("b", null, String(t.stars))]),
           h("span.pa-win", { title: "Trofeus (camins acabats)" }, [icon("trophy"), h("b", null, String(t.trophies))])
         ]));
-        if (String(u.email).toLowerCase() === A.teacherEmail) body.appendChild(h("p.pa-acc__teacher", null, "Mode mestre activat"));
+        if (A.isTeacher()) body.appendChild(h("p.pa-acc__teacher", null, "Mode mestre activat"));
         var out = h("button.px-btn.pa-acc__btn", { type: "button" }, "Sortir");
         out.addEventListener("click", function () { out.disabled = true; A.signOut(); });
         body.appendChild(out);
