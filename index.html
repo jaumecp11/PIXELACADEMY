@@ -4057,87 +4057,73 @@ span.letter-slot.is-filled {
   .pg-body--pens, .pg-card { grid-template-columns: 1fr; }
   .pg-arrival { display: grid; grid-template-columns: 28% 1fr; align-items: center; max-width: 60%; justify-self: center; }
 }
-/* PIXEL ACADEMY — School Run 2.0 (U2 · Vocabulary, 30-11-2026) */
-.sr2-banner { grid-template-columns: 1fr auto; }
-.sr2-sentence { margin: 0; text-align: center; font-weight: 700; color: #0b1460; font-size: clamp(1.15rem, 2.2vw, 1.85rem); }
-.sr2-neg { color: #c0392b; }
-.sr2-stats { display: flex; align-items: center; gap: 1rem; }
-.sr2-dots { display: flex; gap: .3rem; }
-.sr2-dot { width: 1rem; height: 1rem; background: #fff; box-shadow: 0 0 0 2px #0b1460; }
-.sr2-dot.is-on { background: #ffd23f; }
-.sr2-road { display: flex; align-items: center; gap: .25rem; }
-.sr2-road__icon { width: 2.2rem; height: 2.2rem; object-fit: contain; opacity: .35; filter: grayscale(1); }
-.sr2-road__icon.is-done { opacity: .8; filter: none; }
-.sr2-road__icon.is-on { opacity: 1; filter: none; scale: 1.25; }
-.sr2-road__school { width: 3rem; border-radius: 4px; object-fit: cover; opacity: .5; filter: none; }
-.sr2-wrap { display: grid; grid-template-columns: auto 1fr auto; gap: .6rem; align-items: center; width: 100%; }
-.sr2-pad { font-size: 1.6rem; padding: .5em .4em; touch-action: none; }
-.sr2-stage { position: relative; width: min(100%, calc((100vh - var(--inner-hero-h) - 165px) * 16 / 9)); aspect-ratio: 16 / 9; justify-self: center;
-  overflow: hidden; user-select: none; touch-action: none; cursor: pointer; background: #9fdcff;
-  box-shadow: 0 0 0 var(--px) var(--outline), 0 calc(var(--px) * 2.5) 0 0 var(--shadow); }
-.sr2-bg { position: absolute; inset: 0 auto 0 0; height: 100%; display: flex; width: max-content; animation: sr2-scroll 60s linear infinite; }
-.sr2-bg__img { height: 100%; width: auto; display: block; }
-.sr2-bg__img.is-flip { transform: scaleX(-1); }
-@keyframes sr2-scroll { to { transform: translateX(-50%); } }
-.sr2-stage.is-slow .sr2-bg { animation-play-state: paused; }
-.sr2-stage.is-slow::after { content: ""; position: absolute; inset: 0; background: rgba(120, 170, 255, .18); pointer-events: none; }
-.sr2-items { position: absolute; inset: 0; }
-.sr2-obj { position: absolute; width: 7.5%; aspect-ratio: 1; translate: -50% 0; pointer-events: none; transition: opacity .3s; }
-.sr2-obj.is-wait { opacity: .55; }
-.sr2-obj img { width: 100%; height: 100%; object-fit: contain; }
-.sr2-obj--word img { border-radius: 12%; object-fit: cover; box-shadow: 0 0 0 .2vw #0b1460, 0 .35vw 0 .1vw rgba(0, 0, 0, .25); }
-.sr2-obj--hazard img, .sr2-obj--bonus img { filter: drop-shadow(0 .4vw 0 rgba(0, 0, 0, .25)); }
-.sr2-obj--bonus { animation: sr2-bob .6s steps(2, end) infinite; }
-@keyframes sr2-bob { 50% { translate: -50% -6%; } }
-.sr2-obj.is-ok img { box-shadow: 0 0 0 .4vw #2e9f4a; }
-.sr2-obj.is-no img { box-shadow: 0 0 0 .4vw #c0392b; }
-.sr2-obj.is-pop { animation: sr2-pop .45s steps(3, end) forwards; }
-.sr2-obj.is-land { animation: sr2-land .45s steps(3, end) forwards; }
-@keyframes sr2-pop { to { scale: 1.5; opacity: 0; } }
-@keyframes sr2-land { to { scale: 1.1 .6; opacity: 0; } }
-.sr2-hero { position: absolute; bottom: 18%; translate: -50% 0; z-index: 2; pointer-events: none; transition: width .2s steps(2, end); }
-.sr2-hero__img { display: block; height: 100%; width: auto; }
-.sr2-hero.is-left .sr2-hero__img { transform: scaleX(-1); }
-.sr2-hero.is-hit { animation: sr2-hit .15s steps(2, end) 6; }
-@keyframes sr2-hit { 50% { opacity: .25; } }
-.sr2-hero__shield { position: absolute; inset: -12% -12% -4%; border-radius: 50%; border: .4vw solid rgba(90, 200, 255, .9); background: rgba(150, 220, 255, .2); display: none; }
-.sr2-hero.has-shield .sr2-hero__shield { display: block; animation: sr2-bob .8s steps(2, end) infinite; }
-.sr2-toast { position: absolute; left: 50%; top: 6%; translate: -50% 0; margin: 0; padding: .3em .9em; z-index: 3; font-weight: 700; opacity: 0;
-  font-size: clamp(1rem, 2.2vw, 1.7rem); background: #fff; color: #0b1460; box-shadow: 0 0 0 3px #0b1460; pointer-events: none; }
-.sr2-toast.is-show { opacity: 1; animation: sr2-pop-in .3s steps(3, end); }
-.sr2-toast.is-good { color: #1f7a35; }
-.sr2-toast.is-bad { color: #c0392b; }
-@keyframes sr2-pop-in { from { scale: 1.4; } }
-@media (max-width: 899px) { .sr2-pad { display: none; } .sr2-wrap { grid-template-columns: 1fr; } .sr2-stats { display: none; } }
+/* PIXEL ACADEMY — School Parking! (3r · Unit 2 · Vocabulary, etapa 5, mestre 2-12-2026)
+   Reaprofita la barra de School Run (css/school-run.css) i els textos del Sort (css/sort-game.css).
+   L'anterior, School Run 2.0: css/_historic/school-run2.css.txt */
+.pk-page { --pk-lane: clamp(74px, 14vh, 130px); }
+.pk-play { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.pk-pad { min-width: 3.2em; }
+.pk-say { min-height: 1.2em; }
 
-/* rètol gran amb la frase, a dalt de l'escena (mestre 30-11): els dibuixos surten de sota seu */
-.sr2-sign { position: absolute; left: 50%; top: 3%; translate: -50% 0; z-index: 2; margin: 0; max-width: 86%; padding: .35em 1.1em;
-  text-align: center; font-weight: 700; color: #0b1460; line-height: 1.15; font-size: clamp(1.3rem, 3.6cqw, 3rem);
-  background: #fffdf2; border-radius: .5em; box-shadow: 0 0 0 .25em #0b1460, 0 .45em 0 .1em rgba(11, 20, 96, .3); }
-.sr2-sign::before, .sr2-sign::after { content: ""; position: absolute; top: -40%; width: .25em; height: 40%; background: #8a5726; }
-.sr2-sign::before { left: 12%; } .sr2-sign::after { right: 12%; }
-.sr2-sign.is-new { animation: sr2-pop-in .35s steps(3, end); }
-.sr2-sign .sr2-neg { color: #c0392b; }
-.sr2-stage { container-type: inline-size; }
-.sr2-toast { top: auto; bottom: 3%; }
+.pk-box {
+  position: relative; user-select: none; container-type: inline-size;
+  width: min(100%, calc((100vh - var(--inner-hero-h) - 126px - var(--pk-lane)) * 16 / 9)); aspect-ratio: 1672 / 941;
+  box-shadow: 0 0 0 var(--px) var(--outline), 0 calc(var(--px) * 2.5) 0 0 var(--shadow);
+}
+.pk-scene { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
 
-/* 30-11 18:15 (mestre): escena «allunyada»: cel blau llis i terra llis, personatge petit, objectes sols i lluny */
-.sr2-stage { background: linear-gradient(#7cc9ff, #bfe6ff 85%); }
-.sr2-ground { position: absolute; left: 0; right: 0; bottom: 0; height: 12%; background: #9a9aa8; box-shadow: inset 0 .5cqw 0 #6f6f80; }
-.sr2-stage[data-l="scooter"] .sr2-ground, .sr2-stage[data-l="bike"] .sr2-ground { background: #e3c27e; box-shadow: inset 0 .5cqw 0 #b9944c; }
-.sr2-stage[data-l="walk"] .sr2-ground { background: #8fd16a; box-shadow: inset 0 .5cqw 0 #5ea23d; }
-.sr2-hero { bottom: 12%; }
-.sr2-obj { width: 6%; }
-.sr2-obj img, .sr2-obj--word img { border-radius: 0; box-shadow: none; object-fit: contain; filter: drop-shadow(0 .3cqw 0 rgba(0, 0, 0, .22)); }
-.sr2-obj.is-ok img { filter: drop-shadow(0 0 .5cqw #2e9f4a) drop-shadow(0 0 .3cqw #2e9f4a); }
-.sr2-obj.is-no img { filter: drop-shadow(0 0 .5cqw #c0392b) drop-shadow(0 0 .3cqw #c0392b); }
-.sr2-banner { padding-block: .4em; }
-.sr2-sentence { font-size: clamp(1.4rem, 3vw, 2.6rem); }
-.sr2-sentence.is-new { animation: sr2-pop-in .35s steps(3, end); }
-/* 2-12-2026: a pantalles baixes (1190x540) l'escena s'encongeix i la barra blanca amb ella; el text de la consigna
-   quedava en una columna estreta i feia scroll. La barra ara té una amplada mínima i el text s'adapta. */
-.sr2-banner { width: max(var(--bw), min(100%, 820px)); }
-.sr2-banner .sr2-sentence { font-size: clamp(1.1rem, 2.4vw, 2.6rem); }
+/* rètols: paraula + icona, sempre (el fons no porta cap text) */
+.pk-sign {
+  position: absolute; top: 41%; z-index: 3; transform: translateX(-50%); pointer-events: none;
+  display: flex; align-items: center; gap: .3em; padding: .18em .5em .18em .3em;
+  background: #fff7e0; color: #0b1460; font-weight: 700; font-size: 3.1cqw; line-height: 1; white-space: nowrap;
+  box-shadow: 0 0 0 3px #0b1460, 0 5px 0 3px #0b1460;
+}
+.pk-sign__ico { width: 1.7em; height: 1.7em; object-fit: contain; image-rendering: pixelated; }
+.pk-sign.is-hop { animation: pk-hop .4s steps(3, end); }
+.pk-sign.is-shake { animation: pk-shake .4s steps(4, end); }
+
+/* zones on es toca: tot el quart, del rètol fins a la vorera */
+.pk-zone { position: absolute; top: 39%; height: 53%; z-index: 5; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.pk-zone:hover, .pk-zone:focus-visible { background: rgba(255, 255, 255, .16); outline: 3px dashed rgba(11, 20, 96, .55); outline-offset: -6px; }
+.pk-zone.is-shake { animation: pk-shake .4s steps(4, end); }
+
+/* nens que ja han arribat */
+.pk-layer { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.pk-placed { position: absolute; bottom: 10.5%; width: auto; transform: translateX(-50%); image-rendering: auto;
+  filter: drop-shadow(0 3px 0 rgba(40, 20, 60, .3)); animation: pk-land .35s steps(4, end); }
+.pk-placed--bus { bottom: 9%; transition: left 1.6s cubic-bezier(.5, 0, .9, .6); }
+.pk-placed--bus.is-leaving { left: -20% !important; }
+
+/* franja d'arribades */
+.pk-lane {
+  display: flex; justify-content: center; align-items: flex-end; gap: clamp(16px, 4vw, 56px);
+  width: min(100%, 760px); height: var(--pk-lane); padding: 4px 12px 0;
+  background: #5a6170; box-shadow: 0 0 0 var(--px) var(--outline), inset 0 -10px 0 #3e4452;
+}
+.pk-kid { height: 100%; border: 0; padding: 4px 8px 10px; background: transparent; cursor: pointer; animation: pk-arrive .5s steps(5, end) both; }
+.pk-kid__img { height: 100%; width: auto; display: block; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .35)); pointer-events: none; }
+.pk-kid--bus { padding-top: 14px; }
+.pk-kid:hover .pk-kid__img { transform: translateY(-3px); }
+.pk-kid.is-sel { background: rgba(255, 230, 90, .35); box-shadow: inset 0 0 0 4px #ffd23f; }
+.pk-kid.is-sel .pk-kid__img { animation: pk-bob .6s steps(2, end) infinite; }
+.pk-kid.is-nudge { animation: pk-hop .4s steps(3, end); }
+.pk-kid:focus-visible { outline: 3px dashed #ffd23f; outline-offset: 2px; }
+
+@keyframes pk-hop { 50% { translate: 0 -6px; } }
+@keyframes pk-shake { 25% { translate: -7px 0; } 75% { translate: 7px 0; } }
+@keyframes pk-land { 0% { opacity: 0; translate: 0 -14px; } 60% { opacity: 1; translate: 0 2px; } 100% { translate: 0 0; } }
+@keyframes pk-arrive { 0% { opacity: 0; translate: 60px 0; } 100% { opacity: 1; translate: 0 0; } }
+@keyframes pk-bob { 50% { translate: 0 -4px; } }
+@media (prefers-reduced-motion: reduce) {
+  .pk-placed, .pk-kid, .pk-kid.is-sel .pk-kid__img, .pk-sign.is-hop, .pk-sign.is-shake, .pk-zone.is-shake { animation: none; }
+  .pk-placed--bus { transition: none; }
+}
+
+/* pantalla d'inici: text a dalt i Start a baix (com al Sort) */
+.pk-page .run-overlay { justify-content: flex-start; padding-top: 2.5%; padding-bottom: 6%; z-index: 9; }
+.pk-page .run-overlay__btn { margin-top: auto; }
+.pk-page .run-overlay__text { max-width: none; padding: 8px 16px; background: rgba(10, 15, 77, .82); box-shadow: 0 0 0 3px #0a0f4d; }
 /* PIXEL ACADEMY — Pizza Maker! (3r · Unit 3 · Vocabulary, repte final) */
 .pm-page { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 1.6vh, 18px); }
 .pm-play { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 1.8vh, 20px); width: min(100%, 1180px); }
@@ -7278,7 +7264,7 @@ PA.maps = {
       { id: "stage-3",    type: "exercise",  label: "Secret School Signs", activity: "secret-school-signs", position: { x: 31.1, y: 74.5 } },
       { id: "stage-4",    type: "theory",    label: "Getting to School",   activity: "getting-to-school", position: { x: 14.7, y: 65.0 } },
       { id: "stage-road-signs", type: "exercise", label: "Secret Road Signs", activity: "u2-road-signs", position: { x: 27.9, y: 56.0 } },
-      { id: "stage-5",    type: "game",      label: "School Run!",         activity: "find-the-way",        keepUnlocked: true, position: { x: 47.2, y: 61.6 } },
+      { id: "stage-5",    type: "game",      label: "School Parking!",     activity: "find-the-way",        keepUnlocked: true, position: { x: 47.2, y: 61.6 } },
       { id: "stage-6",    type: "theory",    label: "My School Bag",       activity: "school-bag",          keepUnlocked: true, position: { x: 57.5, y: 48.7 } },
       { id: "stage-bag-signs",  type: "exercise", label: "Secret Bag Signs",  activity: "u2-bag-signs", position: { x: 43.4, y: 34.7 } },
       { id: "stage-snap", type: "game",      label: "School Snap!",        activity: "school-snap",         keepUnlocked: true, position: { x: 62.3, y: 29.8 } },
@@ -11897,69 +11883,47 @@ PA.parkGames = PA.parkGames || {};
 </script>
   <script>
 /*
- * PIXEL ACADEMY — DADES de School Run 2.0 (3r · Unit 2 · Vocabulary, mestre 30-11-2026)
+ * PIXEL ACADEMY — DADES de School Parking! (3r · Unit 2 · Vocabulary, etapa 5, mestre 2-12-2026)
  * ------------------------------------------------------------
- * Substitueix el School Run de carrils (dades a run-games.js, vista a school-run.js: es conserven).
- * James va cap a l'escola en vista de costat i cauen objectes del cel: s'ha de posar sota el que diu la frase.
- * Ratxa de 5 encerts → vehicle següent (walk → scooter → bike → bus); amb 5 al bus arriba a l'escola i guanya.
- * Des del patinet cauen obstacles: si et toquen, baixes un vehicle (decisió del mestre). Bonus: escut, rellotge, estrella.
- * Sense àudio (Vocabulary). Vista: js/views/school-run2.js · Estils: css/school-run2.css
+ * Substitueix School Run 2.0 (coses que cauen del cel: poc inclusiu i s'havia de llegir massa ràpid).
+ * Arriben nens de dos en dos; es toca un nen i després el lloc bo de l'escola: aparcament de bicis,
+ * de patinets, parada del bus o pas de zebra (a peu). 8 arribades, 2 per lloc. Sense rellotge i sense àudio.
+ * Rètols HTML (paraula + icona) sobre el fons de ChatGPT, que no té cap text.
+ * Vista: js/views/school-parking.js · Estils: css/school-parking.css
+ * L'anterior (School Run 2.0) és a js/data/_historic/school-run2.js.txt
  */
 window.PA = window.PA || {};
-PA.run2Games = PA.run2Games || {};
+PA.parkingGames = PA.parkingGames || {};
 
-PA.run2Games["find-the-way"] = {
-  title: "School Run!",
-  /* w-<word>-400.webp: els 9 objectes retallats, sols (mestre 30-11: ni bombolla ni quadrat) */
-  folder: "assets/img/safari/school-run2/",           /* fons, James i objectes nous (ChatGPT) */
-  streak: 5,
-  read: 1.5,                 /* segons per llegir la frase abans que caiguin els dibuixos (mestre 30-11: massa ràpid) */
-  /* hazards: obstacles per ronda (0.5 = una ronda sí i una no); fall: segons que triga a caure */
-  levels: [
-    { id: "walk",    name: "Walking",  bg: "bg-village", sprite: ["james-walk-1", "james-walk-2"], height: 15, width: 5, move: 30, fall: 6.5, hazards: 0, pool: "go" },
-    { id: "scooter", name: "Scooter",  bg: "bg-country", sprite: ["james-scooter"],                height: 15, width: 5.5, move: 34, fall: 5.8, hazards: 0.5, pool: "places" },
-    { id: "bike",    name: "Bike",     bg: "bg-river",   sprite: ["james-bike"],                   height: 15, width: 6.5, move: 38, fall: 5.2, hazards: 0.8, pool: "mix" },
-    { id: "bus",     name: "Bus",      bg: "bg-school",  sprite: ["james-bus"],                    height: 14, width: 13, move: 36, fall: 4.8, hazards: 1.2, pool: "rush" }
+PA.parkingGames["find-the-way"] = {
+  title: "School Parking!",
+  folder: "assets/img/safari/school-parking/",
+  icons: "assets/img/safari/school-run2/",          /* w-bike, w-scooter, w-bus, w-walk (icones dels rètols) */
+  prompt: "Help the children! Tap a child, then tap the right place.",
+  /* llocs, en % del fons (1672×941). zone: on es toca · sign: rètol · slots: on es queden els nens (x del centre) */
+  places: [
+    { id: "bike",    word: "bike",    say: "I go to school by bike.",    zone: { x: 0,  w: 26.5 }, sign: 13.5, slots: [8, 19] },
+    { id: "scooter", word: "scooter", say: "I go to school by scooter.", zone: { x: 26.5, w: 24 }, sign: 38,   slots: [32.5, 43.5] },
+    { id: "bus",     word: "bus",     say: "I go to school by bus.",     zone: { x: 50.5, w: 24 }, sign: 62,   slots: [56, 68.5] },
+    { id: "walk",    word: "walk",    say: "I walk to school.",          zone: { x: 74.5, w: 25.5 }, sign: 87, slots: [81, 93] }
   ],
-  words: ["bus", "bike", "scooter", "walk", "village", "mountains", "river", "bridge", "rope"],
-  pools: {
-    go: [
-      { say: "I go to school by bus.",     answer: "bus" },
-      { say: "I go to school by scooter.", answer: "scooter" },
-      { say: "I walk to school.",          answer: "walk" },
-      { say: "I go to school by bike.",    answer: "bike" }
-    ],
-    places: [
-      { say: "I live in a village.",  answer: "village" },
-      { say: "Look! The mountains!",  answer: "mountains" },
-      { say: "There is a big river.", answer: "river" },
-      { say: "I cross the bridge.",   answer: "bridge" },
-      { say: "I hold the rope.",      answer: "rope" }
-    ],
-    mix: [
-      { say: "I {don't} go by bus. I go by scooter.", answer: "scooter" },
-      { say: "I {don't} walk. I go by bike.",         answer: "bike" },
-      { say: "We cross the river on a bridge.",       answer: "bridge" },
-      { say: "My house is in a small village.",       answer: "village" },
-      { say: "I can see the mountains.",              answer: "mountains" },
-      { say: "I go to school by bus.",                answer: "bus" }
-    ],
-    rush: [
-      { say: "There is {no} bridge! I hold the rope.",       answer: "rope" },
-      { say: "I {don't} go by scooter. I walk to school.",  answer: "walk" },
-      { say: "We go to school by bus.",                      answer: "bus" },
-      { say: "I {don't} go by bike. I go by scooter.",      answer: "scooter" },
-      { say: "The river is near the school.",               answer: "river" },
-      { say: "I {don't} walk. I go by bike.",               answer: "bike" }
-    ]
-  },
-  hazards: ["hz-cloud", "hz-pot", "hz-ball"],
-  bonuses: { shield: "bn-shield", slow: "bn-clock", star: "bn-star" },
-  bonusChance: 0.18,
-  stars: { scooter: 1, bike: 2, school: 3 }
+  /* 8 arribades (2 per lloc). h: alçada en % del fons. Els del bus arriben amb el seu bus, que es queda a la parada. */
+  kids: [
+    { id: "emma-bike",     name: "Emma",  place: "bike",    h: 25 },
+    { id: "james-bike",    name: "James", place: "bike",    h: 25 },
+    { id: "ruby-scooter",  name: "Ruby",  place: "scooter", h: 25 },
+    { id: "oscar-scooter", name: "Oscar", place: "scooter", h: 25 },
+    { id: "oscar-bus",     name: "Oscar", place: "bus",     h: 14, bus: true },
+    { id: "james-bus",     name: "James", place: "bus",     h: 11, bus: true },
+    { id: "emma-walk",     name: "Emma",  place: "walk",    h: 25 },
+    { id: "ruby-walk",     name: "Ruby",  place: "walk",    h: 25 }
+  ],
+  perRound: 2,
+  /* estrelles segons els errors: 3 (0-1), 2 (2-3), 1 (més) */
+  stars: [{ maxMistakes: 1, stars: 3 }, { maxMistakes: 3, stars: 2 }, { maxMistakes: 99, stars: 1 }]
 };
 
-PA.getRun2Game = function (id) { return PA.run2Games[id] || null; };
+PA.getParkingGame = function (id) { return PA.parkingGames[id] || null; };
 
 </script>
   <script>
@@ -23246,257 +23210,175 @@ PA.views.parkGames = (function () {
 </script>
   <script>
 /*
- * PIXEL ACADEMY — School Run 2.0 (3r · Unit 2 · Vocabulary, mestre 30-11-2026)
+ * PIXEL ACADEMY — School Parking! (3r · Unit 2 · Vocabulary, etapa 5, mestre 2-12-2026)
  * ------------------------------------------------------------
- * Vista de costat: James camina pel carrer (fons ChatGPT que es mou) i cauen bombolles amb dibuixos del cel.
- * La frase és a la barra blanca: cal posar-se sota la bombolla bona. 5 encerts seguits → vehicle següent
- * (walk → scooter → bike → bus); 5 encerts al bus → arriba a l'escola (guanya). Des del patinet cauen obstacles:
- * si et toquen, baixes un vehicle. Bonus: escut (un obstacle no compta), rellotge (tot més lent) i estrella (+1 a la ratxa).
- * Controls: ← → (A/D), tocar o arrossegar dins l'escena. Joc amb temps → botó Start (js/views/start-bar.js).
- * Dades: PA.run2Games (js/data/school-run2.js) · Estils: css/school-run2.css · L'antic: js/views/school-run.js
+ * Davant de l'escola hi ha 4 llocs amb rètol (paraula + icona): bike, scooter, bus, walk.
+ * Arriben nens de dos en dos a la franja de sota. Es toca un nen i després el lloc bo:
+ *   encert → el nen hi va i s'hi queda, i la barra diu la seva frase («I go to school by bike.»);
+ *   error → el lloc tremola suaument i es torna a provar.
+ * Al final el bus marxa amb els nens del bus. Estrelles segons els errors (dades). Sense rellotge ni àudio.
+ * Dades: js/data/school-parking.js · Estils: css/school-parking.css
+ * Substitueix School Run 2.0 (js/views/_historic/school-run2.js.txt).
  */
 window.PA = window.PA || {};
 PA.views = PA.views || {};
 
-PA.views.schoolRun2 = (function () {
+PA.views.schoolParking = (function () {
   var h = PA.h;
   var STAR = "assets/img/map-nodes/stars/star-gold.png";
-  var GROUND = 88, MAX_WAVES = 48, ITEM = 6, TOP = 1;   /* terra i sortida (% alçada), rondes màximes, mida objecte (% amplada)
-     Mestre 30-11 (18:07): objectes més petits i sense bombolla, més lents i menys, i la frase gran en un rètol a dalt. */
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function rich(el, s) {
-    el.textContent = "";
-    String(s).split(/(\{[^}]*\})/).forEach(function (p) {
-      if (!p) return;
-      if (p.charAt(0) === "{") el.appendChild(h("strong.sr2-neg", null, p.slice(1, -1))); else el.appendChild(document.createTextNode(p));
-    });
+
+  /* parelles: dos nens de llocs diferents sempre que es pugui */
+  function deal(game) {
+    for (var tries = 0; tries < 40; tries++) {
+      var k = shuffle(game.kids), ok = true;
+      for (var i = 0; i < k.length; i += 2) if (k[i + 1] && k[i].place === k[i + 1].place) ok = false;
+      if (ok) return k;
+    }
+    return shuffle(game.kids);
   }
-  function plain(s) { return String(s).replace(/[{}]/g, ""); }
 
   function build(course, unit, section, stageId) {
     var map = PA.getMap(section.map);
     var trackId = course.id + "/" + unit.id + "/" + section.id;
     var stageData = map.stages.find(function (s) { return s.id === stageId; });
-    var game = PA.getRun2Game(stageData.activity);
+    var game = PA.getParkingGame(stageData.activity);
     var mapHref = PA.router.sectionHref(course.id, unit.id, section.id);
-    var A = function (name, size) { return PA.asset(game.folder + name + "-" + size + ".webp"); };
+    var img = function (id) { return PA.asset(game.folder + id + "-400.webp"); };
+    var placeOf = {}; game.places.forEach(function (p, i) { placeOf[p.id] = i; });
 
-    /* barra: frase + ratxa + vehicles */
-    var sentence = h("p.sr2-sentence", { "aria-live": "polite" });
-    var dots = h("span.sr2-dots", { "aria-label": "Streak" });
-    var road = h("span.sr2-road", { "aria-hidden": "true" }, game.levels.map(function (lv) {
-      return h("img.sr2-road__icon", { src: A(lv.sprite[0], 400), alt: "", "data-l": lv.id });
-    }).concat([h("img.sr2-road__icon.sr2-road__school", { src: A("bg-school", 836), alt: "" })]));
-    var banner = h("div.run-banner.sr2-banner", null, [sentence, h("div.sr2-stats", null, [dots, road])]);
+    /* ---------- DOM ---------- */
+    var countEl = h("span.sort-count");
+    var say = h("p.sort-say.pk-say", { "aria-live": "polite" });
+    var banner = h("div.run-banner.sort-banner", null, [countEl, say, h("span.pk-pad", { "aria-hidden": "true" })]);
 
-    /* escena */
-    var bgTrack = h("div.sr2-bg");
-    var items = h("div.sr2-items");
-    var hero = h("div.sr2-hero", null, [h("img.sr2-hero__img", { alt: "James", draggable: "false" }), h("span.sr2-hero__shield", { "aria-hidden": "true" })]);
-    var toast = h("p.sr2-toast", { "aria-live": "assertive" });
-    var sign = h("p.sr2-sign", { "aria-hidden": "true" });
+    var scene = h("img.pk-scene", { src: PA.asset(game.folder + "fons.webp"), alt: "", width: "1672", height: "941", draggable: "false" });
+    var layer = h("div.pk-layer", { "aria-hidden": "true" });
+    var places = game.places.map(function (p, pi) {
+      var sign = h("span.pk-sign", { style: { left: p.sign + "%" }, "aria-hidden": "true" }, [
+        h("img.pk-sign__ico", { src: PA.asset(game.icons + "w-" + p.id + "-400.webp"), alt: "", draggable: "false" }),
+        h("span.pk-sign__word", null, p.word)]);
+      var zone = h("button.pk-zone", { type: "button", style: { left: p.zone.x + "%", width: p.zone.w + "%" }, "aria-label": p.word });
+      zone.addEventListener("click", function () { choose(pi); });
+      return { sign: sign, zone: zone, used: 0 };
+    });
+    var overlayText = h("p.run-overlay__text", null, game.prompt);
     var overlayBtn = h("button.px-btn.guide-btn.run-overlay__btn", { type: "button" }, "Start");
-    var overlay = h("div.run-overlay", null, [h("p.run-overlay__title", null, game.title),
-      h("p.run-overlay__text", null, "Read the sentence and stand under the right picture! 5 in a row: scooter, bike and bus to school."), overlayBtn]);
-    var stage = h("div.sr2-stage", { role: "application", "aria-label": "School Run: move left and right" }, [h("div.sr2-ground"), items, hero, toast, overlay]);
-    var leftBtn = h("button.px-btn.sr2-pad", { type: "button", "aria-label": "Left" }, "◀");
-    var rightBtn = h("button.px-btn.sr2-pad", { type: "button", "aria-label": "Right" }, "▶");
+    var overlay = h("div.run-overlay", null, [overlayText, overlayBtn]);
+    var box = h("div.pk-box", null, [scene, layer].concat(places.map(function (p) { return p.sign; }), places.map(function (p) { return p.zone; }), [overlay]));
+    var lane = h("div.pk-lane", { role: "group", "aria-label": "Children" });
 
     var resStars = h("span.guide-results__stars", { "aria-hidden": "true" });
-    var resTitle = h("h2.guide-results__title", { id: "sr2-results-title", tabindex: "-1" });
+    var resTitle = h("h2.guide-results__title", { id: "pk-results-title", tabindex: "-1" });
     var resBest = h("p.guide-results__best");
     var resNote = h("p.guide-results__note");
     var againBtn = h("button.px-btn.guide-btn", { type: "button" }, "Play again");
-    var results = h("section.guide-results.run-results", { hidden: true, "aria-labelledby": "sr2-results-title" }, [
+    var results = h("section.guide-results.run-results", { hidden: true, "aria-labelledby": "pk-results-title" }, [
       resStars, resTitle, resBest, resNote,
       h("div.guide-results__actions", null, [againBtn, h("a.px-btn.guide-btn.guide-btn--map", { href: mapHref }, "Tornar al mapa")])
     ]);
-    var play = h("div.run-play.sr2-play", null, [banner, h("div.sr2-wrap", null, [leftBtn, stage, rightBtn])]);
-    var root = h("div.view.view--sections.view--guide.view--run2", {
-      style: { "--c": section.color, "--cb": "#7FE0C8", "--sc": section.color, "--tone": section.color }
+    var play = h("div.run-play.pk-play", null, [banner, box, lane]);
+    var root = h("div.view.view--sections.view--guide.view--parking", {
+      style: { "--c": section.color, "--cb": "#7FE3D6", "--sc": section.color, "--tone": section.color }
     }, [
       PA.views.sections.buildHeader({ backHref: mapHref, backLabel: "Tornar al mapa",
         context: course.label + " · " + unit.label + " · " + section.name, title: game.title }),
-      h("main.sections.dither.guide-page.sr2-page", null, [play, results])
+      h("main.sections.dither.guide-page.pk-page", null, [play, results])
     ]);
+    game.kids.forEach(function (k) { new Image().src = img(k.id); });
 
-    var S, raf = 0, last = 0, keys = {};
-    function lv() { return game.levels[S.level]; }
-    function setLevel(i, why) {
-      S.level = i; S.maxLevel = Math.max(S.maxLevel, i);
-      var L = lv();
-      stage.setAttribute("data-l", L.id);   /* mestre 30-11 18:15: fons llis (cel i terra), sense dibuixos */
-      hero.style.height = L.height + "%";
-      hero.setAttribute("data-l", L.id);
-      S.frame = 0; heroImg();
-      [].forEach.call(road.querySelectorAll(".sr2-road__icon"), function (ic, k) { ic.classList.toggle("is-on", k === i); ic.classList.toggle("is-done", k < i); });
-      if (why) say(why, why.indexOf("Oh") === 0 ? "bad" : "good");
+    /* ---------- partida ---------- */
+    var S, timer = 0;
+    function newGame() {
+      clearTimeout(timer);
+      S = { order: deal(game), next: 0, placed: 0, mistakes: 0, sel: null, waiting: [], busy: false, state: "start" };
+      layer.textContent = ""; lane.textContent = "";
+      places.forEach(function (p) { p.used = 0; });
+      results.hidden = true; play.hidden = false; overlay.hidden = false;
+      say.textContent = ""; hud();
     }
-    function heroImg() { var L = lv(); hero.firstChild.src = A(L.sprite[S.frame % L.sprite.length], 400); }
-    function drawDots() {
-      dots.textContent = "";
-      for (var k = 0; k < game.streak; k++) dots.appendChild(h("span.sr2-dot" + (k < S.streak ? ".is-on" : "")));
+    function hud() { countEl.textContent = S.placed + "/" + game.kids.length; }
+    function select(w) {
+      if (S.busy || S.state !== "play") return;
+      S.sel = w;
+      S.waiting.forEach(function (x) { x.btn.classList.toggle("is-sel", x === w); x.btn.setAttribute("aria-pressed", x === w ? "true" : "false"); });
+      say.textContent = "Where does " + w.kid.name + " go?";
     }
-    function say(t, tone) {
-      toast.textContent = t; toast.className = "sr2-toast is-show is-" + (tone || "good");
-      clearTimeout(S.toastT); S.toastT = setTimeout(function () { toast.className = "sr2-toast"; }, 1400);
+    function round() {
+      lane.textContent = ""; S.waiting = []; S.sel = null;
+      var pick = S.order.slice(S.next, S.next + game.perRound); S.next += pick.length;
+      if (!pick.length) return finish();
+      pick.forEach(function (kid, i) {
+        var btn = h("button.pk-kid" + (kid.bus ? ".pk-kid--bus" : ""), { type: "button", "aria-pressed": "false", "aria-label": kid.name,
+          style: { animationDelay: (i * 0.15) + "s" } }, [h("img.pk-kid__img", { src: img(kid.id), alt: "", draggable: "false" })]);
+        var w = { kid: kid, btn: btn };
+        btn.addEventListener("click", function () { select(w); });
+        S.waiting.push(w); lane.appendChild(btn);
+      });
+      say.textContent = game.prompt;
+      S.state = "play";
+      if (pick.length === 1) select(S.waiting[0]);
     }
-    function spawnObj(kind, src, x, extra) {
-      var el = h("div.sr2-obj.sr2-obj--" + kind, { style: { left: x + "%", top: (TOP - ITEM * 1.8) + "%" } }, [h("img", { src: src, alt: extra && extra.alt || "", draggable: "false" })]);
-      items.appendChild(el);
-      var o = { el: el, kind: kind, x: x, y: TOP - ITEM * 1.8, speed: (GROUND - TOP) / lv().fall * (extra && extra.speedK || 1), delay: extra && extra.delay || 0 };
-      for (var k in extra) o[k] = extra[k];
-      S.objs.push(o); return o;
-    }
-    function freeXs(n, minGap) {
-      for (var t = 0; t < 200; t++) {
-        var xs = []; for (var k = 0; k < n; k++) xs.push(8 + Math.random() * 84);
-        xs.sort(function (a, b) { return a - b; });
-        var ok = true; for (k = 1; k < n; k++) if (xs[k] - xs[k - 1] < minGap) ok = false;
-        if (ok) return shuffle(xs);
+    function choose(pi) {
+      if (S.busy || S.state !== "play") return;
+      var p = places[pi];
+      if (!S.sel) {
+        say.textContent = "Tap a child first!";
+        S.waiting.forEach(function (x) { x.btn.classList.remove("is-nudge"); void x.btn.offsetWidth; x.btn.classList.add("is-nudge"); });
+        return;
       }
-      return [15, 50, 85, 32, 68].slice(0, n);
+      var w = S.sel, kid = w.kid, good = placeOf[kid.place] === pi;
+      if (!good) {
+        S.mistakes++;
+        p.zone.classList.remove("is-shake"); void p.zone.offsetWidth; p.zone.classList.add("is-shake");
+        p.sign.classList.remove("is-shake"); void p.sign.offsetWidth; p.sign.classList.add("is-shake");
+        say.textContent = "Oops! Not there. Try again!";
+        return;
+      }
+      var gp = game.places[pi];
+      var x = gp.slots[Math.min(p.used, gp.slots.length - 1)]; p.used++;
+      var el = h("img.pk-placed" + (kid.bus ? ".pk-placed--bus" : ""), { src: img(kid.id), alt: "", draggable: "false",
+        style: { left: x + "%", height: kid.h + "%" } });
+      layer.appendChild(el);
+      p.sign.classList.remove("is-hop"); void p.sign.offsetWidth; p.sign.classList.add("is-hop");
+      w.btn.remove(); S.waiting.splice(S.waiting.indexOf(w), 1); S.sel = null;
+      S.placed++; hud();
+      say.textContent = "Yes! " + kid.name + ": “" + gp.say + "”";
+      if (S.waiting.length === 1) S.waiting[0].btn.focus({ preventScroll: true });
+      if (!S.waiting.length) { S.busy = true; timer = setTimeout(function () { S.busy = false; round(); }, 1300); }
     }
-    function newWave() {
-      S.waves++;
-      if (S.waves > MAX_WAVES) return finish(false);
-      var L = lv(), pool = game.pools[L.pool];
-      var r; do { r = pool[Math.floor(Math.random() * pool.length)]; } while (pool.length > 1 && r === S.lastR);
-      S.lastR = r; S.wave = { r: r, live: true };
-      rich(sentence, r.say); sentence.classList.remove("is-new"); void sentence.offsetWidth; sentence.classList.add("is-new");
-      var others = shuffle(game.words.filter(function (w) { return w !== r.answer; })).slice(0, 2);
-      var hz = Math.floor(L.hazards) + (Math.random() < L.hazards % 1 ? 1 : 0);
-      var n = 3 + hz + (Math.random() < game.bonusChance ? 1 : 0);
-      var xs = freeXs(n, 13);
-      shuffle([r.answer].concat(others)).forEach(function (w, k) {
-        spawnObj("word", A("w-" + w, 400), xs[k], { word: w, alt: w, wave: S.wave, speedK: 0.92 + Math.random() * 0.16, delay: game.read });
-      });
-      var k = 3;
-      for (var z = 0; z < hz; z++, k++) spawnObj("hazard", A(game.hazards[Math.floor(Math.random() * game.hazards.length)], 400), xs[k], { speedK: 1 + Math.random() * 0.15, delay: game.read + 0.6 + Math.random() });
-      if (k < n) { var bk = Object.keys(game.bonuses)[Math.floor(Math.random() * 3)]; spawnObj("bonus", A(game.bonuses[bk], 400), xs[k], { bonus: bk, speedK: 1.05, delay: game.read + 0.4 }); }
+    function finish() {
+      S.state = "end"; S.busy = true;
+      say.textContent = "Everybody is at school! Bye bye, bus!";
+      layer.querySelectorAll(".pk-placed--bus").forEach(function (b) { b.classList.add("is-leaving"); });
+      timer = setTimeout(results_, 1900);
     }
-    function endWave(delay) {
-      if (!S.wave || !S.wave.live) return;
-      S.wave.live = false;
-      S.objs.forEach(function (o) { if (o.kind === "word" && o.wave === S.wave && !o.dead) { o.dead = true; o.el.classList.add("is-pop"); } });
-      S.nextAt = S.t + (delay || 0.9);
-    }
-    function correct(o) {
-      o.el.classList.add("is-ok"); S.right++;
-      S.streak++; drawDots();
-      if (S.streak >= game.streak) {
-        S.streak = 0; drawDots();
-        if (S.level === game.levels.length - 1) { endWave(0.1); S.state = "won"; say("You are at school!", "good"); return setTimeout(function () { finish(true); }, 900); }
-        setLevel(S.level + 1, "Great! " + game.levels[S.level + 1].name + "!");
-      } else say("Yes! " + o.word, "good");
-      endWave();
-    }
-    function wrong(o) {
-      o.el.classList.add("is-no"); S.wrong++;
-      S.streak = 0; drawDots();
-      say("No! That is «" + o.word + "».", "bad");
-      endWave(1.2);
-    }
-    function hitHazard(o) {
-      o.dead = true; o.el.classList.add("is-pop");
-      if (S.shield) { S.shield = false; hero.classList.remove("has-shield"); return say("Shield!", "good"); }
-      if (S.t < S.safeUntil) return;
-      S.safeUntil = S.t + 1.6; hero.classList.add("is-hit"); setTimeout(function () { hero.classList.remove("is-hit"); }, 900);
-      S.streak = 0; drawDots();
-      if (S.level > 0) setLevel(S.level - 1, "Oh no! Back to " + game.levels[S.level - 1].name.toLowerCase() + ".");
-      else say("Oh no! Be careful!", "bad");
-    }
-    function takeBonus(o) {
-      o.dead = true; o.el.classList.add("is-pop");
-      if (o.bonus === "shield") { S.shield = true; hero.classList.add("has-shield"); say("Shield!", "good"); }
-      if (o.bonus === "slow") { S.slowUntil = S.t + 6; say("Slow time!", "good"); }
-      if (o.bonus === "star") { S.streak = Math.min(game.streak - 1, S.streak + 1); drawDots(); say("+1!", "good"); }
-    }
-    function step(now) {
-      if (!root.isConnected) { cancelAnimationFrame(raf); return; }
-      raf = requestAnimationFrame(step);
-      var dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
-      if (S.state !== "play" || document.hidden) return;
-      S.t += dt;
-      var slow = S.t < S.slowUntil ? 0.5 : 1;
-      stage.classList.toggle("is-slow", slow < 1);
-      /* James */
-      var L = lv(), dir = (keys.l ? -1 : 0) + (keys.r ? 1 : 0);
-      if (S.target != null && !dir) { var d = S.target - S.x; if (Math.abs(d) > 0.6) dir = d > 0 ? 1 : -1; else S.target = null; }
-      if (dir) { S.x = Math.max(L.width / 2, Math.min(100 - L.width / 2, S.x + dir * L.move * dt)); hero.classList.toggle("is-left", dir < 0); }
-      hero.style.left = S.x + "%";
-      S.anim += dt * (dir ? 1 : 0.4); if (S.anim > 0.22) { S.anim = 0; S.frame++; heroImg(); }
-      /* objectes */
-      var heroTop = GROUND - L.height + 3;
-      S.objs.forEach(function (o) {
-        if (o.dead) return;
-        if (o.delay > 0) { o.delay -= dt; return; }
-        o.y += o.speed * slow * dt;
-        o.el.style.top = o.y + "%";
-        var bottom = o.y + ITEM * 1.78;
-        if (bottom >= heroTop && o.y < GROUND && Math.abs(o.x - S.x) < L.width / 2 + ITEM * 0.3) {
-          if (o.kind === "word") { if (o.wave && o.wave.live) { o.dead = true; (o.word === o.wave.r.answer ? correct : wrong)(o); } }
-          else if (o.kind === "hazard") hitHazard(o);
-          else takeBonus(o);
-          return;
-        }
-        if (o.y >= GROUND - ITEM * 1.5) {
-          o.dead = true; o.el.classList.add("is-land");
-          if (o.kind === "word" && o.wave && o.wave.live && o.word === o.wave.r.answer) { S.streak = 0; drawDots(); say("Oops! You missed it.", "bad"); endWave(1); }
-        }
-      });
-      S.objs = S.objs.filter(function (o) { if (o.dead && !o.gone) { o.gone = true; setTimeout(function () { o.el.remove(); }, 450); } return !o.dead; });
-      if (S.wave && !S.wave.live && S.t >= S.nextAt) { S.wave = null; newWave(); }
-      if (!S.wave && S.t >= S.nextAt) newWave();
-    }
-    function finish(win) {
-      if (S.state === "end") return;
-      S.state = "end";
-      var stars = win ? 3 : S.maxLevel >= 2 ? game.stars.bike : S.maxLevel >= 1 ? game.stars.scooter : 0;
+    function results_() {
+      var stars = 1;
+      for (var i = 0; i < game.stars.length; i++) if (S.mistakes <= game.stars[i].maxMistakes) { stars = game.stars[i].stars; break; }
       var res = PA.progression.record(map.stages, PA.progressStore.load(trackId), stageId, stars);
       if (res.reason !== "locked") { PA.progressStore.save(trackId, res.saved); PA.views.map.setPendingResult(trackId, stageId, res); }
       resStars.textContent = "";
       for (var s = 1; s <= 3; s++) resStars.appendChild(h("img.px-star" + (s <= stars ? ".is-earned" : ""), { src: PA.asset(STAR), alt: "", width: "69", height: "67" }));
-      resTitle.textContent = win ? "You are at school! Well done!" : "Good try! You got to the " + game.levels[S.maxLevel].name.toLowerCase() + ".";
+      resTitle.textContent = "Everybody is at school! Mistakes: " + S.mistakes + ".";
       var bestStars = res.bestStars != null ? res.bestStars : stars;
-      resBest.textContent = "Right: " + S.right + " · Wrong: " + S.wrong + " · Best score: " + bestStars + (bestStars === 1 ? " star" : " stars");
+      resBest.textContent = "Best score: " + bestStars + (bestStars === 1 ? " star" : " stars");
       var notes = [];
       if (res.newlyUnlocked && res.newlyUnlocked.length) {
         var opened = map.stages.find(function (st) { return st.id === res.newlyUnlocked[0]; });
         notes.push("Stage " + opened.index + " is now open on the map!");
       }
+      if (stars < 3) notes.push("3 stars: one mistake or none.");
       resNote.textContent = notes.join(" "); resNote.hidden = !notes.length;
-      setTimeout(function () { play.hidden = true; results.hidden = false; resTitle.focus({ preventScroll: true }); }, 400);
+      play.hidden = true; results.hidden = false; resTitle.focus({ preventScroll: true });
     }
-    function reset() {
-      S = { state: "ready", level: 0, maxLevel: 0, streak: 0, x: 50, target: null, objs: [], wave: null, waves: 0, t: 0, nextAt: 0.4,
-            slowUntil: 0, safeUntil: 0, shield: false, frame: 0, anim: 0, right: 0, wrong: 0 };
-      items.textContent = ""; hero.classList.remove("has-shield", "is-hit"); hero.style.left = "50%";
-      setLevel(0); drawDots();
-      sentence.textContent = "Ready?";
-      results.hidden = true; play.hidden = false; overlay.hidden = false;
-    }
-    overlayBtn.addEventListener("click", function () { overlay.hidden = true; S.state = "play"; last = performance.now(); stage.focus && stage.focus(); });
-    againBtn.addEventListener("click", function () { reset(); overlayBtn.click(); });
-    function pointerX(e) { var r = stage.getBoundingClientRect(); return Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)); }
-    stage.addEventListener("pointerdown", function (e) { if (S.state === "play") S.target = pointerX(e); });
-    stage.addEventListener("pointermove", function (e) { if (S.state === "play" && e.buttons) S.target = pointerX(e); });
-    function hold(btn, k) {
-      btn.addEventListener("pointerdown", function (e) { e.preventDefault(); keys[k] = true; });
-      ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { btn.addEventListener(ev, function () { keys[k] = false; }); });
-    }
-    hold(leftBtn, "l"); hold(rightBtn, "r");
-    function onKey(e, v) {
-      if (!root.isConnected) { document.removeEventListener("keydown", kd); document.removeEventListener("keyup", ku); return; }
-      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") { keys.l = v; e.preventDefault(); }
-      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") { keys.r = v; e.preventDefault(); }
-    }
-    function kd(e) { onKey(e, true); } function ku(e) { onKey(e, false); }
-    document.addEventListener("keydown", kd); document.addEventListener("keyup", ku);
-    reset();
-    raf = requestAnimationFrame(step);
+
+    overlayBtn.addEventListener("click", function () { overlay.hidden = true; round(); });
+    againBtn.addEventListener("click", newGame);
+    newGame();
     return root;
   }
+
   return { build: build };
 })();
 
@@ -25101,8 +24983,8 @@ PA.views.unit = (function () {
           ? PA.views.packBag.build(course, unit, section, guideStage.id)         /* Pack the Bag (U4) */
           : PA.getKiteGame && PA.getKiteGame(guideStage.activity)
           ? PA.views.kiteCatcher.build(course, unit, section, guideStage.id)     /* Kite Catcher (U4) */
-          : PA.getRun2Game && PA.getRun2Game(guideStage.activity)
-          ? PA.views.schoolRun2.build(course, unit, section, guideStage.id)               /* School Run 2.0 (U2, 30-11) */
+          : PA.getParkingGame && PA.getParkingGame(guideStage.activity)
+          ? PA.views.schoolParking.build(course, unit, section, guideStage.id)            /* School Parking! (U2, 2-12; abans School Run 2.0) */
           : PA.getRunGame && PA.getRunGame(guideStage.activity)
           ? PA.views.schoolRun.build(course, unit, section, guideStage.id)      /* School Run (19-11-2026) */
           : PA.getPizzaMaker && PA.getPizzaMaker(guideStage.activity)
