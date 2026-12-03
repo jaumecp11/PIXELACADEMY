@@ -13860,11 +13860,19 @@ PA.progressStore = (function () {
  */
 window.PA = window.PA || {};
 
-/* Mode mestre: s'encén/s'apaga tocant 5 cops seguits el títol PIXEL ACADEMY
-   de la portada (js/main.js). Es guarda només en aquest navegador. */
+/* Mode mestre. Es guarda només en aquest navegador.
+   · Web amb comptes (GitHub, window.PA_ACCOUNTS): NOMÉS amb la sessió del mestre oberta. Ho decideix Supabase
+     (js/account.js); sense sessió el mode està apagat i els 5 tocs al títol no fan res (mestre 3-12-2026).
+   · Artifact de claude.ai (sense comptes): s'encén/s'apaga tocant 5 cops seguits el títol PIXEL ACADEMY (js/main.js). */
 PA.mestre = (function () {
   var KEY = "pixel-academy.mestre";
-  function on() { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
+  var SESSION = "sb-qrvqdmvvvyuimrjlgnkz-auth-token";   /* sessió de Supabase desada pel client */
+  function on() {
+    try {
+      if (localStorage.getItem(KEY) !== "1") return false;
+      return !window.PA_ACCOUNTS || !!localStorage.getItem(SESSION);
+    } catch (e) { return false; }
+  }
   function set(v) { try { if (v) localStorage.setItem(KEY, "1"); else localStorage.removeItem(KEY); } catch (e) {} }
   return { on: on, set: set, toggle: function () { set(!on()); return on(); } };
 })();
@@ -18451,7 +18459,12 @@ PA.account = (function () {
         sb.auth.getSession().then(function (r) {
           user = r && r.data && r.data.session ? r.data.session.user : null;
           ok(sb);
-          if (user) askTeacher().then(function () { emit(); pull(true); }); else emit();
+          if (!user) { teacherMode(false); emit(); return; }
+          askTeacher().then(function (isT) {
+            /* el mode mestre segueix el que diu Supabase: s'encén per al mestre i s'apaga per a qualsevol altre compte */
+            if (teacherMode(isT)) return location.reload();
+            emit(); pull(true);
+          });
         });
         sb.auth.onAuthStateChange(function (ev, session) {
           var u = session ? session.user : null;
@@ -18507,7 +18520,9 @@ PA.account = (function () {
   function teacherMode(on) {
     if (!PA.mestre) return false;
     if (on && !PA.mestre.on()) { PA.mestre.set(true); lsSet(AUTO, "1"); return true; }
-    if (!on && lsGet(AUTO) === "1") { PA.mestre.set(false); lsSet(AUTO, null); return true; }
+    if (!on && (lsGet(AUTO) === "1" || (enabled && lsGet("pixel-academy.mestre") === "1"))) {
+      var was = PA.mestre.on(); PA.mestre.set(false); lsSet(AUTO, null); return was;
+    }
     return false;
   }
   function askTeacher() {
@@ -25100,6 +25115,7 @@ PA.views.unit = (function () {
   /* Mode mestre: 5 tocs seguits al títol de la portada l'encenen o l'apaguen */
   var taps = [];
   document.addEventListener("click", function (e) {
+    if (window.PA_ACCOUNTS) return;   /* web amb comptes: el mode mestre només amb la sessió del mestre (3-12-2026) */
     if (!e.target.closest || !e.target.closest(".brand__title")) return;
     var now = Date.now();
     taps = taps.filter(function (t) { return now - t < 2500; });
