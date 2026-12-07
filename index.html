@@ -10211,6 +10211,9 @@ PA.numberWords = ["twelve", "one", "two", "three", "four", "five", "six", "seven
 
 PA.timeWords = function (h, m) {
   var w = PA.numberWords[h % 12 === 0 ? 12 : h % 12];
+  /* 4t U2 (7-12-2026): quarts. «quarter to» diu l'hora següent (8:45 → quarter to nine) */
+  if (m === 15) return "quarter past " + w;
+  if (m === 45) return "quarter to " + PA.numberWords[(h % 12) + 1];
   return m === 30 ? "half past " + w : w + " o'clock";
 };
 
@@ -10238,7 +10241,7 @@ PA.clockHands = function (h, m, opts) {
       dot(x + 0.5, y + 0.5, col);
     }
   }
-  var hh = (h % 12) + (m === 30 ? 0.5 : 0);
+  var hh = (h % 12) + m / 60;   /* l'agulla curta avança amb els minuts (quarts de 4t) */
   hand((m / 60) * 2 * Math.PI, 12, opts.minuteColor || "#2a3a8f");  /* agulla llarga: minuts */
   hand(hh * Math.PI / 6, 8, opts.hourColor || "#e2343f");        /* agulla curta: hores */
   g.fillStyle = "#0a0f4d"; g.fillRect(Math.round(c) - 2, Math.round(c) - 2, 5, 5);
@@ -13360,23 +13363,23 @@ PA.safariGames = PA.safariGames || {};
   }
   PA.guessWhoGames["4t-u1-guess-who"] = {
     title: "Guess Who?", sheets: 2, cards: 15, clues: 8, back: "assets/img/skills/curs-4/unit-1/guess-who/card-back-650.webp",
-    kids: [kid(LK + "long-straight-dark", "Amy", true, "long", "straight", "dark"),
+    kids: [kid(LK + "long-straight-dark", "Rosa", true, "long", "straight", "dark"),
            kid(LK + "long-curly-fair", "Lucy", true, "long", "curly", "fair"),
            kid(LK + "short-curly-dark", "Mia", true, "short", "curly", "dark"),
            kid(LK + "long-straight-red", "Sophie", true, "long", "straight", "red"),
-           kid(LK + "tall-thin-girl", "Nora", true,   /* «Lily» prohibit (llibre) */ "long", "straight", "fair", null, true),
-           kid(LK + "short-curly-red", "Tom", false, "short", "curly", "red"),
+           kid(LK + "tall-thin-girl", "Nora", true,   /* «Lily» prohibit (llibre); 7-12: Amy→Rosa, Tom→Finn, Jack→Harvey, Max→Arlo, Sam→Theo (BIBLIA §1) */ "long", "straight", "fair", null, true),
+           kid(LK + "short-curly-red", "Finn", false, "short", "curly", "red"),
            kid(LK + "short-straight-fair", "Ben", false, "short", "straight", "fair"),
            kid(LK + "short-straight-red", "Theo", false, "short", "straight", "red"),
            kid(LK + "long-curly-dark", "Leo", false, "long", "curly", "dark"),
-           kid(LK + "tall-thin-boy", "Max", false, "short", "straight", "dark", null, true),
+           kid(LK + "tall-thin-boy", "Arlo", false, "short", "straight", "dark", null, true),
            kid(CL + "cold", "Harry", false, "short", "curly", "red", "a cold"),
            kid(CL + "cough", "Chloe", true, "long", "straight", "dark", "a cough"),
            kid(CL + "cut", "Grace", true, "short", "straight", "fair", "a cut"),
            kid(CL + "earache", "Ella", true, "long", "curly", "red", "earache"),
            kid(CL + "headache", "Dan", false, "short", "curly", "dark", "a headache"),
            kid(CL + "stomach-ache", "Kate", true, "long", "curly", "fair", "a stomach-ache"),
-           kid(CL + "temperature", "Jack", false, "short", "straight", "dark", "a temperature"),
+           kid(CL + "temperature", "Harvey", false, "short", "straight", "dark", "a temperature"),
            kid(CL + "toothache", "Noah", false, "short", "curly", "fair", "toothache"),
            kid(CL + "joanna-cough", "Joanna", true, "long", "straight", "fair", "a cough")],
     stars: [{ maxMistakes: 1, stars: 3 }, { maxMistakes: 3, stars: 2 }, { maxMistakes: 999, stars: 1 }]
@@ -26967,14 +26970,19 @@ PA.views.skill = (function () {
         task.appendChild(h("p.sk-line.sk-question", null, it.target));
         if (it.say) task.appendChild(player);
         var start = it.start || [(it.h + 4) % 12 || 12, it.m === 30 ? 0 : 30];
+        /* act.quarters (4t U2): també quarter past / quarter to */
+        var MINS = act.quarters ? [[0, "o'clock"], [15, "quarter past"], [30, "half past"], [45, "quarter to"]] : [[0, "o'clock"], [30, "half past"]];
         clockState = { h: start[0], m: start[1] };
         clockBox = h("div.sk-clockbox.sk-clockbox--big");
         clockBox.appendChild(PA.pixelClock(clockState.h, clockState.m, { label: "Your clock: " + PA.timeWords(clockState.h, clockState.m) }));
         var minus = h("button.px-btn.sk-hand", { type: "button", "aria-label": "Hour back" }, "\u25C0 hour");
         var plus = h("button.px-btn.sk-hand", { type: "button", "aria-label": "Hour forward" }, "hour \u25B6");
-        var oc = h("button.px-btn.wl-chip.sk-chip.sk-min", { type: "button", "data-m": "0", "aria-pressed": "false" }, "o'clock");
-        var hp = h("button.px-btn.wl-chip.sk-chip.sk-min", { type: "button", "data-m": "30", "aria-pressed": "false" }, "half past");
-        function setMin() { [oc, hp].forEach(function (b) { var on = +b.getAttribute("data-m") === clockState.m; b.classList.toggle("is-picked", on); b.setAttribute("aria-pressed", on ? "true" : "false"); }); }
+        var minBtns = MINS.map(function (mm) {
+          var b = h("button.px-btn.wl-chip.sk-chip.sk-min", { type: "button", "data-m": String(mm[0]), "aria-pressed": "false" }, mm[1]);
+          b.addEventListener("click", function () { clockState.m = mm[0]; moved(); });
+          return b;
+        });
+        function setMin() { minBtns.forEach(function (b) { var on = +b.getAttribute("data-m") === clockState.m; b.classList.toggle("is-picked", on); b.setAttribute("aria-pressed", on ? "true" : "false"); }); }
         function moved() {
           if (checked) return;
           clockBox.textContent = "";
@@ -26985,15 +26993,13 @@ PA.views.skill = (function () {
         }
         minus.addEventListener("click", function () { clockState.h = clockState.h === 1 ? 12 : clockState.h - 1; moved(); });
         plus.addEventListener("click", function () { clockState.h = clockState.h === 12 ? 1 : clockState.h + 1; moved(); });
-        oc.addEventListener("click", function () { clockState.m = 0; moved(); });
-        hp.addEventListener("click", function () { clockState.m = 30; moved(); });
         setMin();
         optBtns = [];
-        clockControls = [minus, plus, oc, hp];
+        clockControls = [minus, plus].concat(minBtns);
         task.appendChild(h("div.sk-setclock", null, [
           minus, clockBox, plus
         ]));
-        task.appendChild(h("div.wl-chips.sk-chips", { role: "group", "aria-label": "Minutes" }, [oc, hp]));
+        task.appendChild(h("div.wl-chips.sk-chips", { role: "group", "aria-label": "Minutes" }, minBtns));
       } else if (act.kind === "yesno") {
         if (it.pizza) {
           /* Pizza Order (U3): en Pix pregunta des d'un globus i la pizza és al costat */
