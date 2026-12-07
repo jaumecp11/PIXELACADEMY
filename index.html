@@ -4766,6 +4766,11 @@ span.letter-slot.is-filled {
 .ozoo-pic { position: relative; }
 .sk-mark.ozoo-mark { top: 6px; right: 6px; }
 .sk-mark.ozoo-mark[hidden] { display: none; }
+
+/* 7-12-2026 (4t, Describe Them!): frases de 5 peces amb comes; caselles més estretes perquè la frase hi càpiga */
+.ozoo-sentence:has(> .ozoo-stop:not(:last-child)) { gap: 4px; }
+.ozoo-sentence:has(> .ozoo-stop:not(:last-child)) .ozoo-slot { min-width: clamp(64px, 7.4vw, 112px); padding-inline: 4px; font-size: clamp(1rem, 1.5vw, 1.35rem); }
+.ozoo-sentence:has(> .ozoo-stop:not(:last-child)) .ozoo-slot__hint { font-size: clamp(.7rem, 1vw, .95rem); line-height: 1.1; }
 /* ============================================================
    What are they like? — Grammar 1 (They are / They aren't + adjectiu).
    Targeta amb la il·lustració sencera (transparència original), l'etiqueta
@@ -6706,6 +6711,7 @@ html:not(.pa-audio) .sk-kind--yesno .sk-stage:not(.sk-stage--square) .wl-art { m
 .ls-pairrow > .ls-c__nav { flex: none; }
 .ls-pairrow { margin-top: clamp(4px, 1vh, 10px); }
 .ls-pairrow > .wd-cards:not(.is-contrast) { grid-template-columns: repeat(2, min(var(--card-w), calc((var(--wide-w) - 200px) / 2))); }
+.ls-pairrow > .wd-cards.is-three { grid-template-columns: repeat(3, min(var(--card-w), calc((var(--wide-w) - 230px) / 3))); }   /* 7-12: 3 cartes */
 .ls-pairrow > .wd-cards.is-contrast { grid-template-columns: repeat(2, min(500px, calc((var(--wide-w) - 200px) / 2))); }
 /* la nota, el títol i l'escena es centren sobre les cartes desplaçades */
 .wd-play > .ls-note, .wd-play > .wd-note, .view--wd .wd-play > .wd-title, .view--wd .wd-play > .wd-scene, .view--wd .wd-head { position: relative; left: var(--wide-shift); }
@@ -7422,7 +7428,8 @@ PA.mapScenes = {
     goal: { label: "Clinic", position: { x: 81, y: 20 } },
     slots: [
       { x: 24, y: 91 }, { x: 46, y: 91 }, { x: 68, y: 91 }, { x: 90, y: 79 }, { x: 70, y: 68 },
-      { x: 47, y: 68 }, { x: 24, y: 67 }, { x: 5, y: 50 }, { x: 28, y: 34 }, { x: 55, y: 34 }
+      { x: 47, y: 68 }, { x: 24, y: 67 }, { x: 5, y: 50 }, { x: 28, y: 34 }, { x: 55, y: 34 },
+      { x: 72, y: 34 }   /* 7-12: casella 11 (Vocabulary té una etapa més: Describe Them!) */
     ]
   },
   "pebble-bay": {
@@ -7653,10 +7660,11 @@ PA.maps = {
       { id: "stage-4", type: "theory", label: "Body Check", activity: "4t-u1-body-check" },
       { id: "stage-5", type: "game", label: "Patient Puzzle", activity: "4t-u1-patient-puzzle" },
       { id: "stage-6", type: "theory", label: "Looks Guide", activity: "4t-u1-looks-lesson" },
-      { id: "stage-7", type: "game", label: "Guess Who?", activity: "4t-u1-guess-who" },
-      { id: "stage-8", type: "game", label: "Picture Match", activity: "4t-u1-picture-match" },
-      { id: "stage-9", type: "game", label: "X-Ray Detective", activity: "4t-u1-xray" },
-      { id: "stage-10", type: "challenge", label: "Vocabulary Review", comingSoon: true }
+      { id: "stage-7", type: "exercise", label: "Describe Them!", activity: "4t-u1-describe-them" },
+      { id: "stage-8", type: "game", label: "Guess Who?", activity: "4t-u1-guess-who" },
+      { id: "stage-9", type: "game", label: "Picture Match", activity: "4t-u1-picture-match" },
+      { id: "stage-10", type: "game", label: "X-Ray Detective", activity: "4t-u1-xray" },
+      { id: "stage-11", type: "challenge", label: "Vocabulary Review", comingSoon: true }
     ]
   }),
   /* 4t · Unit 1 — esquelet (6-12-2026): «comingSoon» fins que cada joc estigui fet. Disseny: docs/jocs/curs-4/unitat-1.md */
@@ -8881,7 +8889,7 @@ PA.newOpenZooGame = function (game) {
   return shuffle(game.rounds).map(function (r) {
     /* rondes amb grups explícits (Pizza Builder!, U3): { group, tone, answer, options } */
     if (r.parts) return { id: r.id, image: r.image, mark: r.mark, groups: r.parts.map(function (p) {
-      return { name: p.group, tone: p.tone, answer: p.answer, options: shuffle(p.options), given: !!p.given };
+      return { name: p.group, tone: p.tone, answer: p.answer, options: shuffle(p.options), given: !!p.given, after: p.after || "" };   /* after: coma darrere (4t, 7-12) */
     }) };
     var partner = [];
     game.confusables.forEach(function (p) { var i = p.indexOf(r.action); if (i !== -1) partner.push(p[1 - i]); });
@@ -13317,7 +13325,7 @@ PA.safariGames = PA.safariGames || {};
   function c(img, word, sentence, scale) { return { img: img, word: word, sentence: sentence, scale: scale || 1 }; }
   function k(id, she, length, type, colour, isTall) { return { img: LK + id, she: she, length: length, type: type, colour: colour, tall: !!isTall }; }
   PA.lookLessons = PA.lookLessons || {};
-  PA.lookLessons["4t-u1-looks-lesson"] = {
+  PA.lookLessons["4t-u1-looks-describe"] = {   /* 7-12 12:57: ja no és la teoria (ara és una lliçó com What's the Matter?); queda per a un repàs */
     title: "Looks Guide",
     parts: [
       { title: "Long or short?", say: "Look at the hair. Is it long or short?",
@@ -13336,6 +13344,60 @@ PA.safariGames = PA.safariGames || {};
       k("short-straight-red", false, "short", "straight", "red"), k("long-curly-dark", false, "long", "curly", "dark"),
       k("tall-thin-girl", true, "long", "straight", "fair", true), k("tall-thin-boy", false, "short", "straight", "dark", true)] },
     stars: [{ maxMistakes: 1, stars: 3 }, { maxMistakes: 3, stars: 2 }, { maxMistakes: 999, stars: 1 }]
+  };
+})();
+
+/* ---------- V6 · Looks Guide (mestre, 7-12-2026, 12:57): igual que What's the Matter? (motor lesson, fletxes,
+   caixa del títol i cartes amb la frase). Per parts: llarg/curt · llis/arrissat · color · alt/baix · descripció sencera. ---------- */
+(function () {
+  var L = "field-guides/looks/";
+  PA.grammarActivities = PA.grammarActivities || {};
+  PA.grammarActivities["4t-u1-looks-lesson"] = {
+    view: "lesson", title: "Looks Guide", instruction: "Look and read.", doneStars: 3,
+    screens: [
+      { type: "pair", title: "Long or short?", note: "[She's got] = She has got",
+        cards: [{ image: L + "long-straight-red", text: "She's got [long] hair.", alt: "A girl with long hair." },
+                { image: L + "short-straight-red", text: "He's got [short] hair.", alt: "A boy with short hair." }] },
+      { type: "pair", title: "Straight or curly?",
+        cards: [{ image: L + "short-straight-red", text: "He's got [straight] hair.", alt: "A boy with straight hair." },
+                { image: L + "short-curly-red", text: "He's got [curly] hair.", alt: "A boy with curly hair." }] },
+      { type: "pair", title: "What colour is the hair?",
+        cards: [{ image: L + "long-straight-dark", text: "She's got [dark] hair.", alt: "A girl with dark hair." },
+                { image: L + "long-curly-fair", text: "She's got [fair] hair.", alt: "A girl with fair hair." },
+                { image: L + "long-straight-red", text: "She's got [red] hair.", alt: "A girl with red hair." }] },
+      { type: "pair", title: "Tall or short?", note: "[She's tall] = She is tall",
+        cards: [{ image: L + "tall-thin-girl", text: "She's [tall] and [thin].", alt: "A tall, thin girl." },
+                { image: "field-guides/body/stomach", scale: .74, text: "She's [short].", alt: "A short girl." }] },
+      { type: "pair", title: "What does she look like?", note: "[long] / [short] → [straight] / [curly] → colour → hair",
+        cards: [{ image: L + "tall-thin-girl", text: "She's got [long, straight, fair] hair.|She's [tall and thin].", alt: "A tall, thin girl with long, straight, fair hair." },
+                { image: L + "short-curly-red", text: "He's got [short, curly, red] hair.", alt: "A boy with short, curly, red hair." }] }
+    ]
+  };
+})();
+
+/* ---------- V7 · Describe Them! (mestre, 7-12-2026, 12:58): el Describe! surt del Looks Guide i es fa amb el sistema de
+   columnes (motor Animal Sentence Builder, js/views/open-zoo.js): [She's got / He's got] → [long / short] →
+   [straight / curly] → [dark / fair / red] → hair. ---------- */
+(function () {
+  function d(img, she, len, type, col) {
+    return { id: img, image: img, parts: [
+      { group: "Who", tone: "who", answer: she ? "She's got" : "He's got", options: ["She's got", "He's got"] },
+      { group: "Long or short?", tone: "animals", answer: len, options: ["long", "short"], after: "," },
+      { group: "Straight or curly?", tone: "actions", answer: type, options: ["straight", "curly"], after: "," },
+      { group: "Colour", tone: "food", answer: col, options: ["dark", "fair", "red"] },
+      { group: "Hair", tone: "drink", answer: "hair", options: ["hair"], given: true }
+    ] };
+  }
+  PA.openZooGames = PA.openZooGames || {};
+  PA.openZooGames["4t-u1-describe-them"] = {
+    title: "Describe Them!", instruction: "Look at the picture and build the sentence.",
+    folder: "assets/img/field-guides/looks/", choices: 3, pools: {}, confusables: [],
+    stars: [{ min: 9, stars: 3 }, { min: 7, stars: 2 }, { min: 4, stars: 1 }],
+    rounds: [d("long-straight-dark", true, "long", "straight", "dark"), d("long-curly-fair", true, "long", "curly", "fair"),
+             d("short-curly-dark", true, "short", "curly", "dark"), d("long-straight-red", true, "long", "straight", "red"),
+             d("tall-thin-girl", true, "long", "straight", "fair"), d("short-curly-red", false, "short", "curly", "red"),
+             d("short-straight-fair", false, "short", "straight", "fair"), d("short-straight-red", false, "short", "straight", "red"),
+             d("long-curly-dark", false, "long", "curly", "dark"), d("tall-thin-boy", false, "short", "straight", "dark")]
   };
 })();
 
@@ -13811,7 +13873,8 @@ PA.h = function (tag, attrs, children) {
     var val = attrs[key];
     if (val === null || val === undefined || val === false) return;
     if (key === "style" && typeof val === "object") {
-      Object.keys(val).forEach(function (p) { el.style.setProperty(p, val[p]); });
+      /* 7-12-2026: també accepta noms camelCase (whiteSpace, zIndex…): setProperty només entén «white-space» */
+        Object.keys(val).forEach(function (p) { el.style.setProperty(p.indexOf("--") === 0 ? p : p.replace(/[A-Z]/g, function (c) { return "-" + c.toLowerCase(); }), val[p]); });
     } else if (key === "text") {
       el.textContent = val;
     } else if (key.slice(0, 2) === "on" && typeof val === "function") {
@@ -17226,7 +17289,7 @@ PA.views.openZoo = (function () {
     function round() { return rounds[idx]; }
 
     function sentenceText(words) { return words.join(" ") + "."; }
-    function answerText(rd) { return sentenceText(rd.groups.map(function (g) { return g.answer; })); }
+    function answerText(rd) { return sentenceText(rd.groups.map(function (g) { return g.answer + (g.after || ""); })); }
 
     /* un espai per grup, en l'ordre de la frase; la paraula triada hi va com a fitxa */
     function renderSentence() {
@@ -17244,6 +17307,7 @@ PA.views.openZoo = (function () {
         sentence.appendChild(h("span.ozoo-slot.ozoo-tone--" + (g.tone || g.name.toLowerCase()) + (w ? ".is-filled" : ""),
           { "data-group": g.name, "aria-label": g.name + ": " + (w || "empty") },
           tile || h("span.ozoo-slot__hint", { "aria-hidden": "true" }, g.name)));
+        if (g.after) sentence.appendChild(h("span.ozoo-stop", { "aria-hidden": "true" }, g.after));   /* la coma (4t, 7-12) */
       });
       sentence.appendChild(h("span.ozoo-stop", { "aria-hidden": "true" }, "."));
     }
@@ -26615,12 +26679,14 @@ PA.views.lesson = (function () {
       return h("div.ls-pairrow", null, [h("div.ls-c__nav.is-back"), pairCards(sc), h("div.ls-c__nav.is-next")]);
     }
     function pairCards(sc) {
-      return h("div.wd-cards", null, sc.cards.map(function (c, i) {
+      return h("div.wd-cards" + (sc.cards.length === 3 ? ".is-three" : ""), null, sc.cards.map(function (c, i) {   /* 7-12: 3 cartes (colors, 4t) */
         return h("figure.wd-card" + (c.neg ? ".is-neg" : ".is-pos"), { "data-side": i ? "right" : "left" }, [
           h("div.wd-card__art" + (c.faded ? ".ls-faded" : "") + (c.pizza ? ".ls-pizza" : ""), null, [
             /* c.pizza: pizza muntada (U3); c.image: carta ("nom" = school/, "carpeta/nom" = assets/img/) */
             c.pizza ? PA.pizzaArt(c.pizza, { no: c.no, label: c.alt })
-              : h("img.wd-card__img", { src: PA.cardSrc(c.image, 800), alt: c.alt || "", width: "800", height: "800", decoding: "async" }),
+              : h("img.wd-card__img", { src: PA.cardSrc(c.image, 800), alt: c.alt || "", width: "800", height: "800", decoding: "async",
+                  /* c.scale (7-12, 4t): imatge més petita, de peus a terra (per comparar alt i baix) */
+                  style: c.scale ? { transform: "scale(" + c.scale + ")", "transform-origin": "50% 100%" } : null }),
             c.cross ? h("span.ls-cross", { "aria-hidden": "true" }) : null,
             /* c.mark ("yes"/"no"): ✓ / ✗ de la web damunt la carta (U4) */
             c.mark ? h("span.sk-mark.ls-mark.is-" + c.mark, { role: "img", "aria-label": c.mark === "yes" ? "Yes" : "No" }, c.mark === "yes" ? "✓" : "✗") : null
