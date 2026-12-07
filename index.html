@@ -4291,6 +4291,11 @@ span.letter-slot.is-filled {
 @media (prefers-reduced-motion: reduce) { .np-screen.is-new { animation: none; } .np-kid { transition: none; } }
 .np-kid__say.is-left { left: 0; translate: 0 0; }
 .np-kid__say.is-right { left: auto; right: 0; translate: 0 0; }
+
+/* ---------- Patient Puzzle (V5): fa servir els estils de l'Animal Puzzle (css/animal-puzzle.css) ---------- */
+.view--pz .pz-play { gap: clamp(8px, 1.4vh, 14px); }
+.view--pz .sections.pz-page { --piece-bg: #dff1ff; --bh: clamp(170px, calc(100vh - var(--inner-hero-h) - 250px), 540px); }
+.view--pz .px-btn.pz-option { min-width: clamp(150px, 13vw, 200px); font-size: clamp(1.2rem, 1.8vw, 1.6rem); }
 /* PIXEL ACADEMY — Pizza Maker! (3r · Unit 3 · Vocabulary, repte final) */
 .pm-page { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 1.6vh, 18px); }
 .pm-play { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 1.8vh, 20px); width: min(100%, 1180px); }
@@ -7583,7 +7588,7 @@ PA.maps = {
       { id: "stage-2", type: "exercise", label: "Secret Clinic Signs", activity: "4t-u1-clinic-signs" },
       { id: "stage-3", type: "game", label: "Waiting Room Snap!", activity: "4t-u1-waiting-room" },
       { id: "stage-4", type: "theory", label: "Body Check", activity: "4t-u1-body-check" },
-      { id: "stage-5", type: "game", label: "Plaster Patrol", activity: "4t-u1-plaster-patrol" },
+      { id: "stage-5", type: "game", label: "Patient Puzzle", activity: "4t-u1-patient-puzzle" },
       { id: "stage-6", type: "theory", label: "Looks Guide", activity: "4t-u1-looks" },
       { id: "stage-7", type: "game", label: "Guess Who?", activity: "4t-u1-guess-who" },
       { id: "stage-8", type: "game", label: "Picture Match", activity: "4t-u1-picture-match" },
@@ -13215,6 +13220,23 @@ PA.safariGames = PA.safariGames || {};
   PA.matchGames["4t-u1-picture-match"] = {
     title: "Picture Match", folder: "assets/img/field-guides/looks/", perRound: 4, rounds: 3,
     items: PA.fieldGuides["4t-u1-looks"].animals.map(function (a) { return { id: a.id, word: a.name, alt: a.sentence }; }),
+    stars: [{ maxMistakes: 1, stars: 3 }, { maxMistakes: 3, stars: 2 }, { maxMistakes: 999, stars: 1 }]
+  };
+})();
+
+/* ---------- V5 · Patient Puzzle (mestre, 7-12-2026; substitueix Plaster Patrol, que queda a les dades) ----------
+   Com l'Animal Puzzle de 3r (mestre 11:56): les imatges del Body Check, tallades en peces quadrades i barrejades;
+   es toca una peça i després una altra per intercanviar-les. Muntada, surten 3 paraules i es tria la que la descriu
+   (head · knee · ear…). Retalls 550×825 al voltant del nen: assets/img/skills/curs-4/unit-1/puzzle/.
+   Motor: js/views/clinic-games.js (estils de css/animal-puzzle.css). Versió amb pestanyes: _historic. */
+(function () {
+  PA.puzzleGames = PA.puzzleGames || {};
+  PA.puzzleGames["4t-u1-patient-puzzle"] = {
+    title: "Patient Puzzle", folder: "assets/img/skills/curs-4/unit-1/puzzle/", width: 550, height: 825,
+    grids: [[2, 2], [2, 3]],                          /* 1a ronda 2×2, la resta 2×3 */
+    items: PA.fieldGuides["4t-u1-body-check"].animals.map(function (a) { return { id: a.id, word: a.name, sentence: a.sentence }; }),
+    choices: 3,
+    /* errors = paraules triades malament */
     stars: [{ maxMistakes: 1, stars: 3 }, { maxMistakes: 3, stars: 2 }, { maxMistakes: 999, stars: 1 }]
   };
 })();
@@ -24442,6 +24464,8 @@ PA.views.identikit = (function () {
  *  · Guess Who? (Vocabulary 7, substitueix Hair Studio) — v4 (02:24, «com a la fitxa»): 15 nens amb nom (Looks Guide
  *    i pacients de la clínica) i 8 pistes numerades en primera persona que barregen cabells i malalties
  *    («I've got short, curly, red hair. I've got a cold.»). Es toca la pista i després el nen; surt el número a la carta.
+ *  · Patient Puzzle (Vocabulary 5, substitueix Plaster Patrol; mestre 11:50-11:56): com l'Animal Puzzle de 3r, les imatges
+ *    del Body Check en peces quadrades que s'intercanvien tocant-les; sencera, es tria la paraula (head · knee · ear).
  *  · Next Patient! (Grammar 6, substitueix Ollie's Check-up; mestre 02:07): passadís amb 3 portes i la pantalla de torns
  *    («Dr Rose: Have you got earache?»); es porta el nen que respon «Yes, I have!» a la porta del metge.
  *  · Picture Match (Vocabulary 8; idea del mestre, 01:44): cada imatge té al costat un quadrat buit igual de gran;
@@ -24457,6 +24481,8 @@ PA.getGuessWhoGame = function (id) { return PA.guessWhoGames[id] || null; };
 PA.getMatchGame = function (id) { return PA.matchGames[id] || null; };
 PA.turnGames = PA.turnGames || {};
 PA.getTurnGame = function (id) { return PA.turnGames[id] || null; };
+PA.puzzleGames = PA.puzzleGames || {};
+PA.getPuzzleGame = function (id) { return PA.puzzleGames[id] || null; };
 
 PA.clinicGames = (function () {
   var h = PA.h;
@@ -24740,6 +24766,95 @@ PA.clinicGames = (function () {
     return f.root;
   }
 
+  /* ============ Patient Puzzle (V5) — com l'Animal Puzzle de 3r: peces quadrades que s'intercanvien ============ */
+  function derange(n) {
+    var ids = [], a; for (var i = 0; i < n; i++) ids.push(i);
+    do { a = shuffle(ids); } while (a.some(function (v, k) { return v === k; }));
+    return a;
+  }
+  function patientPuzzle(course, unit, section, stageId) {
+    var board = h("div.pz-board", { role: "group", "aria-label": "Puzzle" });
+    var art = h("div.pz-art", null, [board]);
+    var stage = h("div.wl-stage.pz-stage", null, art);
+    var status = h("p.pz-status", { "aria-live": "polite" });
+    var options = h("div.pz-options", { role: "group", "aria-label": "What is it?", hidden: true });
+    var f = frame(course, unit, section, stageId, PA.getPuzzleGame, "pz", [stage, status, options]);
+    var game = f.game, S, timer = 0;
+    f.root.style.setProperty("--rn", (game.width / game.height).toFixed(4));
+
+    function newGame() {
+      clearTimeout(timer);
+      S = { order: shuffle(game.items), i: 0, mistakes: 0 };
+      f.results.hidden = true; f.play.hidden = false; round();
+    }
+    function grid() { return game.grids[Math.min(S.i, game.grids.length - 1)]; }
+    function round() {
+      var g = grid();
+      S.it = S.order[S.i]; S.slots = derange(g[0] * g[1]); S.sel = -1; S.solved = false; S.busy = false;
+      f.countEl.textContent = (S.i + 1) + "/" + S.order.length;
+      f.say.textContent = "Put the picture together.";
+      board.style.setProperty("--cols", g[0]); board.style.setProperty("--rows", g[1]);
+      var src = PA.asset(game.folder + S.it.id + "-550.webp");
+      if (!/^data:/.test(src)) src = new URL(src, document.baseURI).href;
+      board.style.setProperty("--img", "url(\"" + src + "\")");
+      board.classList.remove("is-solved");
+      options.hidden = true; options.textContent = "";
+      status.hidden = false; status.textContent = "Tap a piece, then tap another piece to swap them.";
+      render(null);
+    }
+    function render(swapped) {
+      var g = grid();
+      board.textContent = "";
+      S.slots.forEach(function (piece, i) {
+        var col = piece % g[0], row = Math.floor(piece / g[0]);
+        var b = h("button.pz-piece" + (i === S.sel ? ".is-selected" : "") + (swapped && swapped.indexOf(i) !== -1 ? ".is-swapped" : ""), {
+          type: "button", "aria-pressed": i === S.sel ? "true" : "false", "aria-label": "Piece " + (piece + 1),
+          tabindex: S.solved ? "-1" : null,
+          style: { "background-position": (g[0] > 1 ? col / (g[0] - 1) * 100 : 0) + "% " + (g[1] > 1 ? row / (g[1] - 1) * 100 : 0) + "%" } });
+        b.addEventListener("click", function () { tap(i); });
+        board.appendChild(b);
+      });
+    }
+    function tap(i) {
+      if (S.solved) return;
+      if (S.sel === -1) { S.sel = i; status.textContent = "Now tap the piece to swap with."; render(null); return; }
+      if (S.sel === i) { S.sel = -1; status.textContent = "Tap a piece, then tap another piece to swap them."; render(null); return; }
+      var a = S.sel, t = S.slots[a]; S.slots[a] = S.slots[i]; S.slots[i] = t; S.sel = -1;
+      status.textContent = "Tap a piece, then tap another piece to swap them.";
+      if (S.slots.every(function (p, k) { return p === k; })) { S.solved = true; render([a, i]); solved(); }
+      else render([a, i]);
+    }
+    function solved() {
+      board.classList.add("is-solved");
+      status.hidden = true;
+      f.say.textContent = "Well done! What is it? Choose the word.";
+      var others = shuffle(game.items.filter(function (x) { return x !== S.it; })).slice(0, game.choices - 1);
+      options.textContent = "";
+      shuffle([S.it].concat(others)).forEach(function (o) {
+        var b = h("button.px-btn.pz-option.pz-option--yes", { type: "button" }, o.word);
+        b.addEventListener("click", function () { choose(o, b); });
+        options.appendChild(b);
+      });
+      options.hidden = false;
+      options.classList.remove("is-new"); void options.offsetWidth; options.classList.add("is-new");
+    }
+    function choose(o, b) {
+      if (S.busy) return;
+      if (o !== S.it) { S.mistakes++; b.classList.add("is-no"); b.disabled = true; shake(b); f.say.textContent = "No, it isn't \"" + o.word + "\". Look at the picture again!"; return; }
+      S.busy = true; b.classList.add("is-ok");
+      Array.prototype.forEach.call(options.children, function (x) { x.disabled = true; });
+      f.say.textContent = "Yes! " + S.it.sentence;
+      timer = setTimeout(function () {
+        S.i++;
+        if (S.i < S.order.length) round();
+        else f.finish(S.mistakes, "All the puzzles are done!", "3 stars: one mistake or none. Look carefully at the picture before you choose!");
+      }, 1700);
+    }
+    f.againBtn.addEventListener("click", newGame);
+    newGame();
+    return f.root;
+  }
+
   /* ============ Picture Match ============ */
   function pictureMatch(course, unit, section, stageId) {
     var pairs = h("div.pm-pairs");
@@ -24854,12 +24969,13 @@ PA.clinicGames = (function () {
     return f.root;
   }
 
-  return { guessWho: guessWho, pictureMatch: pictureMatch, nextPatient: nextPatient };
+  return { guessWho: guessWho, pictureMatch: pictureMatch, nextPatient: nextPatient, patientPuzzle: patientPuzzle };
 })();
 
 PA.views.guessWho = { build: PA.clinicGames.guessWho };
 PA.views.pictureMatch = { build: PA.clinicGames.pictureMatch };
 PA.views.nextPatient = { build: PA.clinicGames.nextPatient };
+PA.views.patientPuzzle = { build: PA.clinicGames.patientPuzzle };
 
 </script>
   <script>
@@ -26464,6 +26580,8 @@ PA.views.unit = (function () {
           ? PA.views.kiteCatcher.build(course, unit, section, guideStage.id)     /* Kite Catcher (U4) */
           : PA.getGuessWhoGame && PA.getGuessWhoGame(guideStage.activity)
           ? PA.views.guessWho.build(course, unit, section, guideStage.id)                 /* Guess Who? at the Clinic (4t U1, 7-12) */
+          : PA.getPuzzleGame && PA.getPuzzleGame(guideStage.activity)
+          ? PA.views.patientPuzzle.build(course, unit, section, guideStage.id)            /* Patient Puzzle (4t U1, 7-12) */
           : PA.getTurnGame && PA.getTurnGame(guideStage.activity)
           ? PA.views.nextPatient.build(course, unit, section, guideStage.id)              /* Next Patient! (4t U1, 7-12) */
           : PA.getMatchGame && PA.getMatchGame(guideStage.activity)
