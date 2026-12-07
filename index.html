@@ -4359,6 +4359,18 @@ span.letter-slot.is-filled {
 .lk-blank.is-full { color: #0b1460; border-bottom-color: #ffb400; }
 .lk-check { align-self: flex-end; }
 @media (prefers-reduced-motion: reduce) { .lk-card { animation: none; } }
+
+/* Guess Who?: en encertar, la carta es gira i es veu el dors (7-12-2026) */
+.gw-card__back { display: none; position: absolute; inset: -4px; border-radius: 10px; overflow: hidden; }
+.gw-card__backimg { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; pointer-events: none; }
+.gw-card.is-flip { animation: gw-flip .36s steps(6, end); }
+@keyframes gw-flip { 0% { transform: scaleX(1); } 50% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+.gw-card.is-back { border-color: transparent; background: transparent; }
+.gw-card.is-back .gw-card__back { display: block; }
+.gw-card.is-back .gw-card__name, .gw-card.is-back .gw-card__pic { visibility: hidden; }
+.gw-card.is-back .gw-card__num { top: 76%; left: 50%; right: auto; translate: -50% -50%; font-size: clamp(1.1rem, 1.8vw, 1.6rem); box-shadow: 0 0 0 4px #ffb400, 0 4px 0 4px #0b1460; }
+@media (prefers-reduced-motion: reduce) { .gw-card.is-flip { animation: none; } }
+.gw-card.is-back .gw-card__num { display: none; }   /* 13:21 (mestre): el dors, sense número */
 /* PIXEL ACADEMY — Pizza Maker! (3r · Unit 3 · Vocabulary, repte final) */
 .pm-page { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 1.6vh, 18px); }
 .pm-play { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 1.8vh, 20px); width: min(100%, 1180px); }
@@ -13266,7 +13278,7 @@ PA.safariGames = PA.safariGames || {};
     return { img: img, name: name, she: she, length: length, type: type, colour: colour, ill: ill || null, tall: !!isTall };
   }
   PA.guessWhoGames["4t-u1-guess-who"] = {
-    title: "Guess Who?", sheets: 2, cards: 15, clues: 8,
+    title: "Guess Who?", sheets: 2, cards: 15, clues: 8, back: "assets/img/skills/curs-4/unit-1/guess-who/card-back-650.webp",
     kids: [kid(LK + "long-straight-dark", "Amy", true, "long", "straight", "dark"),
            kid(LK + "long-curly-fair", "Lucy", true, "long", "curly", "fair"),
            kid(LK + "short-curly-dark", "Mia", true, "short", "curly", "dark"),
@@ -24764,6 +24776,8 @@ PA.clinicGames = (function () {
         var el = h("button.gw-card", { type: "button", "aria-label": k.name, style: { "--d": (i * 30) + "ms" } }, [
           h("span.gw-card__name", null, k.name),
           h("span.gw-card__pic", null, [h("img.gw-card__img" + (k.tall ? ".is-tall" : ""), { src: PA.asset(k.img + "-400.webp"), alt: "", draggable: "false" })]),
+          /* el dors de la carta (ChatGPT, 7-12-2026): en encertar, la carta es gira */
+          h("span.gw-card__back", { "aria-hidden": "true" }, [h("img.gw-card__backimg", { src: PA.asset(game.back), alt: "", draggable: "false" })]),
           badge]);
         var C = { k: k, el: el, badge: badge, done: false };
         el.addEventListener("click", function () { tap(C); });
@@ -24795,7 +24809,8 @@ PA.clinicGames = (function () {
         return;
       }
       C.done = Q.done = true;
-      C.badge.textContent = String(Q.n); C.badge.hidden = false; C.el.classList.add("is-done");
+      C.badge.textContent = String(Q.n); C.el.classList.add("is-done", "is-flip");
+      setTimeout(function () { C.el.classList.add("is-back"); C.badge.hidden = false; }, 180);   /* a mig gir, es veu el dors */
       Q.ans.textContent = C.k.name; Q.el.classList.add("is-done"); Q.el.classList.remove("is-cur");
       S.left--;
       var next = S.clues.find(function (x) { return !x.done; });
