@@ -3788,6 +3788,7 @@ span.letter-slot.is-filled {
 .sd-skin--xray .sd-shadow__img { filter: grayscale(1) invert(1) brightness(1.1) sepia(1) hue-rotate(165deg) saturate(4) drop-shadow(0 0 6px #7fd8ff); }
 .sd-skin--xray .sd-shadow.is-lit { background: #fff; }
 .sd-skin--xray .sd-shadow.is-lit .sd-shadow__img { filter: none; }
+.sd-skin--xray .px-btn.sk-option.sd-shadow:disabled:not(.is-lit) { background: #0b1d3a; }   /* 7-12: la radiografia gran (ronda «What is it?») també fosca */
 /* PIXEL ACADEMY — Town or Village? (3r · Unit 6 · Grammar, 29-11-2026)
    Dues escenes 4:3 una al costat de l'altra; es toca la que fa certa la frase. */
 .tv-banner { grid-template-columns: auto 1fr; }
@@ -4151,42 +4152,58 @@ span.letter-slot.is-filled {
 .pp-on { position: absolute; transform: translate(-50%, -50%); height: auto; image-rendering: pixelated; animation: pk-land .35s steps(4, end);
   filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .3)); }
 @media (prefers-reduced-motion: reduce) { .pp-on, .pp-item.is-shake, .pp-tray.is-shake, .pp-body.is-shake { animation: none; } }
-/* PIXEL ACADEMY — Identikit / Hair Studio (4t · Unit 1, 7-12-2026). Barra: css/school-run.css + css/sort-game.css */
-.ik-play { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.ik-say { min-height: 1.2em; }
-.ik-box { display: flex; align-items: stretch; justify-content: center; gap: clamp(14px, 3vw, 40px);
-  height: calc(100vh - var(--inner-hero-h) - 120px); min-height: 320px; width: min(100%, 980px); }
-.ik-left { display: flex; align-items: center; gap: 14px; }
-.ik-card { width: clamp(150px, 20vw, 240px); padding: 14px 12px; background: #fffdf3; color: #0b1460; font-weight: 700; line-height: 1.4;
-  font-size: clamp(.95rem, 1.6vw, 1.2rem); box-shadow: 0 0 0 3px #0b1460, 0 5px 0 3px #0b1460;
-  background-image: linear-gradient(#ffd5d5 0 0); background-size: 100% 10px; background-repeat: no-repeat; padding-top: 22px; }
-.ik-portrait { position: relative; height: 100%; aspect-ratio: 3 / 4; background: #e8f4ff; box-shadow: 0 0 0 3px #0b1460, 0 5px 0 3px #0b1460; }
+/* PIXEL ACADEMY — Identikit (4t · Unit 1). Barra: css/school-run.css + css/sort-game.css
+   7-12-2026 (mestre): menú d'opcions més gran, ordenat i llegible (títol a cada grup, dibuix + paraula a cada opció)
+   i fitxa del metge ben visible. Versió anterior: css/_historic/identikit-abans-menu-gran.css.txt */
+.ik-play { display: flex; flex-direction: column; align-items: center; gap: 10px; --H: calc(100vh - var(--inner-hero-h) - 120px); }
+.ik-say { min-height: 2.6em; display: flex; align-items: center; justify-content: center; }
+.ik-box { --o: clamp(44px, min(calc((var(--H) - 195px) / 3.4), calc((100vw - 300px - var(--H) * .75) / 4.9)), 84px);
+  display: flex; align-items: center; justify-content: center; gap: clamp(14px, 2.4vw, 32px);
+  height: var(--H); min-height: 300px; width: 100%; }
+.ik-left { display: flex; align-items: center; gap: clamp(12px, 2vw, 24px); height: 100%; }
+/* la fitxa del metge */
+.ik-card { width: clamp(170px, 19vw, 250px); background: #fffdf3; color: #0b1460; box-shadow: 0 0 0 3px #0b1460, 0 6px 0 3px #0b1460; rotate: -2deg; }
+.ik-card__head { display: block; padding: 6px 10px; background: #e0566b; color: #fff; font-weight: 900; font-size: clamp(.8rem, 1.2vw, 1rem);
+  letter-spacing: .06em; text-transform: uppercase; box-shadow: inset 0 -3px 0 #0b1460; }
+.ik-card__text { margin: 0; padding: 14px 14px 16px; font-weight: 800; line-height: 1.45; font-size: clamp(1rem, min(1.8vw, calc(var(--H) / 22)), 1.4rem);
+  background-image: repeating-linear-gradient(transparent 0 calc(1.45em - 2px), #cfe0ff calc(1.45em - 2px) 1.45em); background-position: 0 14px; }
+.ik-portrait { position: relative; height: 100%; aspect-ratio: 3 / 4; background: #e8f4ff; box-shadow: 0 0 0 3px #0b1460, 0 6px 0 3px #0b1460; }
 .ik-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
 .ik-portrait.is-shake { animation: pk-shake .4s steps(4, end); }
-.ik-portrait.is-ok { box-shadow: 0 0 0 4px #2fae5b, 0 5px 0 4px #1d7a3c; }
-.ik-panel { display: flex; flex-direction: column; justify-content: center; gap: 10px; }
-.ik-group { display: flex; flex-wrap: wrap; gap: 8px; max-width: 280px; }
-.ik-opt { width: 62px; height: 62px; padding: 3px; border: 0; background: #fff7e0; cursor: pointer; box-shadow: 0 0 0 3px #0b1460, 0 4px 0 3px #0b1460; }
-.ik-opt__img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; pointer-events: none; }
-.ik-opt--swatch { border-radius: 50%; width: 46px; height: 46px; }
-.ik-opt.is-sel { outline: 4px solid #ffd23f; outline-offset: 3px; transform: translateY(-2px); }
-.ik-opt:focus-visible { outline: 3px dashed #ffd23f; outline-offset: 4px; }
+.ik-portrait.is-ok { box-shadow: 0 0 0 4px #2fae5b, 0 6px 0 4px #1d7a3c; }
+/* el menú: tres grups amb títol, ben alineats */
+.ik-panel { display: flex; flex-direction: column; justify-content: center; gap: calc(var(--o) * .28); padding: calc(var(--o) * .2) calc(var(--o) * .18);
+  background: #fff; box-shadow: 0 0 0 3px #0b1460, 0 6px 0 3px #0b1460; }
+.ik-group { position: relative; display: flex; flex-direction: column; gap: 4px; }
+.ik-group__title { align-self: flex-start; padding: 1px 10px; font-weight: 900; color: #fff; background: #9462de; box-shadow: 0 0 0 2px #0b1460;
+  font-size: clamp(.75rem, 1.1vw, .9rem); margin-bottom: 4px; }
+.ik-group__row { display: flex; gap: calc(var(--o) * .14); }
+.ik-opt { width: var(--o); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 2px 3px; border: 0; cursor: pointer; font: inherit;
+  background: #eaf6ff; color: #0b1460; box-shadow: 0 0 0 3px #0b1460, 0 4px 0 3px #0b1460; }
+.ik-opt__img { width: 100%; height: calc(var(--o) * .78); object-fit: contain; image-rendering: pixelated; pointer-events: none; }
+.ik-opt__swatch { width: calc(var(--o) * .62); aspect-ratio: 1; margin: calc(var(--o) * .08) 0; border-radius: 50%; box-shadow: 0 0 0 3px #0b1460, inset -5px -5px 0 rgba(0,0,0,.2); }
+.ik-opt__word { font-weight: 900; line-height: 1.1; text-align: center; font-size: clamp(.6rem, calc(var(--o) / 7.6), .8rem); min-height: 2.2em; display: flex; align-items: center; }
+.ik-opt--swatch .ik-opt__word { min-height: 1.2em; }
+.ik-opt:hover { background: #ffe36b; transform: translateY(-2px); }
+.ik-opt.is-sel { background: #ffe36b; outline: 4px solid #ffb400; outline-offset: 3px; transform: translateY(-3px); }
+.ik-opt:focus-visible { outline: 3px dashed #e0302a; outline-offset: 4px; }
+.ik-check { margin-left: auto; align-self: center; min-width: calc(var(--o) * 1.3); padding-inline: 10px; font-size: clamp(.95rem, 1.5vw, 1.2rem); }
 .ik-check:disabled { opacity: .5; cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) { .ik-portrait.is-shake { animation: none; } }
 .ik-layer.is-ghost { opacity: .18; filter: grayscale(1); }
 /* els cossos «normals» es veuen més baixos que els alts (les peces de ChatGPT tenen la mateixa alçada) */
 .ik-portrait.is-short .ik-layer { transform: scale(.84); transform-origin: 50% 97%; }
+@media (max-width: 900px) { .ik-card { width: 130px; } .ik-box { gap: 10px; --o: 50px; } .ik-left { height: auto; } .ik-portrait { height: auto; width: 30vw; } }
 /* PIXEL ACADEMY — jocs nous de la clínica (4t · Unit 1, 7-12-2026): Guess Who? (v2) i Picture Match.
    Motor: js/views/clinic-games.js. Barra blanca: css/school-run.css + css/sort-game.css. v1: css/_historic/clinic-games-v1.css.txt */
 .cg-play { display: flex; flex-direction: column; align-items: center; gap: 10px; --H: calc(100vh - var(--inner-hero-h) - 120px); }
-.cg-say { min-height: 1.2em; }
+.cg-say { min-height: 2.6em; display: flex; align-items: center; justify-content: center; }   /* 7-12: alçada fixa (2 línies) perquè la pantalla no salti */
 .is-shake { animation: pk-shake .4s steps(4, end); }
 
 /* ---------- Guess Who? (v4, com la fitxa del mestre: 15 nens amb nom + 8 pistes numerades) ---------- */
 .gw-box { --clueW: clamp(290px, 33vw, 430px);
   --cw: min(calc((var(--H) - 56px) / 3 / 1.3), calc((100vw - var(--clueW) - 150px) / 5));
   display: flex; align-items: center; justify-content: center; gap: clamp(12px, 2vw, 24px); height: var(--H); min-height: 330px; }
-.gw-box > * { align-self: center; }
 .gw-board { display: grid; grid-template-columns: repeat(5, var(--cw)); gap: 10px; padding: 12px; background: #fffdf6;
   box-shadow: 0 0 0 3px #0b1460, 0 6px 0 3px #0b1460; }
 .gw-card { position: relative; width: var(--cw); aspect-ratio: 1 / 1.3; display: flex; flex-direction: column; padding: 0; cursor: pointer;
@@ -4203,15 +4220,15 @@ span.letter-slot.is-filled {
   background: #fff; color: #0b1460; font-weight: 900; font-size: clamp(.85rem, 1.3vw, 1.1rem); box-shadow: 0 0 0 4px #2cb5b0, 0 3px 0 4px #0b1460;
   animation: pk-land .3s steps(3, end); }
 .gw-card__num[hidden] { display: none; }
-.gw-clues { width: var(--clueW); margin: 0; padding: 10px 12px; list-style: none; display: flex; flex-direction: column; justify-content: space-around; gap: 4px; align-self: stretch !important; max-height: var(--H);
+.gw-clues { width: var(--clueW); margin: 0; padding: 10px 12px; list-style: none; display: flex; flex-direction: column; justify-content: center; gap: calc(var(--H) / 90);
   background: #fffdf6; box-shadow: 0 0 0 3px #0b1460, 0 6px 0 3px #0b1460; }
-.gw-clue__btn { width: 100%; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 10px; padding: 4px 8px 4px 4px;
+.gw-clue__btn { width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 10px; padding: calc(var(--H) / 160) 8px calc(var(--H) / 160) 4px;
   border: 0; background: transparent; cursor: pointer; text-align: left; font: inherit; color: #0b1460; border-radius: 8px; }
-.gw-clue__num { grid-row: span 2; width: clamp(30px, 3vw, 38px); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%;
+.gw-clue__num { grid-row: span 2; width: clamp(24px, min(3vw, calc(var(--H) / 15)), 38px); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%;
   border: 4px solid #2cb5b0; font-weight: 900; font-size: clamp(.9rem, 1.4vw, 1.15rem); background: #fff; }
-.gw-clue__text { display: flex; flex-direction: column; font-weight: 700; line-height: 1.3; font-size: clamp(.8rem, 1.2vw, 1rem); }
+.gw-clue__text { display: flex; flex-direction: column; font-weight: 700; line-height: 1.25; font-size: clamp(.66rem, min(1.2vw, calc(var(--H) / 30)), 1rem); }
 .gw-clue__answer:empty { display: none; }
-.gw-clue__answer { justify-self: start; margin-top: 2px; padding: 0 8px; font-weight: 900; font-size: .85rem; color: #fff; background: #2fae5b; border-radius: 4px; }
+.gw-clue__answer { grid-column: 3; grid-row: 1; align-self: center; margin-top: 0; padding: 0 8px; font-weight: 900; font-size: .78rem; color: #fff; background: #2fae5b; border-radius: 4px; }
 .gw-clue.is-cur .gw-clue__btn { background: #fff3b0; box-shadow: 0 0 0 3px #ffb400; }
 .gw-clue.is-cur .gw-clue__num { border-color: #ffb400; background: #ffe36b; }
 .gw-clue.is-done .gw-clue__btn { cursor: default; opacity: .75; }
@@ -4296,6 +4313,50 @@ span.letter-slot.is-filled {
 .view--pz .pz-play { gap: clamp(8px, 1.4vh, 14px); }
 .view--pz .sections.pz-page { --piece-bg: #dff1ff; --bh: clamp(170px, calc(100vh - var(--inner-hero-h) - 250px), 540px); }
 .view--pz .px-btn.pz-option { min-width: clamp(150px, 13vw, 200px); font-size: clamp(1.2rem, 1.8vw, 1.6rem); }
+
+/* ---------- Looks Guide per parts (V6) ---------- */
+.lk-box { display: flex; flex-direction: column; align-items: center; gap: 10px; height: var(--H); min-height: 300px; width: 100%; }
+.lk-steps { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; flex-wrap: wrap; justify-content: center; }
+.lk-step { display: flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; background: #fff; color: #6b6f8f; font-weight: 800;
+  font-size: clamp(.72rem, 1.1vw, .9rem); box-shadow: 0 0 0 2px #0b1460; }
+.lk-step__n { display: grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: #e3e6f5; color: #0b1460; font-weight: 900; }
+.lk-step.is-cur { background: #ffe36b; color: #0b1460; box-shadow: 0 0 0 3px #0b1460, 0 3px 0 3px #0b1460; }
+.lk-step.is-cur .lk-step__n { background: #0b1460; color: #fff; }
+.lk-step.is-done { color: #1d7a3c; } .lk-step.is-done .lk-step__n { background: #c9f2d3; }
+.lk-stage { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; gap: clamp(16px, 3vw, 40px); }
+.lk-cards { --cw: min(calc((var(--H) - 120px) * .8), calc((100vw - 200px) / 2.4)); display: flex; gap: clamp(16px, 3vw, 40px); height: 100%; align-items: center; }
+.lk-cards.is-three { --cw: min(calc((var(--H) - 120px) * .8), calc((100vw - 220px) / 3.4)); }
+.lk-card { width: var(--cw); display: flex; flex-direction: column; padding: 0; border: 0; cursor: pointer; font: inherit; background: #fff;
+  box-shadow: 0 0 0 4px #0b1460, 0 7px 0 4px #0b1460; animation: pk-land .35s steps(4, end) both; animation-delay: var(--d); }
+.lk-card__pic { display: block; aspect-ratio: 1; background: #dff1ff; overflow: hidden; }
+.lk-card__img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; image-rendering: pixelated; transform-origin: 50% 100%; pointer-events: none; }
+.lk-card__word { display: block; padding: 6px 4px 8px; text-align: center; font-weight: 900; color: #0b1460; font-size: clamp(1.1rem, 2.2vw, 1.8rem);
+  background: #ffe36b; box-shadow: inset 0 4px 0 #0b1460; }
+.lk-card:hover { transform: translateY(-4px); }
+.lk-card.is-on { box-shadow: 0 0 0 4px #0b1460, 0 7px 0 4px #0b1460, 0 0 0 10px #ffb400; }
+.lk-nav { display: flex; gap: 16px; }
+.lk-nav[hidden] { display: none; }
+.lk-back:disabled { visibility: hidden; }
+.lk-stage--describe { align-items: stretch; }
+.lk-pic { height: calc(var(--H) - 60px); aspect-ratio: 1; flex: none; max-width: 42vw; background: #dff1ff; box-shadow: 0 0 0 4px #0b1460, 0 7px 0 4px #0b1460; }
+.lk-pic.is-ok { box-shadow: 0 0 0 4px #1d7a3c, 0 7px 0 4px #1d7a3c, 0 0 0 10px #ffd23f; }
+.lk-builder { display: flex; flex-direction: column; justify-content: center; gap: clamp(8px, 1.6vh, 14px); padding: 14px 18px; background: #fff;
+  box-shadow: 0 0 0 4px #0b1460, 0 7px 0 4px #0b1460; max-width: 480px; }
+.lk-row { display: flex; align-items: center; gap: 8px; }
+.lk-row__title { width: 4.6em; font-weight: 900; color: #fff; background: #9462de; text-align: center; padding: 2px 4px; font-size: .8rem; box-shadow: 0 0 0 2px #0b1460; }
+.lk-row__title:empty { visibility: hidden; }
+.lk-chip { min-width: 5.2em; padding: 7px 12px; border: 0; cursor: pointer; font: inherit; font-weight: 900; color: #0b1460; font-size: clamp(.95rem, 1.6vw, 1.25rem);
+  background: #eaf6ff; box-shadow: 0 0 0 3px #0b1460, 0 4px 0 3px #0b1460; }
+.lk-chip:hover { background: #ffe36b; }
+.lk-chip.is-sel { background: #ffe36b; outline: 3px solid #ffb400; outline-offset: 2px; }
+.lk-chip.is-bad { background: #ffc9cf; outline-color: #e0302a; }
+.lk-sentence { margin: 6px 0 0; padding: 10px 12px; background: #fffdf3; color: #0b1460; font-weight: 800; line-height: 1.6; font-size: clamp(1rem, 1.8vw, 1.35rem);
+  box-shadow: inset 0 0 0 3px #cfd6f5; }
+.lk-sentence.is-ok { background: #c9f2d3; box-shadow: inset 0 0 0 3px #2fae5b; }
+.lk-blank { display: inline-block; min-width: 3em; padding: 0 4px; border-bottom: 3px dashed #8b93c9; color: #8b93c9; text-align: center; }
+.lk-blank.is-full { color: #0b1460; border-bottom-color: #ffb400; }
+.lk-check { align-self: flex-end; }
+@media (prefers-reduced-motion: reduce) { .lk-card { animation: none; } }
 /* PIXEL ACADEMY — Pizza Maker! (3r · Unit 3 · Vocabulary, repte final) */
 .pm-page { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 1.6vh, 18px); }
 .pm-play { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 1.8vh, 20px); width: min(100%, 1180px); }
@@ -7589,7 +7650,7 @@ PA.maps = {
       { id: "stage-3", type: "game", label: "Waiting Room Snap!", activity: "4t-u1-waiting-room" },
       { id: "stage-4", type: "theory", label: "Body Check", activity: "4t-u1-body-check" },
       { id: "stage-5", type: "game", label: "Patient Puzzle", activity: "4t-u1-patient-puzzle" },
-      { id: "stage-6", type: "theory", label: "Looks Guide", activity: "4t-u1-looks" },
+      { id: "stage-6", type: "theory", label: "Looks Guide", activity: "4t-u1-looks-lesson" },
       { id: "stage-7", type: "game", label: "Guess Who?", activity: "4t-u1-guess-who" },
       { id: "stage-8", type: "game", label: "Picture Match", activity: "4t-u1-picture-match" },
       { id: "stage-9", type: "game", label: "X-Ray Detective", activity: "4t-u1-xray" },
@@ -13009,6 +13070,7 @@ PA.safariGames = PA.safariGames || {};
 
   /* V1 · Get Well Guide — les 8 malalties */
   PA.fieldGuides["4t-u1-get-well"] = {
+    oneLine: true,                  /* la fitxa només diu la frase (mestre 7-12-2026) */
     title: "Get Well Guide",
     instruction: "Tap a picture.",
     folder: C,
@@ -13078,6 +13140,7 @@ PA.safariGames = PA.safariGames || {};
 
   /* V4 · Body Check — 6 parts del cos (nens sans assenyalant-les) */
   PA.fieldGuides["4t-u1-body-check"] = {
+    oneLine: true,                  /* la fitxa només diu la frase (mestre 7-12-2026) */
     title: "Body Check",
     instruction: "Tap a picture.",
     folder: "assets/img/field-guides/body/",
@@ -13099,6 +13162,7 @@ PA.safariGames = PA.safariGames || {};
 
   /* V6 · Looks Guide — descripcions amb nens SANS (mestre 6-12: imatges diferents de les malalties) */
   PA.fieldGuides["4t-u1-looks"] = {
+    oneLine: true,                  /* la fitxa només diu la frase (mestre 7-12-2026) */
     title: "Looks Guide",
     instruction: "Tap a picture.",
     folder: "assets/img/field-guides/looks/",
@@ -13237,6 +13301,38 @@ PA.safariGames = PA.safariGames || {};
     items: PA.fieldGuides["4t-u1-body-check"].animals.map(function (a) { return { id: a.id, word: a.name, sentence: a.sentence }; }),
     choices: 3,
     /* errors = paraules triades malament */
+    stars: [{ maxMistakes: 1, stars: 3 }, { maxMistakes: 3, stars: 2 }, { maxMistakes: 999, stars: 1 }]
+  };
+})();
+
+/* ---------- V6 · Looks Guide per parts (mestre, 7-12-2026, 12:09) ----------
+   «Explicar el vocabulari físic per parts»: 1 llarg o curt · 2 llis o arrissat · 3 el color · 4 alt o baix;
+   cada carta amb UNA sola informació. Després, «Describe!»: una imatge i es descriu sencera (cabells + alçada).
+   Abans era la guia de 10 cartes (PA.fieldGuides["4t-u1-looks"], que encara fan servir Picture Match i les dades).
+   Motor: js/views/clinic-games.js */
+(function () {
+  var LK = "assets/img/field-guides/looks/", BD = "assets/img/field-guides/body/";
+  function c(img, word, sentence, scale) { return { img: img, word: word, sentence: sentence, scale: scale || 1 }; }
+  function k(id, she, length, type, colour, isTall) { return { img: LK + id, she: she, length: length, type: type, colour: colour, tall: !!isTall }; }
+  PA.lookLessons = PA.lookLessons || {};
+  PA.lookLessons["4t-u1-looks-lesson"] = {
+    title: "Looks Guide",
+    parts: [
+      { title: "Long or short?", say: "Look at the hair. Is it long or short?",
+        cards: [c(LK + "long-straight-red", "long hair", "She's got long hair."), c(LK + "short-straight-red", "short hair", "He's got short hair.")] },
+      { title: "Straight or curly?", say: "Look at the hair. Is it straight or curly?",
+        cards: [c(LK + "short-straight-red", "straight hair", "He's got straight hair."), c(LK + "short-curly-red", "curly hair", "He's got curly hair.")] },
+      { title: "What colour?", say: "Look at the colour of the hair.",
+        cards: [c(LK + "long-straight-dark", "dark hair", "She's got dark hair."), c(LK + "long-curly-fair", "fair hair", "She's got fair hair."),
+                c(LK + "long-straight-red", "red hair", "She's got red hair.")] },
+      { title: "Tall or short?", say: "Now look at the body. Is she tall or short?",
+        cards: [c(LK + "tall-thin-girl", "tall", "She's tall and thin."), c(BD + "stomach", "short", "She's short.", .78)] }
+    ],
+    describe: { rounds: 5, kids: [k("long-straight-dark", true, "long", "straight", "dark"), k("long-curly-fair", true, "long", "curly", "fair"),
+      k("short-curly-dark", true, "short", "curly", "dark"), k("long-straight-red", true, "long", "straight", "red"),
+      k("short-curly-red", false, "short", "curly", "red"), k("short-straight-fair", false, "short", "straight", "fair"),
+      k("short-straight-red", false, "short", "straight", "red"), k("long-curly-dark", false, "long", "curly", "dark"),
+      k("tall-thin-girl", true, "long", "straight", "fair", true), k("tall-thin-boy", false, "short", "straight", "dark", true)] },
     stars: [{ maxMistakes: 1, stars: 3 }, { maxMistakes: 3, stars: 2 }, { maxMistakes: 999, stars: 1 }]
   };
 })();
@@ -15543,9 +15639,11 @@ PA.views.fieldGuide = (function () {
       current = a;
       dImg.src = PA.fieldGuideImage(guide, a.id, PA.isInline() ? 400 : 800);
       dImg.alt = a.name;
-      dName.textContent = a.name;
-      dSentence.textContent = a.sentence || "";
-      dSentence.hidden = !a.sentence;
+      /* guide.oneLine (4t, mestre 7-12-2026): la fitxa no repeteix la informació, només la frase */
+      var one = guide.oneLine && a.sentence;
+      dName.textContent = one ? a.sentence : a.name;
+      dSentence.textContent = one ? "" : (a.sentence || "");
+      dSentence.hidden = one || !a.sentence;
       dCompare.textContent = "";
       dCompare.hidden = !a.compare;
       dialog.classList.toggle("has-compare", !!a.compare);
@@ -24352,23 +24450,29 @@ PA.views.identikit = (function () {
 
     var sel = {}, groups = {};
     function group(key, title, opts) {
-      var g = h("div.ik-group", { role: "group", "aria-label": title });
+      /* 7-12-2026 (mestre): menú més gran i llegible — cada grup amb títol i cada opció amb dibuix + paraula */
+      var row = h("div.ik-group__row");
+      var g = h("div.ik-group", { role: "group", "aria-label": title }, [h("span.ik-group__title", null, title), row]);
       opts.forEach(function (o) {
-        var b = h("button.ik-opt" + (o.swatch ? ".ik-opt--swatch" : ""), { type: "button", "aria-pressed": "false", "aria-label": o.label,
-          style: o.swatch ? { background: o.swatch } : null }, o.img ? [h("img.ik-opt__img", { src: o.img, alt: "", draggable: "false" })] : []);
+        var pic = o.swatch ? h("span.ik-opt__swatch", { style: { background: o.swatch } }) : h("img.ik-opt__img", { src: o.img, alt: "", draggable: "false" });
+        var b = h("button.ik-opt" + (o.swatch ? ".ik-opt--swatch" : ""), { type: "button", "aria-pressed": "false", "aria-label": o.label },
+          [pic, h("span.ik-opt__word", null, o.word || o.label)]);
         b.addEventListener("click", function () { choose(key, o.id); });
-        o.btn = b; g.appendChild(b);
+        o.btn = b; row.appendChild(b);
       });
+      if (key === "colour") row.appendChild(h("button.px-btn.guide-btn.ik-check", { type: "button" }, "Check"));   /* el botó, a la fila dels colors */
       groups[key] = opts; return g;
     }
     var panel = h("div.ik-panel", null, [
-      full ? group("body", "Body", game.bodies.map(function (b) { return { id: b, label: b.replace(/-/g, " "), img: src("thumb-" + b) }; })) : null,
-      group("shape", "Hair", game.shapes.map(function (s) { return { id: s, label: s.replace(/-/g, " ") + " hair", img: src("thumb-hair-" + s) }; })),
-      group("colour", "Colour", game.colours.map(function (c) { return { id: c, label: c, swatch: SWATCH[c] }; })),
-      h("button.px-btn.guide-btn.ik-check", { type: "button" }, "Check")
+      full ? group("body", "Body", game.bodies.map(function (b) {
+        var t = /tall/.test(b), w = b.replace("-tall", "");
+        return { id: b, label: (t ? "a tall, thin " : "a ") + w, word: (t ? "tall " : "") + w, img: src("thumb-" + b) }; })) : null,
+      group("shape", "Hair", game.shapes.map(function (s) { return { id: s, label: s.replace(/-/g, ", ") + " hair", word: s.replace(/-/g, ", "), img: src("thumb-hair-" + s) }; })),
+      group("colour", "Colour", game.colours.map(function (c) { return { id: c, label: c + " hair", word: c, swatch: SWATCH[c] }; }))
     ].filter(Boolean));
     var checkBtn = panel.querySelector(".ik-check");
-    var card = h("div.ik-card", { "aria-live": "polite" });
+    var cardText = h("p.ik-card__text", { "aria-live": "polite" });
+    var card = h("div.ik-card", null, [h("span.ik-card__head", null, "Doctor's card"), cardText]);
     var box = h("div.ik-box", null, [h("div.ik-left", null, [card, portrait]), panel]);
 
     var resStars = h("span.guide-results__stars", { "aria-hidden": "true" });
@@ -24411,7 +24515,7 @@ PA.views.identikit = (function () {
       var r = S.rounds[S.i];
       sel = full ? {} : { body: r.body };
       countEl.textContent = (S.i + 1) + "/" + S.rounds.length;
-      card.textContent = r.text;
+      cardText.textContent = r.text;
       say.textContent = full ? "Read the doctor's card and make the portrait." : "Make the hair! Choose the hair and the colour.";
       draw();
     }
@@ -24464,6 +24568,8 @@ PA.views.identikit = (function () {
  *  · Guess Who? (Vocabulary 7, substitueix Hair Studio) — v4 (02:24, «com a la fitxa»): 15 nens amb nom (Looks Guide
  *    i pacients de la clínica) i 8 pistes numerades en primera persona que barregen cabells i malalties
  *    («I've got short, curly, red hair. I've got a cold.»). Es toca la pista i després el nen; surt el número a la carta.
+ *  · Looks Guide per parts (Vocabulary 6, teoria; mestre 12:09): llarg/curt → llis/arrissat → color → alt/baix, una
+ *    informació per carta; després «Describe!»: una imatge i es tria tot fins a la frase sencera.
  *  · Patient Puzzle (Vocabulary 5, substitueix Plaster Patrol; mestre 11:50-11:56): com l'Animal Puzzle de 3r, les imatges
  *    del Body Check en peces quadrades que s'intercanvien tocant-les; sencera, es tria la paraula (head · knee · ear).
  *  · Next Patient! (Grammar 6, substitueix Ollie's Check-up; mestre 02:07): passadís amb 3 portes i la pantalla de torns
@@ -24483,6 +24589,8 @@ PA.turnGames = PA.turnGames || {};
 PA.getTurnGame = function (id) { return PA.turnGames[id] || null; };
 PA.puzzleGames = PA.puzzleGames || {};
 PA.getPuzzleGame = function (id) { return PA.puzzleGames[id] || null; };
+PA.lookLessons = PA.lookLessons || {};
+PA.getLookLesson = function (id) { return PA.lookLessons[id] || null; };
 
 PA.clinicGames = (function () {
   var h = PA.h;
@@ -24855,6 +24963,118 @@ PA.clinicGames = (function () {
     return f.root;
   }
 
+  /* ============ Looks Guide per parts (V6, teoria) ============ */
+  function looksLesson(course, unit, section, stageId) {
+    var steps = h("ol.lk-steps", { "aria-label": "Parts" });
+    var stage = h("div.lk-stage");
+    var nav = h("div.lk-nav");
+    var box = h("div.lk-box", null, [steps, stage, nav]);
+    var f = frame(course, unit, section, stageId, PA.getLookLesson, "looks", [box]);
+    var game = f.game, D = game.describe, S, timer = 0;
+    var titles = game.parts.map(function (p) { return p.title; }).concat(["Describe!"]);
+    var stepEls = titles.map(function (t, i) { var li = h("li.lk-step", null, [h("span.lk-step__n", null, String(i + 1)), h("span.lk-step__t", null, t)]); steps.appendChild(li); return li; });
+    var backBtn = h("button.px-btn.guide-btn.lk-back", { type: "button" }, "Back");
+    var nextBtn = h("button.px-btn.guide-btn.lk-next", { type: "button" }, "Next");
+    nav.appendChild(backBtn); nav.appendChild(nextBtn);
+    backBtn.addEventListener("click", function () { if (S.p > 0) part(S.p - 1); });
+    nextBtn.addEventListener("click", function () { if (S.p < game.parts.length - 1) part(S.p + 1); else describe(); });
+
+    function mark(i) { stepEls.forEach(function (li, k) { li.classList.toggle("is-cur", k === i); li.classList.toggle("is-done", k < i); }); }
+    function newGame() {
+      clearTimeout(timer);
+      S = { p: 0, mistakes: 0 };
+      f.results.hidden = true; f.play.hidden = false; part(0);
+    }
+    /* una part: cartes grans amb UNA sola informació (la paraula); en tocar-la, la frase a la barra */
+    function part(i) {
+      S.p = i; mark(i);
+      var P = game.parts[i];
+      f.countEl.textContent = (i + 1) + "/" + titles.length;
+      f.say.textContent = P.say;
+      stage.textContent = ""; stage.className = "lk-stage lk-stage--part";
+      var row = h("div.lk-cards" + (P.cards.length > 2 ? ".is-three" : ""));
+      P.cards.forEach(function (c, k) {
+        var b = h("button.lk-card", { type: "button", style: { "--d": (k * 90) + "ms" } }, [
+          h("span.lk-card__pic", null, [h("img.lk-card__img", { src: PA.asset(c.img + "-800.webp"), alt: c.sentence, draggable: "false", style: c.scale !== 1 ? { transform: "scale(" + c.scale + ")" } : null })]),
+          h("span.lk-card__word", null, c.word)]);
+        b.addEventListener("click", function () {
+          row.querySelectorAll(".lk-card").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+          f.say.textContent = c.sentence;
+        });
+        row.appendChild(b);
+      });
+      stage.appendChild(row);
+      nav.hidden = false; backBtn.disabled = i === 0;
+      nextBtn.textContent = i === game.parts.length - 1 ? "Describe!" : "Next";
+    }
+    /* «Describe!»: una imatge i es tria tot (llarg/curt · llis/arrissat · color · alt/baix si es veu el cos) */
+    function describe() {
+      mark(game.parts.length); nav.hidden = true;
+      S.kids = shuffle(D.kids).slice(0, D.rounds - 1);
+      var tallOne = shuffle(D.kids.filter(function (x) { return x.tall; }))[0];
+      if (S.kids.indexOf(tallOne) === -1) S.kids.splice(Math.floor(Math.random() * S.kids.length) + 1, 0, tallOne); else S.kids.push(shuffle(D.kids.filter(function (x) { return S.kids.indexOf(x) === -1; }))[0]);
+      S.r = 0; round();
+    }
+    function round() {
+      var K = S.kids[S.r];
+      S.busy = false; S.pick = {};
+      f.countEl.textContent = "Describe " + (S.r + 1) + "/" + S.kids.length;
+      f.say.textContent = "Describe " + (K.she ? "her" : "him") + ". Choose the words and check.";
+      stage.textContent = ""; stage.className = "lk-stage lk-stage--describe";
+      var rows = [{ key: "length", title: "Hair", opts: ["long", "short"] }, { key: "type", title: "", opts: ["straight", "curly"] },
+                  { key: "colour", title: "Colour", opts: ["dark", "fair", "red"] }];
+      if (K.tall) rows.push({ key: "height", title: "Body", opts: ["tall", "short"] });
+      var P = K.she ? "She" : "He";
+      var sentence = h("p.lk-sentence", { "aria-live": "polite" });
+      function write() {
+        var w = function (k) { return S.pick[k] ? h("span.lk-blank.is-full", null, S.pick[k]) : h("span.lk-blank", null, "..."); };
+        sentence.textContent = "";
+        [P + "'s got ", w("length"), ", ", w("type"), ", ", w("colour"), " hair."].forEach(function (x) { sentence.appendChild(typeof x === "string" ? document.createTextNode(x) : x); });
+        if (K.tall) { sentence.appendChild(h("br")); [P + "'s ", w("height"), "."].forEach(function (x) { sentence.appendChild(typeof x === "string" ? document.createTextNode(x) : x); }); }
+      }
+      var builder = h("div.lk-builder");
+      S.rows = rows.map(function (R) {
+        var line = h("div.lk-row", null, [h("span.lk-row__title", null, R.title)]);
+        R.btns = R.opts.map(function (o) {
+          var b = h("button.lk-chip", { type: "button", "aria-pressed": "false" }, o);
+          b.addEventListener("click", function () {
+            if (S.busy) return;
+            S.pick[R.key] = o; R.btns.forEach(function (x) { x.classList.toggle("is-sel", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); x.classList.remove("is-bad"); });
+            write(); check.disabled = rows.some(function (q) { return !S.pick[q.key]; });
+          });
+          line.appendChild(b); return b;
+        });
+        builder.appendChild(line); return R;
+      });
+      var check = h("button.px-btn.guide-btn.lk-check", { type: "button", disabled: true }, "Check");
+      check.addEventListener("click", function () {
+        if (S.busy) return;
+        var want = { length: K.length, type: K.type, colour: K.colour, height: K.tall ? "tall" : null };
+        var bad = S.rows.filter(function (R) { return S.pick[R.key] !== want[R.key]; });
+        if (bad.length) {
+          S.mistakes++;
+          bad.forEach(function (R) { R.btns.forEach(function (x) { if (x.classList.contains("is-sel")) { x.classList.add("is-bad"); shake(x); } }); });
+          f.say.textContent = "Not yet! Look at the picture again and change the red words.";
+          return;
+        }
+        S.busy = true; sentence.classList.add("is-ok"); pic.classList.add("is-ok");
+        f.say.textContent = "Yes! Well done!";
+        timer = setTimeout(function () {
+          S.r++;
+          if (S.r < S.kids.length) round();
+          else f.finish(S.mistakes, "You can describe people!", "3 stars: one mistake or none. Look at the hair and the body carefully!");
+        }, 1700);
+      });
+      builder.appendChild(sentence); builder.appendChild(check);
+      var pic = h("div.lk-pic", null, [h("img.lk-card__img", { src: PA.asset(K.img + "-800.webp"), alt: "", draggable: "false" })]);
+      stage.appendChild(pic); stage.appendChild(builder);
+      write();
+    }
+    f.againBtn.addEventListener("click", newGame);
+    newGame();
+    return f.root;
+  }
+
   /* ============ Picture Match ============ */
   function pictureMatch(course, unit, section, stageId) {
     var pairs = h("div.pm-pairs");
@@ -24969,13 +25189,14 @@ PA.clinicGames = (function () {
     return f.root;
   }
 
-  return { guessWho: guessWho, pictureMatch: pictureMatch, nextPatient: nextPatient, patientPuzzle: patientPuzzle };
+  return { guessWho: guessWho, pictureMatch: pictureMatch, nextPatient: nextPatient, patientPuzzle: patientPuzzle, looksLesson: looksLesson };
 })();
 
 PA.views.guessWho = { build: PA.clinicGames.guessWho };
 PA.views.pictureMatch = { build: PA.clinicGames.pictureMatch };
 PA.views.nextPatient = { build: PA.clinicGames.nextPatient };
 PA.views.patientPuzzle = { build: PA.clinicGames.patientPuzzle };
+PA.views.looksLesson = { build: PA.clinicGames.looksLesson };
 
 </script>
   <script>
@@ -26580,6 +26801,8 @@ PA.views.unit = (function () {
           ? PA.views.kiteCatcher.build(course, unit, section, guideStage.id)     /* Kite Catcher (U4) */
           : PA.getGuessWhoGame && PA.getGuessWhoGame(guideStage.activity)
           ? PA.views.guessWho.build(course, unit, section, guideStage.id)                 /* Guess Who? at the Clinic (4t U1, 7-12) */
+          : PA.getLookLesson && PA.getLookLesson(guideStage.activity)
+          ? PA.views.looksLesson.build(course, unit, section, guideStage.id)              /* Looks Guide per parts (4t U1, 7-12) */
           : PA.getPuzzleGame && PA.getPuzzleGame(guideStage.activity)
           ? PA.views.patientPuzzle.build(course, unit, section, guideStage.id)            /* Patient Puzzle (4t U1, 7-12) */
           : PA.getTurnGame && PA.getTurnGame(guideStage.activity)
