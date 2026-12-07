@@ -4182,87 +4182,41 @@ span.letter-slot.is-filled {
 .cg-say { min-height: 1.2em; }
 .is-shake { animation: pk-shake .4s steps(4, end); }
 
-/* ---------- Guess Who? (v2) ---------- */
-.gw-box { --chatW: clamp(150px, 17vw, 215px);
-  --cw: min(calc((var(--H) - 150px) / 2 / 1.22), calc((100vw - var(--chatW) - 130px) / 5));
-  display: grid; grid-template-columns: var(--chatW) auto; grid-template-rows: 1fr auto;
-  grid-template-areas: "chat board" "chat asks"; gap: 12px clamp(12px, 2vw, 22px); height: var(--H); min-height: 330px; }
-/* la conversa: l'Ollie amb la seva carta secreta, la teva pregunta i la seva resposta */
-.gw-chat { grid-area: chat; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: 12px 10px;
-  background: #fff7e0; box-shadow: 0 0 0 3px #0b1460, 0 6px 0 3px #0b1460;
-  background-image: radial-gradient(#ffe7a8 1.5px, transparent 1.5px); background-size: 12px 12px; }
-.gw-chat__ollie { position: relative; display: flex; justify-content: center; order: 3; margin-top: 6px; }
-.gw-ollie { width: 92%; height: auto; image-rendering: pixelated; }
-.gw-secret { position: absolute; right: 2%; bottom: 8%; width: 34%; aspect-ratio: 7 / 10; rotate: 10deg; perspective: 400px; }
-.gw-secret__back, .gw-secret__face { position: absolute; inset: 0; box-shadow: 0 0 0 3px #0b1460, 0 4px 0 3px #0b1460; transition: transform .5s steps(5, end); backface-visibility: hidden; }
-.gw-secret__back { background: #e0566b; background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.28) 0 5px, transparent 5px 10px); }
-.gw-secret__back::after { content: "?"; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 1.6rem; text-shadow: 0 3px 0 #0b1460; }
-.gw-secret__face { background: #dff1ff; transform: rotateY(180deg); overflow: hidden; display: flex; justify-content: center; }
-.gw-secret__face .gw-card__img { width: 100%; height: 100%; }
-.gw-secret.is-open .gw-secret__back { transform: rotateY(180deg); }
-.gw-secret.is-open .gw-secret__face { transform: rotateY(0); }
-.gw-talk { position: relative; margin: 0; padding: 9px 11px; font-weight: 800; line-height: 1.3; font-size: clamp(.85rem, 1.3vw, 1.05rem);
-  color: #0b1460; box-shadow: 0 0 0 3px #0b1460, 0 4px 0 3px #0b1460; animation: pk-land .3s steps(3, end); }
-.gw-talk[hidden] { display: none; }
-.gw-talk--you { order: 1; align-self: flex-end; max-width: 92%; background: #fff; }
-.gw-talk--you::before { content: "You"; display: block; font-size: .7em; color: #6b6f8f; letter-spacing: .05em; text-transform: uppercase; }
-.gw-talk--ollie { order: 2; align-self: flex-start; max-width: 92%; background: #ffe36b; }
-.gw-talk--ollie::before { content: "Ollie"; display: block; font-size: .7em; color: #8a5a00; letter-spacing: .05em; text-transform: uppercase; }
-.gw-talk--ollie::after { content: ""; position: absolute; left: 22px; bottom: -14px; border: 8px solid transparent; border-top-color: #0b1460; }
-.gw-talk--ollie.is-yes { background: #b9f0c6; }
-.gw-talk--ollie.is-no { background: #ffc9cf; }
-/* el tauler: dues fileres de cartes que s'abaixen, com el joc de taula */
-.gw-board { grid-area: board; align-self: center; justify-self: center; display: grid; align-content: center; grid-template-columns: repeat(5, var(--cw)); gap: 14px 12px;
-  padding: 12px 14px 16px; background: #2c8fa0;
-  box-shadow: 0 0 0 3px #0b1460, 0 7px 0 3px #0b1460, inset 0 0 0 5px #4fb8c6;
-  background-image: linear-gradient(transparent calc(50% - 4px), #1f6c79 calc(50% - 4px) calc(50% + 4px), transparent calc(50% + 4px)); }
-.gw-card { position: relative; width: var(--cw); aspect-ratio: 100 / 122; padding: 0; border: 0; background: none; cursor: pointer;
-  transform-origin: 50% 100%; transition: transform .35s steps(4, end); animation: gw-deal .35s steps(4, end) both; animation-delay: var(--d); }
-@keyframes gw-deal { from { opacity: 0; transform: translateY(-14px); } }
-.gw-card__face, .gw-card__back { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden;
-  box-shadow: 0 0 0 3px #0b1460, 0 4px 0 3px #0b1460; }
-.gw-card__face { background: #fff7e0; }
-.gw-card__pic { flex: 1; min-height: 0; display: flex; justify-content: center; background: #dff1ff; }
-.gw-card__img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
-.gw-card__name { flex: none; padding: 2px 0 3px; text-align: center; font-weight: 900; color: #0b1460; background: #ffd23f;
-  box-shadow: inset 0 3px 0 #0b1460; font-size: clamp(.72rem, 1.1vw, .92rem); }
-.gw-card__back { visibility: hidden; background: #e0566b; background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.25) 0 6px, transparent 6px 12px); }
-.gw-card__back::after { content: "?"; margin: auto; color: #fff; font-weight: 900; font-size: calc(var(--cw) * .4); text-shadow: 0 4px 0 #0b1460; opacity: .9; }
-.gw-card:not(.is-down):hover { transform: translateY(-4px); }
-.gw-card:not(.is-down):hover .gw-card__face { box-shadow: 0 0 0 3px #0b1460, 0 4px 0 3px #0b1460, 0 0 0 7px #ffd23f; }
-/* girar la carta al seu lloc (mestre 02:07: abaixar-les es veia malament) */
-.gw-card.is-down { cursor: default; animation: gw-flip .36s steps(6, end); }
-.gw-card.is-down .gw-card__face { visibility: hidden; }
-.gw-card.is-down .gw-card__back { visibility: visible; }
-@keyframes gw-flip { 0% { transform: scaleX(1); } 50% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
-.gw-card:focus-visible { outline: 3px dashed #ffd23f; outline-offset: 5px; }
-.gw-card.is-found { animation: gw-found .5s steps(4, end) 3; z-index: 2; }
-.gw-card.is-found .gw-card__face { box-shadow: 0 0 0 4px #2fae5b, 0 5px 0 4px #1d7a3c, 0 0 0 9px #ffd23f; }
-@keyframes gw-found { 50% { transform: translateY(-12px) scale(1.07); } }
-/* les fitxes de pregunta, ordenades en 3 grups amb dibuix */
-.gw-asks { grid-area: asks; justify-self: center; display: flex; gap: 10px; align-items: stretch; transition: opacity .2s; }
-.gw-asks.is-locked { opacity: .6; }
-.gw-group { position: relative; display: flex; gap: 6px; padding: 16px 8px 7px; background: #fff; box-shadow: 0 0 0 3px #0b1460, 0 5px 0 3px #0b1460; }
-.gw-group__title { position: absolute; top: -11px; left: 10px; padding: 1px 8px; font-size: .78rem; font-weight: 900; color: #fff; background: #9462de; box-shadow: 0 0 0 2px #0b1460; }
-.gw-ask { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px;
-  width: clamp(54px, 5.6vw, 70px); height: clamp(58px, 9vh, 74px); padding: 4px 2px 3px; border: 0; cursor: pointer;
-  background: #eaf6ff; color: #0b1460; font: inherit; box-shadow: 0 0 0 2px #0b1460, 0 3px 0 2px #0b1460; }
-.gw-ask__icon { flex: 1; min-height: 0; width: 100%; object-fit: contain; image-rendering: pixelated; pointer-events: none; }
-.gw-ask__icon.is-face { object-position: 50% 15%; object-fit: cover; }
-.gw-ask__tall { flex: 1; min-height: 0; width: 12px; margin: 0 auto; background: repeating-linear-gradient(#0b1460 0 2px, #ffd23f 2px 7px); box-shadow: 0 0 0 2px #0b1460; position: relative; }
-.gw-ask__tall::before, .gw-ask__tall::after { content: ""; position: absolute; left: 50%; translate: -50% 0; border: 7px solid transparent; }
-.gw-ask__tall::before { top: -9px; border-bottom-color: #0b1460; border-top-width: 0; }
-.gw-ask__tall::after { bottom: -9px; border-top-color: #0b1460; border-bottom-width: 0; }
-.gw-ask__swatch { flex: none; width: 60%; aspect-ratio: 1; margin: auto 0 2px; border-radius: 50%; box-shadow: 0 0 0 2px #0b1460, inset -4px -4px 0 rgba(0,0,0,.2); }
-.gw-ask__word { font-weight: 900; font-size: clamp(.68rem, 1vw, .82rem); }
-.gw-ask:hover:not(:disabled) { background: #ffe36b; transform: translateY(-2px); }
-.gw-ask:disabled { cursor: default; }
-.gw-ask__stamp:empty { display: none; }
-.gw-ask__stamp { position: absolute; top: -8px; right: -8px; padding: 0 4px; font-size: .68rem; font-weight: 900; color: #fff; rotate: 12deg; box-shadow: 0 0 0 2px #0b1460; }
-.gw-ask.is-yes { background: #c9f2d3; } .gw-ask.is-yes .gw-ask__stamp { background: #2fae5b; }
-.gw-ask.is-no { background: #ffd5d5; } .gw-ask.is-no .gw-ask__stamp { background: #e0302a; }
-.gw-ask.is-yes, .gw-ask.is-no { opacity: .8; }
-.gw-ask:focus-visible { outline: 3px dashed #ffd23f; outline-offset: 4px; }
+/* ---------- Guess Who? (v4, com la fitxa del mestre: 15 nens amb nom + 8 pistes numerades) ---------- */
+.gw-box { --clueW: clamp(290px, 33vw, 430px);
+  --cw: min(calc((var(--H) - 56px) / 3 / 1.3), calc((100vw - var(--clueW) - 150px) / 5));
+  display: flex; align-items: center; justify-content: center; gap: clamp(12px, 2vw, 24px); height: var(--H); min-height: 330px; }
+.gw-box > * { align-self: center; }
+.gw-board { display: grid; grid-template-columns: repeat(5, var(--cw)); gap: 10px; padding: 12px; background: #fffdf6;
+  box-shadow: 0 0 0 3px #0b1460, 0 6px 0 3px #0b1460; }
+.gw-card { position: relative; width: var(--cw); aspect-ratio: 1 / 1.3; display: flex; flex-direction: column; padding: 0; cursor: pointer;
+  background: #fff; border: 4px solid #2cb5b0; border-radius: 10px; overflow: hidden; font: inherit;
+  animation: gw-deal .3s steps(3, end) both; animation-delay: var(--d); }
+@keyframes gw-deal { from { opacity: 0; transform: translateY(-10px); } }
+.gw-card__name { flex: none; padding: 2px 0; text-align: center; font-weight: 900; color: #0b1460; font-size: clamp(.72rem, 1.05vw, .92rem); }
+.gw-card__pic { flex: 1; min-height: 0; display: flex; justify-content: center; background: #eaf7f7; }
+.gw-card__img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; image-rendering: pixelated; pointer-events: none; }
+.gw-card:hover:not(.is-done) { border-color: #ffb400; transform: translateY(-3px); }
+.gw-card:focus-visible { outline: 3px dashed #e0302a; outline-offset: 3px; }
+.gw-card.is-done { border-color: #2fae5b; cursor: default; }
+.gw-card__num { position: absolute; top: 22%; right: 6%; width: 2em; height: 2em; display: grid; place-items: center; border-radius: 50%;
+  background: #fff; color: #0b1460; font-weight: 900; font-size: clamp(.85rem, 1.3vw, 1.1rem); box-shadow: 0 0 0 4px #2cb5b0, 0 3px 0 4px #0b1460;
+  animation: pk-land .3s steps(3, end); }
+.gw-card__num[hidden] { display: none; }
+.gw-clues { width: var(--clueW); margin: 0; padding: 10px 12px; list-style: none; display: flex; flex-direction: column; justify-content: space-around; gap: 4px; align-self: stretch !important; max-height: var(--H);
+  background: #fffdf6; box-shadow: 0 0 0 3px #0b1460, 0 6px 0 3px #0b1460; }
+.gw-clue__btn { width: 100%; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 10px; padding: 4px 8px 4px 4px;
+  border: 0; background: transparent; cursor: pointer; text-align: left; font: inherit; color: #0b1460; border-radius: 8px; }
+.gw-clue__num { grid-row: span 2; width: clamp(30px, 3vw, 38px); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%;
+  border: 4px solid #2cb5b0; font-weight: 900; font-size: clamp(.9rem, 1.4vw, 1.15rem); background: #fff; }
+.gw-clue__text { display: flex; flex-direction: column; font-weight: 700; line-height: 1.3; font-size: clamp(.8rem, 1.2vw, 1rem); }
+.gw-clue__answer:empty { display: none; }
+.gw-clue__answer { justify-self: start; margin-top: 2px; padding: 0 8px; font-weight: 900; font-size: .85rem; color: #fff; background: #2fae5b; border-radius: 4px; }
+.gw-clue.is-cur .gw-clue__btn { background: #fff3b0; box-shadow: 0 0 0 3px #ffb400; }
+.gw-clue.is-cur .gw-clue__num { border-color: #ffb400; background: #ffe36b; }
+.gw-clue.is-done .gw-clue__btn { cursor: default; opacity: .75; }
+.gw-clue.is-done .gw-clue__num { border-color: #2fae5b; background: #c9f2d3; }
+.gw-clue__btn:focus-visible { outline: 3px dashed #e0302a; }
 
 /* ---------- Picture Match ---------- */
 .pm-box { --S: min(calc((var(--H) - 40px) / 2), calc((100vw - 230px) / 6.6)); display: flex; align-items: center; justify-content: center;
@@ -4296,11 +4250,13 @@ span.letter-slot.is-filled {
 .pm-ghost { position: fixed; z-index: 9999; margin: 0; pointer-events: none; rotate: 4deg; scale: 1.06; box-shadow: 0 0 0 3px #0b1460, 0 12px 0 3px rgba(11, 20, 96, .35); }
 
 @media (max-width: 900px) {
-  .gw-box { --chatW: 140px; }
-  .gw-group { padding: 14px 5px 5px; gap: 4px; }
+  .gw-box { --clueW: 300px; }
+  .gw-clue__text { font-size: .72rem; line-height: 1.2; }
+  .gw-clue__num { width: 26px; border-width: 3px; }
+  .gw-clues { padding: 6px 8px; gap: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .is-shake, .gw-card, .gw-card.is-down, .gw-card.is-found, .gw-talk, .pm-pair, .pm-slot.is-done { animation: none !important; }
+  .is-shake, .gw-card, .gw-card__num, .pm-pair, .pm-slot.is-done { animation: none !important; }
 }
 
 /* ---------- Next Patient! (G6) ---------- */
@@ -13217,37 +13173,40 @@ PA.safariGames = PA.safariGames || {};
   };
 })();
 
-/* ---------- V7 Guess Who? at the Clinic (substitueix Hair Studio) i V8 Picture Match (mestre, 7-12-2026) ----------
+/* ---------- V7 Guess Who? (substitueix Hair Studio) i V8 Picture Match (mestre, 7-12-2026) ----------
    Motor: js/views/clinic-games.js. Gent feta amb les peces de l'Identikit (assets/img/skills/curs-4/unit-1/identikit/). */
 (function () {
   var F = "assets/img/skills/curs-4/unit-1/identikit/";
   PA.guessWhoGames = PA.guessWhoGames || {};
-  /* v3 (mestre, 7-12-2026, 02:07): les cartes són els nens del Looks Guide (no les peces de l'Identikit) */
-  function gw(id, name, she, length, type, colour, isTall) {
-    return { id: id, name: name, she: she, length: length, type: type, colour: colour, tall: !!isTall };
+  /* v4 (mestre, 7-12-2026, 02:24: «com a la fitxa» de Guess who! i barrejant trets físics i malalties):
+     un full amb 15 nens amb el nom i 8 pistes numerades en primera persona («I've got short, curly, red hair.
+     I've got a cold.»); es toca la pista i després el nen. Hi ha parelles amb els mateixos cabells (un malalt i un sa)
+     perquè s'hagin de llegir les dues frases. */
+  var LK = "assets/img/field-guides/looks/", CL = "assets/img/field-guides/clinic/";
+  function kid(img, name, she, length, type, colour, ill, isTall) {
+    return { img: img, name: name, she: she, length: length, type: type, colour: colour, ill: ill || null, tall: !!isTall };
   }
   PA.guessWhoGames["4t-u1-guess-who"] = {
-    title: "Guess Who? at the Clinic", folder: "assets/img/field-guides/looks/", rounds: 2,
-    cards: [gw("long-straight-dark", "Amy", true, "long", "straight", "dark"),
-            gw("long-curly-fair", "Lucy", true, "long", "curly", "fair"),
-            gw("short-curly-dark", "Mia", true, "short", "curly", "dark"),
-            gw("long-straight-red", "Sophie", true, "long", "straight", "red"),
-            gw("tall-thin-girl", "Lily", true, "long", "straight", "fair", true),
-            gw("short-curly-red", "Tom", false, "short", "curly", "red"),
-            gw("short-straight-fair", "Ben", false, "short", "straight", "fair"),
-            gw("short-straight-red", "Sam", false, "short", "straight", "red"),
-            gw("long-curly-dark", "Leo", false, "long", "curly", "dark"),
-            gw("tall-thin-boy", "Max", false, "short", "straight", "dark", true)],
-    /* fitxes de pregunta en 3 grups (Who · Hair · Colour) amb dibuix */
-    questions: [{ kind: "girl", word: "girl", group: "Who", icon: "assets/img/field-guides/looks/long-straight-red-400.webp" },
-                { kind: "boy", word: "boy", group: "Who", icon: "assets/img/field-guides/looks/short-straight-red-400.webp" },
-                { kind: "tall", word: "tall", group: "Who" },
-                { kind: "length", word: "long", group: "Hair", icon: F + "thumb-hair-long-straight-724.webp" },
-                { kind: "length", word: "short", group: "Hair", icon: F + "thumb-hair-short-curly-724.webp" },
-                { kind: "type", word: "curly", group: "Hair", icon: F + "thumb-hair-long-curly-724.webp" },
-                { kind: "type", word: "straight", group: "Hair", icon: F + "thumb-hair-short-straight-724.webp" },
-                { kind: "colour", word: "dark", group: "Colour" }, { kind: "colour", word: "fair", group: "Colour" }, { kind: "colour", word: "red", group: "Colour" }],
-    /* errors = cartes que s'havien de quedar dretes + preguntes que no giren cap carta */
+    title: "Guess Who?", sheets: 2, cards: 15, clues: 8,
+    kids: [kid(LK + "long-straight-dark", "Amy", true, "long", "straight", "dark"),
+           kid(LK + "long-curly-fair", "Lucy", true, "long", "curly", "fair"),
+           kid(LK + "short-curly-dark", "Mia", true, "short", "curly", "dark"),
+           kid(LK + "long-straight-red", "Sophie", true, "long", "straight", "red"),
+           kid(LK + "tall-thin-girl", "Lily", true, "long", "straight", "fair", null, true),
+           kid(LK + "short-curly-red", "Tom", false, "short", "curly", "red"),
+           kid(LK + "short-straight-fair", "Ben", false, "short", "straight", "fair"),
+           kid(LK + "short-straight-red", "Sam", false, "short", "straight", "red"),
+           kid(LK + "long-curly-dark", "Leo", false, "long", "curly", "dark"),
+           kid(LK + "tall-thin-boy", "Max", false, "short", "straight", "dark", null, true),
+           kid(CL + "cold", "Harry", false, "short", "curly", "red", "a cold"),
+           kid(CL + "cough", "Chloe", true, "long", "straight", "dark", "a cough"),
+           kid(CL + "cut", "Grace", true, "short", "straight", "fair", "a cut"),
+           kid(CL + "earache", "Ella", true, "long", "curly", "red", "earache"),
+           kid(CL + "headache", "Dan", false, "short", "curly", "dark", "a headache"),
+           kid(CL + "stomach-ache", "Kate", true, "long", "curly", "fair", "a stomach-ache"),
+           kid(CL + "temperature", "Jack", false, "short", "straight", "dark", "a temperature"),
+           kid(CL + "toothache", "Noah", false, "short", "curly", "fair", "toothache"),
+           kid(CL + "joanna-cough", "Joanna", true, "long", "straight", "fair", "a cough")],
     stars: [{ maxMistakes: 1, stars: 3 }, { maxMistakes: 3, stars: 2 }, { maxMistakes: 999, stars: 1 }]
   };
   /* V8 · Picture Match (mestre, 7-12-2026, 01:44; abans Where's Joanna's Friend? → js/data/_historic/):
@@ -24480,9 +24439,9 @@ PA.views.identikit = (function () {
 /*
  * PIXEL ACADEMY — jocs nous de la clínica (4t · Unit 1; triats pel mestre, 7-12-2026)
  * ------------------------------------------------------------
- *  · Guess Who? at the Clinic (Vocabulary 7, substitueix Hair Studio) — v3 (02:07): les 10 cartes són els nens del
- *    Looks Guide i es giren al seu lloc; a l'esquerra la conversa («Has your patient got curly hair?» → «No, she hasn't.»)
- *    i la carta secreta de l'Ollie; a sota, les fitxes de pregunta en 3 grups (Who · Hair · Colour) amb dibuix.
+ *  · Guess Who? (Vocabulary 7, substitueix Hair Studio) — v4 (02:24, «com a la fitxa»): 15 nens amb nom (Looks Guide
+ *    i pacients de la clínica) i 8 pistes numerades en primera persona que barregen cabells i malalties
+ *    («I've got short, curly, red hair. I've got a cold.»). Es toca la pista i després el nen; surt el número a la carta.
  *  · Next Patient! (Grammar 6, substitueix Ollie's Check-up; mestre 02:07): passadís amb 3 portes i la pantalla de torns
  *    («Dr Rose: Have you got earache?»); es porta el nen que respon «Yes, I have!» a la porta del metge.
  *  · Picture Match (Vocabulary 8; idea del mestre, 01:44): cada imatge té al costat un quadrat buit igual de gran;
@@ -24502,8 +24461,6 @@ PA.getTurnGame = function (id) { return PA.turnGames[id] || null; };
 PA.clinicGames = (function () {
   var h = PA.h;
   var STAR = "assets/img/map-nodes/stars/star-gold.png";
-  var OLLIE = "assets/img/personatges/4t/ollie-";
-  var SWATCH = { dark: "#3b2417", fair: "#e7c15c", red: "#c8502a" };
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function shake(el) { el.classList.remove("is-shake"); void el.offsetWidth; el.classList.add("is-shake"); }
@@ -24558,139 +24515,98 @@ PA.clinicGames = (function () {
   }
 
 
-  /* ============ Guess Who? at the Clinic (v3: cartes del Looks Guide; es giren al seu lloc) ============ */
+  /* ============ Guess Who? (v4: com la fitxa del mestre — 15 nens amb nom i 8 pistes numerades) ============ */
   function guessWho(course, unit, section, stageId) {
-    var secret = h("div.gw-secret", { "aria-hidden": "true" }, [h("span.gw-secret__back"), h("span.gw-secret__face")]);
-    var ollieImg = h("img.gw-ollie", { src: PA.asset(OLLIE + "pensa-400.webp"), alt: "Ollie", draggable: "false" });
-    var youSay = h("p.gw-talk.gw-talk--you", { "aria-live": "polite" });
-    var ollieSay = h("p.gw-talk.gw-talk--ollie", { "aria-live": "polite" });
-    var chat = h("div.gw-chat", null, [h("div.gw-chat__ollie", null, [ollieImg, secret]), youSay, ollieSay]);
-    var board = h("div.gw-board", { role: "group", "aria-label": "The patients" });
-    var asks = h("div.gw-asks", { role: "group", "aria-label": "Questions" });
-    var box = h("div.gw-box", null, [chat, board, asks]);
+    var board = h("div.gw-board", { role: "group", "aria-label": "The children" });
+    var clues = h("ol.gw-clues", { "aria-label": "Clues" });
+    var box = h("div.gw-box", null, [board, clues]);
     var f = frame(course, unit, section, stageId, PA.getGuessWhoGame, "guess-who", [box]);
-    var game = f.game, F = game.folder;
+    var game = f.game;
     var S, timer = 0;
 
-    function qText(q) {
-      if (q.kind === "girl" || q.kind === "boy") return "Is your patient a " + q.kind + "?";
-      if (q.kind === "tall") return "Is your patient tall?";
-      return "Has your patient got " + q.word + " hair?";
+    function hair(k) { return k.length + ", " + k.type + ", " + k.colour + " hair"; }
+    function clueText(k) {
+      return [h("span.gw-clue__line", null, "I've got " + hair(k) + "."),
+              h("span.gw-clue__line", null, k.ill ? "I've got " + k.ill + "." : k.tall ? "I'm tall and thin." : "I'm not ill.")];
     }
-    function holds(q, c) {
-      if (q.kind === "girl") return c.she;
-      if (q.kind === "boy") return !c.she;
-      if (q.kind === "tall") return c.tall;
-      return c[q.kind] === q.word;
+    function fits(k, t) {               /* encaixa el nen k amb la pista del nen t? */
+      if (hair(k) !== hair(t)) return false;
+      if (t.ill) return k.ill === t.ill;
+      if (t.tall) return k.tall;
+      return !k.ill;
     }
-    function answer(q, yes, c) {
-      var p = c.she ? "she" : "he";
-      return (q.kind === "length" || q.kind === "type" || q.kind === "colour")
-        ? (yes ? "Yes, " + p + " has." : "No, " + p + " hasn't.")
-        : (yes ? "Yes, " + p + " is." : "No, " + p + " isn't.");
+    function about(k) {                  /* per què no és aquest */
+      var P = k.she ? "She" : "He";
+      return "That's " + k.name + ". " + P + "'s got " + hair(k) + (k.ill ? " and " + k.ill + "." : k.tall ? ". " + P + "'s tall and thin." : ". " + P + " isn't ill.");
     }
-    function keepWhy(q, c) {
-      var obj = c.she ? "her" : "him", fact;
-      if (q.kind === "girl" || q.kind === "boy") fact = c.name + " is a " + (c.she ? "girl" : "boy") + ".";
-      else if (q.kind === "tall") fact = c.name + (c.tall ? " is tall." : " isn't tall.");
-      else fact = c.name + (holds(q, c) ? " has got " : " hasn't got ") + q.word + " hair.";
-      return "Look! " + fact + " Keep " + obj + "!";
-    }
-    function talk(el, text, tone) { el.textContent = text; el.className = "gw-talk gw-talk--" + (el === youSay ? "you" : "ollie") + (tone ? " is-" + tone : ""); el.hidden = !text; }
-    function pic(c) { return h("img.gw-card__img" + (c.tall ? ".is-tall" : ""), { src: PA.asset(F + c.id + "-800.webp"), alt: "", draggable: "false" }); }
-
     function newGame() {
       clearTimeout(timer);
-      S = { r: 0, mistakes: 0, questions: 0, last: null };
-      f.results.hidden = true; f.play.hidden = false; round();
+      S = { sheet: 0, mistakes: 0 };
+      f.results.hidden = true; f.play.hidden = false; sheet();
     }
-    function round() {
-      S.cards = shuffle(game.cards).map(function (c) { return { c: c, down: false }; });
-      do { S.secret = pick(S.cards); } while (S.last && S.secret.c === S.last && S.cards.length > 1);
-      S.last = S.secret.c; S.q = null; S.busy = false;
-      f.countEl.textContent = (S.r + 1) + "/" + game.rounds;
-      ollieImg.src = PA.asset(OLLIE + "pensa-400.webp");
-      secret.classList.remove("is-open"); secret.lastChild.textContent = "";
-      talk(youSay, "", ""); talk(ollieSay, "I'm thinking of a patient. Who is it? Ask me!", "");
-      f.say.textContent = "Ask Ollie a question. Then turn over the children who can't be the patient.";
-      board.textContent = "";
-      S.cards.forEach(function (k, i) {
-        k.btn = h("button.gw-card", { type: "button", "aria-label": k.c.name, style: { "--d": (i * 40) + "ms" } }, [
-          h("span.gw-card__face", null, [h("span.gw-card__pic", null, [pic(k.c)]), h("span.gw-card__name", null, k.c.name)]),
-          h("span.gw-card__back", { "aria-hidden": "true" })
-        ]);
-        k.btn.addEventListener("click", function () { tap(k); });
-        board.appendChild(k.btn);
+    function sheet() {
+      /* 15 nens; 8 pistes que només encaixen amb un nen del full (si en surten de les parelles, millor) */
+      var cards, targets;
+      for (var tries = 0; tries < 50; tries++) {
+        cards = shuffle(game.kids).slice(0, game.cards);
+        var ok = cards.filter(function (t) { return cards.filter(function (k) { return fits(k, t); }).length === 1; });
+        var twins = ok.filter(function (t) { return cards.some(function (k) { return k !== t && hair(k) === hair(t); }); });
+        targets = shuffle(twins).slice(0, 5);
+        shuffle(ok).forEach(function (t) { if (targets.length < game.clues && targets.indexOf(t) === -1) targets.push(t); });
+        if (targets.length === game.clues) break;
+      }
+      targets = shuffle(targets);
+      S.left = targets.length; S.busy = false;
+      f.countEl.textContent = (S.sheet + 1) + "/" + game.sheets;
+      board.textContent = ""; clues.textContent = "";
+      S.cards = cards.map(function (k, i) {
+        var badge = h("span.gw-card__num", { hidden: true });
+        var el = h("button.gw-card", { type: "button", "aria-label": k.name, style: { "--d": (i * 30) + "ms" } }, [
+          h("span.gw-card__name", null, k.name),
+          h("span.gw-card__pic", null, [h("img.gw-card__img" + (k.tall ? ".is-tall" : ""), { src: PA.asset(k.img + "-400.webp"), alt: "", draggable: "false" })]),
+          badge]);
+        var C = { k: k, el: el, badge: badge, done: false };
+        el.addEventListener("click", function () { tap(C); });
+        board.appendChild(el);
+        return C;
       });
-      asks.textContent = "";
-      var groups = {};
-      S.qs = game.questions.map(function (q) {
-        var icon = q.kind === "colour" ? h("span.gw-ask__swatch", { style: { background: SWATCH[q.word] } })
-          : q.kind === "tall" ? h("span.gw-ask__tall")
-          : h("img.gw-ask__icon" + (q.group === "Who" ? ".is-face" : ""), { src: PA.asset(q.icon), alt: "", draggable: "false" });
-        var x = { q: q, used: false };
-        x.btn = h("button.gw-ask", { type: "button", "aria-label": qText(q) }, [icon, h("span.gw-ask__word", null, q.word), h("span.gw-ask__stamp", { "aria-hidden": "true" })]);
-        x.btn.addEventListener("click", function () { ask(x); });
-        if (!groups[q.group]) {
-          groups[q.group] = h("div.gw-group", { role: "group", "aria-label": q.group }, [h("span.gw-group__title", null, q.group)]);
-          asks.appendChild(groups[q.group]);
-        }
-        groups[q.group].appendChild(x.btn);
-        return x;
+      S.clues = targets.map(function (t, i) {
+        var ans = h("span.gw-clue__answer");
+        var el = h("li.gw-clue", null, [h("button.gw-clue__btn", { type: "button", "aria-label": "Clue " + (i + 1) }, [
+          h("span.gw-clue__num", null, String(i + 1)), h("span.gw-clue__text", null, clueText(t)), ans])]);
+        var Q = { t: t, n: i + 1, el: el, ans: ans, done: false };
+        el.firstChild.addEventListener("click", function () { if (!Q.done) select(Q); });
+        clues.appendChild(el);
+        return Q;
       });
-      lock(false);
+      select(S.clues[0]);
     }
-    function lock(on) { S.qs.forEach(function (x) { x.btn.disabled = on || x.used; }); asks.classList.toggle("is-locked", !!on); }
-    function ask(x) {
-      if (S.busy || S.q || x.used) return;
-      var yes = holds(x.q, S.secret.c);
-      S.questions++; x.used = true;
-      x.btn.classList.add(yes ? "is-yes" : "is-no");
-      x.btn.lastChild.textContent = yes ? "Yes" : "No";
-      talk(youSay, qText(x.q), "");
-      talk(ollieSay, answer(x.q, yes, S.secret.c), yes ? "yes" : "no");
-      ollieImg.src = PA.asset(OLLIE + "explica-400.webp");
-      var toGo = S.cards.filter(function (k) { return !k.down && holds(x.q, k.c) !== yes; });
-      if (!toGo.length) {
-        S.mistakes++;
-        f.say.textContent = "Oh no! That question doesn't help: no card turns over. Ask another one.";
-        lock(false);
+    function select(Q) {
+      S.cur = Q;
+      S.clues.forEach(function (x) { x.el.classList.toggle("is-cur", x === Q); });
+      f.say.textContent = "Read clue " + Q.n + ". Who is it? Tap the child.";
+    }
+    function tap(C) {
+      if (S.busy || C.done || !S.cur) return;
+      var Q = S.cur;
+      if (C.k !== Q.t) {
+        S.mistakes++; shake(C.el);
+        f.say.textContent = "No! " + about(C.k) + " Read clue " + Q.n + " again.";
         return;
       }
-      S.q = { q: x.q, yes: yes, left: toGo.length };
-      lock(true);
-      f.say.textContent = "Turn over the children who can't be the patient: " + toGo.length + " to go.";
-    }
-    function tap(k) {
-      if (S.busy || k.down) return;
-      if (!S.q) { f.say.textContent = "First ask Ollie a question!"; shake(asks); return; }
-      if (holds(S.q.q, k.c) === S.q.yes) { S.mistakes++; shake(k.btn); f.say.textContent = keepWhy(S.q.q, k.c); return; }
-      k.down = true; k.btn.classList.add("is-down"); k.btn.setAttribute("aria-label", k.c.name + ": turned over");
-      S.q.left--;
-      if (S.q.left > 0) { f.say.textContent = "Good! " + S.q.left + " to go."; return; }
-      S.q = null;
-      var up = S.cards.filter(function (q) { return !q.down; });
-      if (up.length === 1) { win(); return; }
-      f.say.textContent = "Well done! " + up.length + " children left. Ask another question.";
-      ollieImg.src = PA.asset(OLLIE + "pensa-400.webp");
-      lock(false);
-    }
-    function win() {
-      S.busy = true;
-      var c = S.secret.c;
-      S.secret.btn.classList.add("is-found");
-      secret.lastChild.textContent = ""; secret.lastChild.appendChild(pic(c));
-      secret.classList.add("is-open");
-      ollieImg.src = PA.asset(OLLIE + "celebra-400.webp");
-      talk(youSay, "Is it " + c.name + "?", "");
-      talk(ollieSay, "Yes, it is! Well done!", "yes");
-      f.say.textContent = "You found " + c.name + "! " + (c.she ? "She" : "He") + "'s got " + c.length + ", " + c.type + ", " + c.colour + " hair.";
+      C.done = Q.done = true;
+      C.badge.textContent = String(Q.n); C.badge.hidden = false; C.el.classList.add("is-done");
+      Q.ans.textContent = C.k.name; Q.el.classList.add("is-done"); Q.el.classList.remove("is-cur");
+      S.left--;
+      var next = S.clues.find(function (x) { return !x.done; });
+      if (next) { select(next); f.say.textContent = "Yes! It's " + C.k.name + ". Now read clue " + next.n + "."; return; }
+      S.busy = true; S.cur = null;
+      f.say.textContent = "Well done! You found everybody.";
       timer = setTimeout(function () {
-        S.r++;
-        if (S.r < game.rounds) round();
-        else f.finish(S.mistakes, "You found all the patients! Questions: " + S.questions + ".",
-          "3 stars: one mistake or none. Ask questions that turn over a lot of cards!");
-      }, 2600);
+        S.sheet++;
+        if (S.sheet < game.sheets) sheet();
+        else f.finish(S.mistakes, "You guessed who they are!", "3 stars: one mistake or none. Read both sentences of every clue!");
+      }, 1500);
     }
     f.againBtn.addEventListener("click", newGame);
     newGame();
