@@ -4176,8 +4176,8 @@ span.letter-slot.is-filled {
 .ik-layer.is-ghost { opacity: .18; filter: grayscale(1); }
 /* els cossos «normals» es veuen més baixos que els alts (les peces de ChatGPT tenen la mateixa alçada) */
 .ik-portrait.is-short .ik-layer { transform: scale(.84); transform-origin: 50% 97%; }
-/* PIXEL ACADEMY — jocs nous de la clínica (4t · Unit 1, 7-12-2026): Guess Who?, Where's Joanna's Friend?, Slot Machine.
-   Motor: js/views/clinic-games.js. Barra blanca: css/school-run.css + css/sort-game.css */
+/* PIXEL ACADEMY — jocs nous de la clínica (4t · Unit 1, 7-12-2026): Guess Who? (v2) i Picture Match.
+   Motor: js/views/clinic-games.js. Barra blanca: css/school-run.css + css/sort-game.css. v1: css/_historic/clinic-games-v1.css.txt */
 .cg-play { display: flex; flex-direction: column; align-items: center; gap: 10px; --H: calc(100vh - var(--inner-hero-h) - 120px); }
 .cg-say { min-height: 1.2em; }
 .cg-person { position: relative; height: 100%; aspect-ratio: 543 / 724; pointer-events: none; }
@@ -4185,144 +4185,116 @@ span.letter-slot.is-filled {
 .cg-person.is-short .cg-person__layer { transform: scale(.84); transform-origin: 50% 97%; }
 .is-shake { animation: pk-shake .4s steps(4, end); }
 
-/* ---------- Guess Who? ---------- */
-.gw-box { display: grid; grid-template-columns: clamp(110px, 13vw, 170px) auto clamp(210px, 22vw, 270px); align-items: center;
-  gap: clamp(10px, 2vw, 26px); height: var(--H); min-height: 330px; }
-.gw-side { display: flex; flex-direction: column; align-items: center; gap: 8px; align-self: end; }
-.gw-ollie { width: 100%; height: auto; image-rendering: pixelated; }
-.gw-bubble { position: relative; margin: 0; padding: 10px 12px; background: #fff; color: #0b1460; font-weight: 700; line-height: 1.3;
-  font-size: clamp(.9rem, 1.4vw, 1.1rem); text-align: center; box-shadow: 0 0 0 3px #0b1460, 0 5px 0 3px #0b1460; }
-.gw-bubble::after { content: ""; position: absolute; left: 50%; bottom: -14px; translate: -50% 0; border: 8px solid transparent; border-top-color: #0b1460; }
-.gw-board { display: grid; grid-template-columns: repeat(4, auto); grid-template-rows: repeat(3, 1fr); gap: 8px; height: 100%;
-  padding: 10px; background: #2c7a8c; box-shadow: 0 0 0 3px #0b1460, 0 6px 0 3px #0b1460;
-  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 8px, transparent 8px 16px); }
-.gw-card { position: relative; height: 100%; aspect-ratio: 7 / 10; padding: 0; border: 0; cursor: pointer; background: none;
-  transform-origin: 50% 100%; transition: transform .25s steps(3, end); }
-.gw-card__face, .gw-card__back { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; overflow: hidden;
-  background: #fff7e0; box-shadow: 0 0 0 3px #0b1460, 0 4px 0 3px #0b1460; }
-.gw-card__face { background: linear-gradient(#dff1ff 0 78%, #fff7e0 78%); }
-.gw-card__face .cg-person { height: calc(100% - 1.5em); flex: none; }
-.gw-card__name { font-weight: 800; color: #0b1460; font-size: clamp(.75rem, 1.15vw, .95rem); line-height: 1.5em; }
-.gw-card__back { visibility: hidden; background: #e0566b;
-  background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.25) 0 6px, transparent 6px 12px); }
-.gw-card.is-down { transform: scaleY(.32); cursor: default; }
+/* ---------- Guess Who? (v2) ---------- */
+.gw-box { --chatW: clamp(150px, 17vw, 215px);
+  --cw: min(calc((var(--H) - 150px) / 2 * .72), calc((100vw - var(--chatW) - 140px) / 6));
+  display: grid; grid-template-columns: var(--chatW) auto; grid-template-rows: 1fr auto;
+  grid-template-areas: "chat board" "chat asks"; gap: 12px clamp(12px, 2vw, 22px); height: var(--H); min-height: 330px; }
+/* la conversa: l'Ollie amb la seva carta secreta, la teva pregunta i la seva resposta */
+.gw-chat { grid-area: chat; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: 12px 10px;
+  background: #fff7e0; box-shadow: 0 0 0 3px #0b1460, 0 6px 0 3px #0b1460;
+  background-image: radial-gradient(#ffe7a8 1.5px, transparent 1.5px); background-size: 12px 12px; }
+.gw-chat__ollie { position: relative; display: flex; justify-content: center; order: 3; margin-top: 6px; }
+.gw-ollie { width: 92%; height: auto; image-rendering: pixelated; }
+.gw-secret { position: absolute; right: 2%; bottom: 8%; width: 34%; aspect-ratio: 7 / 10; rotate: 10deg; perspective: 400px; }
+.gw-secret__back, .gw-secret__face { position: absolute; inset: 0; box-shadow: 0 0 0 3px #0b1460, 0 4px 0 3px #0b1460; transition: transform .5s steps(5, end); backface-visibility: hidden; }
+.gw-secret__back { background: #e0566b; background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.28) 0 5px, transparent 5px 10px); }
+.gw-secret__back::after { content: "?"; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 1.6rem; text-shadow: 0 3px 0 #0b1460; }
+.gw-secret__face { background: #dff1ff; transform: rotateY(180deg); overflow: hidden; display: flex; justify-content: center; }
+.gw-secret.is-open .gw-secret__back { transform: rotateY(180deg); }
+.gw-secret.is-open .gw-secret__face { transform: rotateY(0); }
+.gw-talk { position: relative; margin: 0; padding: 9px 11px; font-weight: 800; line-height: 1.3; font-size: clamp(.85rem, 1.3vw, 1.05rem);
+  color: #0b1460; box-shadow: 0 0 0 3px #0b1460, 0 4px 0 3px #0b1460; animation: pk-land .3s steps(3, end); }
+.gw-talk[hidden] { display: none; }
+.gw-talk--you { order: 1; align-self: flex-end; max-width: 92%; background: #fff; }
+.gw-talk--you::before { content: "You"; display: block; font-size: .7em; color: #6b6f8f; letter-spacing: .05em; text-transform: uppercase; }
+.gw-talk--ollie { order: 2; align-self: flex-start; max-width: 92%; background: #ffe36b; }
+.gw-talk--ollie::before { content: "Ollie"; display: block; font-size: .7em; color: #8a5a00; letter-spacing: .05em; text-transform: uppercase; }
+.gw-talk--ollie::after { content: ""; position: absolute; left: 22px; bottom: -14px; border: 8px solid transparent; border-top-color: #0b1460; }
+.gw-talk--ollie.is-yes { background: #b9f0c6; }
+.gw-talk--ollie.is-no { background: #ffc9cf; }
+/* el tauler: dues fileres de cartes que s'abaixen, com el joc de taula */
+.gw-board { grid-area: board; align-self: center; justify-self: center; display: grid; grid-template-columns: repeat(6, var(--cw)); gap: 14px 10px;
+  padding: 12px 14px 16px; perspective: 900px; background: #2c8fa0;
+  box-shadow: 0 0 0 3px #0b1460, 0 7px 0 3px #0b1460, inset 0 0 0 5px #4fb8c6;
+  background-image: linear-gradient(transparent calc(50% - 4px), #1f6c79 calc(50% - 4px) calc(50% + 4px), transparent calc(50% + 4px)); }
+.gw-card { position: relative; width: var(--cw); aspect-ratio: 72 / 100; padding: 0; border: 0; background: none; cursor: pointer;
+  transform-origin: 50% 100%; transition: transform .35s steps(4, end); animation: gw-deal .35s steps(4, end) both; animation-delay: var(--d); }
+@keyframes gw-deal { from { opacity: 0; transform: translateY(-14px); } }
+.gw-card__face, .gw-card__back { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden;
+  box-shadow: 0 0 0 3px #0b1460, 0 4px 0 3px #0b1460; }
+.gw-card__face { background: #fff7e0; }
+.gw-card__pic { flex: 1; min-height: 0; display: flex; justify-content: center; background: radial-gradient(circle at 50% 45%, #ffffff 0 30%, #cfe9ff 31%); }
+.gw-card__pic .cg-person { height: 100%; flex: none; }
+.gw-card__name { flex: none; padding: 2px 0 3px; text-align: center; font-weight: 900; color: #0b1460; background: #ffd23f;
+  box-shadow: inset 0 3px 0 #0b1460; font-size: clamp(.72rem, 1.1vw, .92rem); }
+.gw-card__back { visibility: hidden; background: #e0566b; background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.25) 0 6px, transparent 6px 12px); }
+.gw-card:not(.is-down):hover { transform: translateY(-4px); }
+.gw-card:not(.is-down):hover .gw-card__face { box-shadow: 0 0 0 3px #0b1460, 0 4px 0 3px #0b1460, 0 0 0 7px #ffd23f; }
+.gw-card.is-down { transform: rotateX(72deg); cursor: default; }
 .gw-card.is-down .gw-card__face { visibility: hidden; }
 .gw-card.is-down .gw-card__back { visibility: visible; }
-.gw-card:not(.is-down):hover .gw-card__face { box-shadow: 0 0 0 3px #0b1460, 0 4px 0 3px #0b1460, 0 0 0 7px #ffd23f; }
 .gw-card:focus-visible { outline: 3px dashed #ffd23f; outline-offset: 5px; }
-.gw-card.is-found { animation: gw-found .5s steps(4, end) 2; z-index: 2; }
+.gw-card.is-found { animation: gw-found .5s steps(4, end) 3; z-index: 2; }
 .gw-card.is-found .gw-card__face { box-shadow: 0 0 0 4px #2fae5b, 0 5px 0 4px #1d7a3c, 0 0 0 9px #ffd23f; }
-@keyframes gw-found { 50% { transform: translateY(-10px) scale(1.06); } }
-.gw-right { display: flex; flex-direction: column; gap: 7px; }
-.gw-right__title { margin: 0; font-weight: 800; color: #0b1460; font-size: 1.05rem; }
-.gw-questions { display: flex; flex-direction: column; gap: 7px; }
-.gw-q { text-align: left; padding: 7px 10px; border: 0; cursor: pointer; background: #fff; color: #0b1460; font: inherit; font-weight: 700;
-  font-size: clamp(.82rem, 1.2vw, .98rem); box-shadow: 0 0 0 3px #0b1460, 0 4px 0 3px #0b1460; }
-.gw-q:hover:not(:disabled) { background: #ffe36b; }
-.gw-q:disabled { cursor: default; opacity: .55; }
-.gw-q.is-yes { background: #c9f2d3; opacity: 1; }
-.gw-q.is-no { background: #ffd5d5; opacity: 1; }
-.gw-q:focus-visible { outline: 3px dashed #ffd23f; outline-offset: 4px; }
-.gw-asked { margin: 0; }
+@keyframes gw-found { 50% { transform: translateY(-12px) scale(1.07); } }
+/* les fitxes de pregunta, ordenades en 3 grups amb dibuix */
+.gw-asks { grid-area: asks; justify-self: center; display: flex; gap: 10px; align-items: stretch; transition: opacity .2s; }
+.gw-asks.is-locked { opacity: .6; }
+.gw-group { position: relative; display: flex; gap: 6px; padding: 16px 8px 7px; background: #fff; box-shadow: 0 0 0 3px #0b1460, 0 5px 0 3px #0b1460; }
+.gw-group__title { position: absolute; top: -11px; left: 10px; padding: 1px 8px; font-size: .78rem; font-weight: 900; color: #fff; background: #9462de; box-shadow: 0 0 0 2px #0b1460; }
+.gw-ask { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px;
+  width: clamp(54px, 5.6vw, 70px); height: clamp(58px, 9vh, 74px); padding: 4px 2px 3px; border: 0; cursor: pointer;
+  background: #eaf6ff; color: #0b1460; font: inherit; box-shadow: 0 0 0 2px #0b1460, 0 3px 0 2px #0b1460; }
+.gw-ask__icon { flex: 1; min-height: 0; width: 100%; object-fit: contain; image-rendering: pixelated; pointer-events: none; }
+.gw-ask__swatch { flex: none; width: 60%; aspect-ratio: 1; margin: auto 0 2px; border-radius: 50%; box-shadow: 0 0 0 2px #0b1460, inset -4px -4px 0 rgba(0,0,0,.2); }
+.gw-ask__word { font-weight: 900; font-size: clamp(.68rem, 1vw, .82rem); }
+.gw-ask:hover:not(:disabled) { background: #ffe36b; transform: translateY(-2px); }
+.gw-ask:disabled { cursor: default; }
+.gw-ask__stamp:empty { display: none; }
+.gw-ask__stamp { position: absolute; top: -8px; right: -8px; padding: 0 4px; font-size: .68rem; font-weight: 900; color: #fff; rotate: 12deg; box-shadow: 0 0 0 2px #0b1460; }
+.gw-ask.is-yes { background: #c9f2d3; } .gw-ask.is-yes .gw-ask__stamp { background: #2fae5b; }
+.gw-ask.is-no { background: #ffd5d5; } .gw-ask.is-no .gw-ask__stamp { background: #e0302a; }
+.gw-ask.is-yes, .gw-ask.is-no { opacity: .8; }
+.gw-ask:focus-visible { outline: 3px dashed #ffd23f; outline-offset: 4px; }
 
-/* ---------- Where's Joanna's Friend? ---------- */
-.jf-box { display: flex; align-items: center; justify-content: center; gap: clamp(10px, 2vw, 24px); height: var(--H); min-height: 300px; width: 100%; }
-.jf-note { flex: none; width: clamp(170px, 19vw, 240px); display: flex; flex-direction: column; gap: 8px; padding: 12px 10px 18px;
-  background: #1d2b5c; border-radius: 18px; box-shadow: 0 0 0 3px #0b1460, 0 6px 0 3px #0b1460; }
-.jf-note__from { color: #fff; font-weight: 800; padding-left: 4px; }
-.jf-note__from::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; background: #5ee37a; }
-.jf-note__text { padding: 10px 12px; background: #fff; color: #0b1460; font-weight: 700; line-height: 1.4; border-radius: 4px 14px 14px 14px;
-  font-size: clamp(.9rem, 1.4vw, 1.12rem); }
-.jf-frame { position: relative; width: min(calc(var(--H) * 1672 / 941), calc(100vw - 300px)); flex: none;
-  box-shadow: 0 0 0 4px #0b1460, 0 7px 0 4px #0b1460; }
-.jf-scene { position: relative; width: 100%; overflow: hidden; cursor: crosshair; }
-.jf-bg { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
-.jf-kid { position: absolute; translate: -50% -100%; aspect-ratio: 543 / 724; padding: 0; border: 0; background: none; cursor: crosshair; }
-.jf-kid .cg-person { width: 100%; }
-.jf-kid:hover .cg-person, .jf-kid:focus-visible .cg-person { filter: drop-shadow(0 0 3px #ffd23f) drop-shadow(0 0 3px #ffd23f); }
-.jf-kid:focus-visible { outline: none; }
-.jf-kid.is-found .cg-person { filter: drop-shadow(0 0 4px #2fae5b) drop-shadow(0 0 4px #2fae5b); }
-.jf-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
-.jf-flash.is-on { animation: jf-flash .4s ease-out; }
-@keyframes jf-flash { 0% { opacity: .85; } 100% { opacity: 0; } }
-.jf-photo { position: absolute; right: 3%; top: 6%; width: 19%; padding: 7px 7px 6px; background: #fff; rotate: 5deg; z-index: 2000;
-  display: flex; flex-direction: column; align-items: center; gap: 4px; box-shadow: 0 0 0 3px #0b1460, 0 6px 0 3px rgba(0,0,0,.35);
-  animation: pk-land .35s steps(4, end); }
-.jf-photo[hidden] { display: none; }
-.jf-photo__pic { display: block; width: 100%; aspect-ratio: 3 / 4; background: #dff1ff; overflow: hidden; }
-.jf-photo__pic .cg-person { margin: 0 auto; }
-.jf-photo__ok { font-weight: 800; color: #1d7a3c; font-size: clamp(.8rem, 1.3vw, 1.05rem); }
-
-/* ---------- Slot Machine ---------- */
-.sm-box { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 3vw, 44px); height: var(--H); min-height: 320px; }
-.sm-patient { position: relative; height: min(88%, 420px); aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  background: #e8f4ff; box-shadow: 0 0 0 3px #0b1460, 0 6px 0 3px #0b1460; }
-.sm-patient.is-in { animation: pk-arrive .4s steps(5, end); }
-.sm-patient.is-cured { box-shadow: 0 0 0 4px #2fae5b, 0 6px 0 4px #1d7a3c, 0 0 0 10px #ffd23f; }
-.sm-patient__ribbon { position: absolute; top: -14px; left: 50%; translate: -50% 0; white-space: nowrap; padding: 3px 14px;
-  background: #e0566b; color: #fff; font-weight: 800; box-shadow: 0 0 0 3px #0b1460; }
-.sm-patient__img { width: 92%; height: 82%; object-fit: contain; image-rendering: pixelated; }
-.sm-patient__name { font-weight: 800; color: #0b1460; }
-.sm-patient__name[hidden] { display: none; }
-.sm-cab { display: flex; align-items: center; }
-.sm-machine { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 26px 18px 14px;
-  background: #c8352f; border-radius: 26px 26px 6px 6px;
-  box-shadow: inset 0 0 0 6px #f2b632, inset 0 -18px 0 0 #9d2622, 0 0 0 3px #0b1460, 0 7px 0 3px #0b1460; }
-.sm-bulbs { position: absolute; top: 9px; left: 22px; right: 22px; display: flex; justify-content: space-between; }
-.sm-bulb { width: 9px; height: 9px; border-radius: 50%; background: #ffe9a8; box-shadow: 0 0 0 2px #7a1f1c; }
-.sm-bulb:nth-child(odd) { background: #fff6d6; }
-.sm-machine.is-win .sm-bulb { animation: sm-blink .3s steps(1, end) infinite; }
-.sm-machine.is-win .sm-bulb:nth-child(even) { animation-delay: .15s; }
-@keyframes sm-blink { 50% { background: #ffd23f; box-shadow: 0 0 0 2px #7a1f1c, 0 0 8px 2px #ffe36b; } }
-.sm-machine.is-win { animation: gw-found .45s steps(4, end) 2; }
-.sm-title { margin: 0; color: #ffe36b; font-weight: 900; font-size: clamp(1.1rem, 2vw, 1.6rem); text-shadow: 0 3px 0 #7a1f1c; letter-spacing: .02em; }
-.sm-window { display: flex; align-items: center; gap: 6px; padding: 8px 12px; background: #2a1440; box-shadow: inset 0 0 0 4px #0b1460; }
-.sm-dot { color: #fff7e0; font-weight: 900; font-size: 2rem; align-self: center; padding-top: 1.1em; }
-.sm-reels { display: flex; gap: 6px; }
-.sm-reel { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.sm-reel__strip { display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; cursor: pointer;
-  height: clamp(96px, 15vh, 130px); background: linear-gradient(#cfc6b0, #fff7e0 30% 70%, #cfc6b0); box-shadow: inset 0 0 0 3px #0b1460; padding: 0 10px; }
-.sm-reel--1 .sm-reel__strip { width: clamp(78px, 8vw, 104px); }
-.sm-reel--2 .sm-reel__strip { width: clamp(78px, 8vw, 104px); }
-.sm-reel--3 .sm-reel__strip { width: clamp(150px, 15vw, 196px); }
-.sm-reel__word { white-space: nowrap; color: #0b1460; font-weight: 800; line-height: 1.25; }
-.sm-reel__word.is-cur { font-size: clamp(1.05rem, 1.9vw, 1.5rem); }
-.sm-reel__word.is-prev, .sm-reel__word.is-next { font-size: .85rem; opacity: .35; }
-.sm-reel.is-roll-down .sm-reel__word { animation: sm-roll-down .18s steps(3, end); }
-.sm-reel.is-roll-up .sm-reel__word { animation: sm-roll-up .18s steps(3, end); }
-@keyframes sm-roll-down { from { translate: 0 -40%; } }
-@keyframes sm-roll-up { from { translate: 0 40%; } }
-.sm-reel.is-spin .sm-reel__word { animation: sm-spin .1s linear infinite; filter: blur(1px); }
-@keyframes sm-spin { from { translate: 0 -60%; } to { translate: 0 60%; } }
-.sm-reel.is-bad .sm-reel__strip { animation: pk-shake .4s steps(4, end); background: #ffb3b3; }
-.sm-arrow { width: 44px; height: 26px; padding: 0; border: 0; cursor: pointer; background: #f2b632; box-shadow: 0 0 0 3px #0b1460, 0 3px 0 3px #0b1460; position: relative; }
-.sm-arrow::before { content: ""; position: absolute; left: 50%; top: 50%; translate: -50% -50%; border: 9px solid transparent; }
-.sm-arrow--up::before { border-bottom-color: #0b1460; border-top-width: 0; }
-.sm-arrow--down::before { border-top-color: #0b1460; border-bottom-width: 0; }
-.sm-arrow:hover { background: #ffe36b; }
-.sm-arrow:focus-visible, .sm-lever:focus-visible { outline: 3px dashed #ffd23f; outline-offset: 4px; }
-.sm-hint { margin: 0; color: #fff7e0; font-weight: 700; font-size: .95rem; }
-.sm-tray { display: flex; gap: 6px; padding: 6px 10px; background: #7a1f1c; box-shadow: inset 0 0 0 3px #0b1460; }
-.sm-medal { width: 20px; height: 20px; border-radius: 50%; background: #5a1714; box-shadow: inset 0 0 0 2px #3d0e0c; }
-.sm-medal.is-on { background: #ffd23f; box-shadow: inset 0 0 0 2px #b8860b, inset -4px -4px 0 0 #e8a812; animation: pk-land .35s steps(4, end); }
-.sm-lever { position: relative; width: 56px; height: clamp(170px, 30vh, 240px); margin-left: -4px; padding: 0; border: 0; background: none; cursor: pointer; }
-.sm-lever::after { content: ""; position: absolute; left: 0; bottom: 18%; width: 30px; height: 46px; background: #8a8f9c; box-shadow: 0 0 0 3px #0b1460; }
-.sm-lever__stick { position: absolute; left: 30px; bottom: 30%; width: 12px; height: 62%; background: #c9ced8; box-shadow: 0 0 0 3px #0b1460; transform-origin: 50% 100%; }
-.sm-lever__ball { position: absolute; left: 14px; top: 0; width: 44px; height: 44px; border-radius: 50%; background: #e0302a;
-  box-shadow: inset -6px -6px 0 0 #a51f1a, inset 6px 6px 0 0 #ff7a6e, 0 0 0 3px #0b1460; }
-.sm-lever:hover .sm-lever__ball { background: #ff4a40; }
-.sm-lever.is-pull .sm-lever__stick { animation: sm-stick .6s steps(5, end); }
-.sm-lever.is-pull .sm-lever__ball { animation: sm-ball .6s steps(5, end); }
-@keyframes sm-stick { 40% { transform: scaleY(-.6); } }
-@keyframes sm-ball { 40% { translate: 0 calc(clamp(170px, 30vh, 240px) * .78); } }
+/* ---------- Picture Match ---------- */
+.pm-box { --S: min(calc((var(--H) - 40px) / 2), calc((100vw - 230px) / 6.6)); display: flex; align-items: center; justify-content: center;
+  gap: clamp(16px, 3vw, 40px); height: var(--H); min-height: 300px; }
+.pm-pairs { display: grid; grid-template-columns: repeat(2, auto); gap: 18px clamp(14px, 2.4vw, 30px); }
+.pm-pair { display: flex; align-items: center; gap: 6px; padding: 8px; background: #fff7e0; box-shadow: 0 0 0 3px #0b1460, 0 5px 0 3px #0b1460;
+  animation: pk-land .35s steps(4, end) both; animation-delay: var(--d); }
+.pm-pic { width: var(--S); height: var(--S); background: #dff1ff; box-shadow: 0 0 0 3px #0b1460; display: block; }
+.pm-pic__img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+.pm-arrow { width: 0; height: 0; border: 9px solid transparent; border-left: 11px solid #0b1460; border-right-width: 0; }
+.pm-slot { width: var(--S); height: var(--S); padding: 8px; border: 0; cursor: pointer; background: #ffffff; color: #0b1460;
+  font: inherit; font-weight: 900; font-size: clamp(.9rem, 1.45vw, 1.2rem); line-height: 1.25;
+  outline: 3px dashed #8b93c9; outline-offset: -9px; box-shadow: 0 0 0 3px #0b1460; }
+.pm-slot:not(.is-done)::before { content: "?"; color: #c7cbe6; font-size: 2.2em; }
+.pm-pairs.is-waiting .pm-slot:not(.is-done), .pm-slot.is-over { background: #fff3b0; outline-color: #e0a100; }
+.pm-slot.is-done { background: #c9f2d3; outline: 0; box-shadow: 0 0 0 3px #1d7a3c; animation: pk-land .3s steps(3, end); cursor: default; }
+.pm-slot:focus-visible { outline: 3px dashed #ffd23f; }
+.pm-side { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.pm-side__title { margin: 0; padding: 2px 12px; font-weight: 900; color: #fff; background: #9462de; box-shadow: 0 0 0 3px #0b1460; }
+.pm-tray { display: grid; grid-template-columns: repeat(2, var(--S)); gap: 14px; }
+.pm-word { width: var(--S); height: var(--S); padding: 10px; border: 0; cursor: grab; touch-action: none; user-select: none;
+  color: #0b1460; font: inherit; font-weight: 900; font-size: clamp(.9rem, 1.45vw, 1.2rem); line-height: 1.25;
+  box-shadow: 0 0 0 3px #0b1460, 0 6px 0 3px #0b1460; }
+.pm-word:nth-child(4n+1) { background: #ffe36b; } .pm-word:nth-child(4n+2) { background: #a8ecdf; }
+.pm-word:nth-child(4n+3) { background: #ffc9d6; } .pm-word:nth-child(4n+4) { background: #bfe0ff; }
+.pm-word:hover { transform: translateY(-3px); }
+.pm-word.is-held { outline: 4px solid #e0302a; outline-offset: 4px; transform: translateY(-4px) rotate(-3deg); }
+.pm-word.is-lifted { opacity: .3; }
+.pm-word.is-gone { visibility: hidden; }
+.pm-word:focus-visible { outline: 3px dashed #e0302a; outline-offset: 4px; }
+.pm-ghost { position: fixed; z-index: 9999; margin: 0; pointer-events: none; rotate: 4deg; scale: 1.06; box-shadow: 0 0 0 3px #0b1460, 0 12px 0 3px rgba(11, 20, 96, .35); }
 
 @media (max-width: 900px) {
-  .gw-box { grid-template-columns: 96px auto 200px; gap: 8px; }
-  .sm-patient { height: min(60%, 280px); }
-  .sm-box { gap: 12px; }
+  .gw-box { --chatW: 140px; }
+  .gw-group { padding: 14px 5px 5px; gap: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .is-shake, .gw-card.is-found, .sm-machine.is-win, .sm-reel .sm-reel__word, .sm-machine.is-win .sm-bulb, .sm-lever .sm-lever__stick, .sm-lever .sm-lever__ball, .jf-flash.is-on { animation: none !important; }
+  .is-shake, .gw-card, .gw-card.is-found, .gw-talk, .pm-pair, .pm-slot.is-done { animation: none !important; }
 }
 /* PIXEL ACADEMY — Pizza Maker! (3r · Unit 3 · Vocabulary, repte final) */
 .pm-page { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 1.6vh, 18px); }
@@ -7619,7 +7591,7 @@ PA.maps = {
       { id: "stage-5", type: "game", label: "Plaster Patrol", activity: "4t-u1-plaster-patrol" },
       { id: "stage-6", type: "theory", label: "Looks Guide", activity: "4t-u1-looks" },
       { id: "stage-7", type: "game", label: "Guess Who?", activity: "4t-u1-guess-who" },
-      { id: "stage-8", type: "game", label: "Where's Joanna's Friend?", activity: "4t-u1-joannas-friend" },
+      { id: "stage-8", type: "game", label: "Picture Match", activity: "4t-u1-picture-match" },
       { id: "stage-9", type: "game", label: "X-Ray Detective", activity: "4t-u1-xray" },
       { id: "stage-10", type: "challenge", label: "Vocabulary Review", comingSoon: true }
     ]
@@ -7631,7 +7603,7 @@ PA.maps = {
     stages: [
       { id: "stage-1", type: "theory", label: "What's the Matter?", activity: "4t-u1-whats-the-matter" },
       { id: "stage-2", type: "exercise", label: "Him or Her?", activity: "4t-u1-him-or-her" },
-      { id: "stage-3", type: "game", label: "Slot Machine", activity: "4t-u1-slot-machine" },
+      { id: "stage-3", type: "game", label: "Sentence Builder", activity: "4t-u1-sentence-builder" },
       { id: "stage-4", type: "theory", label: "Have You Got a Cough?", activity: "4t-u1-have-you-got" },
       { id: "stage-5", type: "exercise", label: "Yes, I Have!", activity: "4t-u1-yes-i-have" },
       { id: "stage-6", type: "game", label: "Ollie's Check-up", activity: "4t-u1-ollie-checkup" },
@@ -13206,7 +13178,7 @@ PA.safariGames = PA.safariGames || {};
   };
 })();
 
-/* ---------- V7 Guess Who? at the Clinic i V8 Where's Joanna's Friend? (mestre, 7-12-2026: substitueixen Hair Studio) ----------
+/* ---------- V7 Guess Who? at the Clinic (substitueix Hair Studio) i V8 Picture Match (mestre, 7-12-2026) ----------
    Motor: js/views/clinic-games.js. Gent feta amb les peces de l'Identikit (assets/img/skills/curs-4/unit-1/identikit/). */
 (function () {
   var F = "assets/img/skills/curs-4/unit-1/identikit/";
@@ -13218,21 +13190,22 @@ PA.safariGames = PA.safariGames || {};
       { she: true, bodies: ["girl", "girl-tall"], names: ["Amy", "Lucy", "Mia", "Sophie", "Lily", "Grace", "Chloe", "Ella", "Zoe", "Hannah", "Kate", "Alice"] },
       { she: false, bodies: ["boy", "boy-tall"], names: ["Tom", "Ben", "Sam", "Jack", "Leo", "Max", "Dan", "Harry", "Luke", "Noah", "Adam", "Ryan"] }
     ],
-    questions: [{ kind: "tall" }, { kind: "length", word: "long" }, { kind: "length", word: "short" },
-                { kind: "type", word: "curly" }, { kind: "type", word: "straight" },
-                { kind: "colour", word: "dark" }, { kind: "colour", word: "fair" }, { kind: "colour", word: "red" }],
+    /* fitxes de pregunta en 3 grups; icon: miniatura de l'Identikit (els cabells, en gris) */
+    questions: [{ kind: "tall", word: "tall", group: "Body" },
+                { kind: "length", word: "long", group: "Hair", icon: "thumb-hair-long-straight" },
+                { kind: "length", word: "short", group: "Hair", icon: "thumb-hair-short-curly" },
+                { kind: "type", word: "curly", group: "Hair", icon: "thumb-hair-long-curly" },
+                { kind: "type", word: "straight", group: "Hair", icon: "thumb-hair-short-straight" },
+                { kind: "colour", word: "dark", group: "Colour" }, { kind: "colour", word: "fair", group: "Colour" }, { kind: "colour", word: "red", group: "Colour" }],
     /* errors = cartes que s'havien de quedar dretes + preguntes que no abaixen cap carta */
     stars: [{ maxMistakes: 1, stars: 3 }, { maxMistakes: 3, stars: 2 }, { maxMistakes: 999, stars: 1 }]
   };
-  PA.friendGames = PA.friendGames || {};
-  PA.friendGames["4t-u1-joannas-friend"] = {
-    title: "Where's Joanna's Friend?", folder: F,
-    background: "assets/img/safari/clinic-square", width: 1672, height: 941,   /* la plaça davant la consulta (ChatGPT, 7-12-2026) */
-    bodies: ["girl", "boy", "girl-tall", "boy-tall"], shapes: SHAPES, colours: COLOURS,
-    /* [x dels peus, y dels peus, alçada] a la imatge de 1672×941 */
-    slots: [[230, 440, 270], [610, 420, 265], [1070, 430, 265], [1450, 445, 270], [390, 680, 330],
-            [1230, 665, 330], [190, 930, 390], [640, 920, 400], [1060, 940, 400], [1500, 925, 390]],
-    near: 4, rounds: 6,
+  /* V8 · Picture Match (mestre, 7-12-2026, 01:44; abans Where's Joanna's Friend? → js/data/_historic/):
+     cada imatge té al costat un quadrat buit igual de gran; les paraules, en quadrats barrejats, van al seu lloc. */
+  PA.matchGames = PA.matchGames || {};
+  PA.matchGames["4t-u1-picture-match"] = {
+    title: "Picture Match", folder: "assets/img/field-guides/looks/", perRound: 4, rounds: 3,
+    items: PA.fieldGuides["4t-u1-looks"].animals.map(function (a) { return { id: a.id, word: a.name, alt: a.sentence }; }),
     stars: [{ maxMistakes: 1, stars: 3 }, { maxMistakes: 3, stars: 2 }, { maxMistakes: 999, stars: 1 }]
   };
 })();
@@ -13492,7 +13465,7 @@ PA.placeGames["u6-town-or-village"] = {
  * What does he / she look like? She's got long, dark hair. She's tall.
  * A la web de 4t es fan servir formes curtes (mestre 6-12-2026); la llarga s'explica a la nota.
  * Cartes: field-guides/clinic (pacients, Joanna i Mark malalts) i field-guides/looks (nens sans).
- * G3 Slot Machine i V7 Guess Who? (7-12-2026): js/views/clinic-games.js.
+ * G3 Patient Sentence Builder (motor open-zoo) i V7 Guess Who? (7-12-2026).
  * Disseny: docs/jocs/curs-4/unitat-1.md §3
  */
 window.PA = window.PA || {};
@@ -13612,22 +13585,35 @@ PA.skillActivities = PA.skillActivities || {};
     ]
   };
 
-  /* ---------- G3 · Slot Machine (mestre, 7-12-2026; substitueix Clinic Doors → js/data/_historic/) ----------
-     Tres rodets [He's / She's] [got a / got] [mal]. Motor: js/views/clinic-games.js. Pacients: field-guides/clinic. */
-  PA.slotGames = PA.slotGames || {};
-  function pt(img, she, what, alt, name) { return { img: img, she: she, what: what, alt: alt, name: name }; }
-  PA.slotGames["4t-u1-slot-machine"] = {
-    title: "Slot Machine", folder: "assets/img/field-guides/clinic/", perGame: 8,
-    reels: [["He's", "She's"], ["got a", "got"], ["cough", "cold", "cut", "temperature", "headache", "stomach-ache", "earache", "toothache"]],
-    noArticle: ["earache", "toothache"],
-    patients: [
-      pt("cough", true, "cough", "A girl who is coughing."), pt("cold", false, "cold", "A boy with a cold and a tissue."),
-      pt("cut", true, "cut", "A girl with a cut on her knee."), pt("temperature", false, "temperature", "A boy with a thermometer."),
-      pt("earache", true, "earache", "A girl holding her ear."), pt("toothache", false, "toothache", "A boy holding his cheek."),
-      pt("headache", false, "headache", "A boy holding his head."), pt("stomach-ache", true, "stomach-ache", "A girl holding her stomach."),
-      pt("joanna-cough", true, "cough", "Joanna is coughing.", "Joanna"), pt("mark-headache", false, "headache", "Mark is holding his head.", "Mark")
-    ],
-    stars: [{ maxMistakes: 1, stars: 3 }, { maxMistakes: 3, stars: 2 }, { maxMistakes: 999, stars: 1 }]
+  /* ---------- G3 · Patient Sentence Builder (mestre, 7-12-2026, 01:44: «la mecànica de triar per columnes»;
+     abans Clinic Doors i Slot Machine → js/data/_historic/) ----------
+     Motor d'Animal Sentence Builder (js/views/open-zoo.js): [Who] → [has got · have got · is] → [what's the matter]. */
+  function sb(img, who, whos, verb, what, whats) {
+    return { id: img, image: img, parts: [
+      { group: "Who", tone: "who", answer: who, options: [who].concat(whos) },
+      { group: "Verb", tone: "verb", answer: verb, options: ["has got", "have got", "is"] },
+      { group: "What's the matter?", tone: "food", answer: what, options: [what].concat(whats) }
+    ] };
+  }
+  PA.openZooGames = PA.openZooGames || {};
+  PA.openZooGames["4t-u1-sentence-builder"] = {
+    title: "Patient Sentence Builder",
+    instruction: "Look at the patient and build the sentence.",
+    folder: "assets/img/field-guides/clinic/", choices: 3,
+    stars: [{ min: 9, stars: 3 }, { min: 7, stars: 2 }, { min: 4, stars: 1 }],
+    pools: {}, confusables: [],
+    rounds: [
+      sb("cough",         "She",    ["He", "They"],     "has got", "a cough",       ["a cold", "earache"]),
+      sb("cold",          "He",     ["She", "They"],    "has got", "a cold",        ["a cough", "a cut"]),
+      sb("cut",           "She",    ["He", "They"],     "has got", "a cut",         ["a headache", "toothache"]),
+      sb("temperature",   "He",     ["She", "They"],    "has got", "a temperature", ["a headache", "a cold"]),
+      sb("earache",       "She",    ["He", "They"],     "has got", "earache",       ["a earache", "toothache"]),
+      sb("toothache",     "He",     ["She", "They"],    "has got", "toothache",     ["a cut", "earache"]),
+      sb("headache",      "He",     ["She", "They"],    "has got", "a headache",    ["headache", "a stomach-ache"]),
+      sb("stomach-ache",  "She",    ["He", "They"],     "has got", "a stomach-ache", ["stomach-ache", "a temperature"]),
+      sb("joanna-cough",  "Joanna", ["Mark", "Ollie"],  "has got", "a cough",       ["a cut", "a cold"]),
+      sb("mark-headache", "Mark",   ["Joanna", "Ollie"], "has got", "a headache",   ["earache", "a cough"])
+    ]
   };
 
   /* ---------- G6 · Ollie's Check-up (yes / no; l'Ollie al llit de ChatGPT + coses posades amb codi) ----------
@@ -24444,30 +24430,27 @@ PA.views.identikit = (function () {
 /*
  * PIXEL ACADEMY — jocs nous de la clínica (4t · Unit 1; triats pel mestre, 7-12-2026)
  * ------------------------------------------------------------
- *  · Guess Who? at the Clinic (Vocabulary 7, substitueix Hair Studio): l'Ollie pensa un pacient de la sala.
- *    L'alumne tria preguntes («Has she got curly hair?», «Is she tall?»), l'Ollie respon («No, she hasn't.»)
- *    i l'alumne abaixa les cartes que ja no poden ser. Dues sales: noies i nois.
- *  · Where's Joanna's Friend? (Vocabulary 8, nova): una plaça plena de gent; la Joanna envia una nota
- *    («My friend has got short, curly, red hair. He's tall.») i s'ha de fer una foto a l'amic bo.
- *  · Slot Machine (Grammar 3, substitueix Clinic Doors): tres rodets [He's / She's] [got a / got] [mal]
- *    i una palanca; arriba un pacient i s'han de girar els rodets fins que la frase sigui la seva.
- * La gent es munta amb codi amb les peces de l'Identikit (cos sense cabells + cabells de colors).
- * Sense rellotge ni àudio. Estrelles segons els errors. Dades: js/data/clinic-4t-unit1.js i grammar-4t-unit1.js
- * Estils: css/clinic-games.css · Els jocs vells són a js/views/_historic i js/data/_historic.
+ *  · Guess Who? at the Clinic (Vocabulary 7, substitueix Hair Studio) — v2 (01:44: «més guai, ordenat i bonic»):
+ *    tauler de 12 cartes que s'abaixen de debò; a l'esquerra la conversa (la teva pregunta → la resposta de l'Ollie)
+ *    i la carta secreta de l'Ollie; a sota, les fitxes de pregunta ordenades en 3 grups (Body · Hair · Colour)
+ *    amb dibuix. L'alumne pregunta i abaixa les cartes que ja no poden ser. Sala de noies i de nois.
+ *  · Picture Match (Vocabulary 8; idea del mestre, 01:44): cada imatge té al costat un quadrat buit igual de gran;
+ *    les paraules, en quadrats barrejats, s'arrosseguen (o es toquen) fins al seu lloc.
+ * Versió 1 (plaça i Slot Machine): js/views/_historic/clinic-games-v1-amb-placa-i-slot.js.txt
+ * Sense rellotge ni àudio. Estrelles segons els errors. Dades: js/data/clinic-4t-unit1.js · Estils: css/clinic-games.css
  */
 window.PA = window.PA || {};
 PA.views = PA.views || {};
 PA.guessWhoGames = PA.guessWhoGames || {};
-PA.friendGames = PA.friendGames || {};
-PA.slotGames = PA.slotGames || {};
+PA.matchGames = PA.matchGames || {};
 PA.getGuessWhoGame = function (id) { return PA.guessWhoGames[id] || null; };
-PA.getFriendGame = function (id) { return PA.friendGames[id] || null; };
-PA.getSlotGame = function (id) { return PA.slotGames[id] || null; };
+PA.getMatchGame = function (id) { return PA.matchGames[id] || null; };
 
 PA.clinicGames = (function () {
   var h = PA.h;
   var STAR = "assets/img/map-nodes/stars/star-gold.png";
   var OLLIE = "assets/img/personatges/4t/ollie-";
+  var SWATCH = { dark: "#3b2417", fair: "#e7c15c", red: "#c8502a" };
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function shake(el) { el.classList.remove("is-shake"); void el.offsetWidth; el.classList.add("is-shake"); }
@@ -24499,7 +24482,6 @@ PA.clinicGames = (function () {
         context: course.label + " · " + unit.label + " · " + section.name, title: game.title }),
       h("main.sections.dither.guide-page.cg-page." + cls + "-page", null, [f.play, f.results])
     ]);
-    /* final: estrelles segons els errors, progrés i quadre de resultats */
     f.finish = function (mistakes, title, tip) {
       var stars = 1, st = f.game.stars;
       for (var i = 0; i < st.length; i++) if (mistakes <= st[i].maxMistakes) { stars = st[i].stars; break; }
@@ -24523,34 +24505,28 @@ PA.clinicGames = (function () {
   }
 
   /* una persona feta amb les peces de l'Identikit (cos + cabells); els cossos normals, més baixos que els alts */
-  function person(F, p, cls) {
-    return h("div.cg-person" + (/tall/.test(p.body) ? "" : ".is-short") + (cls ? "." + cls : ""), { "aria-hidden": "true" }, [
+  function person(F, p) {
+    return h("div.cg-person" + (/tall/.test(p.body) ? "" : ".is-short"), { "aria-hidden": "true" }, [
       h("img.cg-person__layer", { src: PA.asset(F + "body-" + p.body + "-724.webp"), alt: "", draggable: "false" }),
       h("img.cg-person__layer", { src: PA.asset(F + "hair-" + p.shape + "-" + p.colour + "-724.webp"), alt: "", draggable: "false" })
     ]);
   }
-  function girl(p) { return p.body.indexOf("girl") === 0; }
   function tall(p) { return /tall/.test(p.body); }
-  function hairWords(p) { return p.shape.replace("-", ", ") + ", " + p.colour + " hair"; }   /* short, curly, red hair */
-  function describe(p) {                                                                      /* per a lectors de pantalla */
-    return (girl(p) ? "A girl" : "A boy") + " with " + hairWords(p) + (tall(p) ? ". Tall." : ".");
-  }
-  function allPeople(bodies, shapes, colours) {
-    var out = [];
-    bodies.forEach(function (b) { shapes.forEach(function (s) { colours.forEach(function (c) { out.push({ body: b, shape: s, colour: c }); }); }); });
-    return out;
-  }
-  function same(a, b) { return a.body === b.body && a.shape === b.shape && a.colour === b.colour; }
+  function hairWords(p) { return p.shape.replace("-", ", ") + ", " + p.colour + " hair"; }
 
   /* ============ Guess Who? at the Clinic ============ */
   function guessWho(course, unit, section, stageId) {
-    var ollieImg = h("img.gw-ollie", { src: PA.asset(OLLIE + "pensa-400.webp"), alt: "Ollie is thinking.", draggable: "false" });
-    var bubble = h("p.gw-bubble", { "aria-live": "polite" });
-    var side = h("div.gw-side", null, [bubble, ollieImg]);
+    var secret = h("div.gw-secret", { "aria-hidden": "true" }, [h("span.gw-secret__back"), h("span.gw-secret__face")]);
+    var ollieImg = h("img.gw-ollie", { src: PA.asset(OLLIE + "pensa-400.webp"), alt: "Ollie", draggable: "false" });
+    var youSay = h("p.gw-talk.gw-talk--you", { "aria-live": "polite" });
+    var ollieSay = h("p.gw-talk.gw-talk--ollie", { "aria-live": "polite" });
+    var chat = h("div.gw-chat", null, [
+      h("div.gw-chat__ollie", null, [ollieImg, secret]),
+      youSay, ollieSay
+    ]);
     var board = h("div.gw-board", { role: "group", "aria-label": "The patients" });
-    var qBox = h("div.gw-questions", { role: "group", "aria-label": "Questions" });
-    var asked = h("p.gw-asked");
-    var box = h("div.gw-box", null, [side, board, h("div.gw-right", null, [h("p.gw-right__title", null, "Ask Ollie:"), qBox, asked])]);
+    var asks = h("div.gw-asks", { role: "group", "aria-label": "Questions" });
+    var box = h("div.gw-box", null, [chat, board, asks]);
     var f = frame(course, unit, section, stageId, PA.getGuessWhoGame, "guess-who", [box]);
     var game = f.game, F = game.folder;
     var S, timer = 0;
@@ -24568,81 +24544,86 @@ PA.clinicGames = (function () {
       var p = she ? "she" : "he";
       return q.kind === "tall" ? (yes ? "Yes, " + p + " is." : "No, " + p + " isn't.") : (yes ? "Yes, " + p + " has." : "No, " + p + " hasn't.");
     }
-    /* per què una carta s'ha de quedar dreta («She's got curly hair. Keep her!») */
-    function keepWhy(q, yes, p, she) {
-      var P = she ? "She" : "He", obj = she ? "her" : "him";
-      var fact;
+    function keepWhy(q, p, she) {
+      var P = she ? "She" : "He", obj = she ? "her" : "him", fact;
       if (q.kind === "tall") fact = P + (tall(p) ? "'s tall." : " isn't tall.");
       else fact = P + (holds(q, p) ? "'s got " : " hasn't got ") + q.word + " hair.";
       return "Look! " + fact + " Keep " + obj + "!";
     }
+    function talk(el, text, tone) { el.textContent = text; el.className = "gw-talk gw-talk--" + (el === youSay ? "you" : "ollie") + (tone ? " is-" + tone : ""); el.hidden = !text; }
 
     function newGame() {
       clearTimeout(timer);
-      S = { rooms: game.rooms.slice(), r: 0, mistakes: 0, questions: 0 };
+      S = { r: 0, mistakes: 0, questions: 0 };
       f.results.hidden = true; f.play.hidden = false; room();
     }
     function room() {
-      var rm = S.rooms[S.r], she = rm.she;
-      var pool = shuffle(allPeople(rm.bodies, game.shapes, game.colours)).slice(0, game.cards);
+      var rm = game.rooms[S.r], she = rm.she;
+      var pool = [];
+      rm.bodies.forEach(function (b) { game.shapes.forEach(function (s) { game.colours.forEach(function (c) { pool.push({ body: b, shape: s, colour: c }); }); }); });
+      pool = shuffle(pool).slice(0, game.cards);
       var names = shuffle(rm.names);
       S.cards = pool.map(function (p, i) { return { p: p, name: names[i], down: false }; });
-      S.secret = pick(S.cards);
-      S.q = null; S.busy = false;
-      f.countEl.textContent = (S.r + 1) + "/" + S.rooms.length;
+      S.secret = pick(S.cards); S.q = null; S.busy = false;
+      f.countEl.textContent = (S.r + 1) + "/" + game.rooms.length;
       ollieImg.src = PA.asset(OLLIE + "pensa-400.webp");
-      bubble.textContent = "I'm thinking of a " + (she ? "girl" : "boy") + ". Who is it?";
+      secret.classList.remove("is-open"); secret.lastChild.textContent = "";
+      talk(youSay, "", ""); talk(ollieSay, "I'm thinking of a " + (she ? "girl" : "boy") + ". Ask me!", "");
       f.say.textContent = "Ask Ollie a question. Then put down the " + (she ? "girls" : "boys") + " who can't be the patient.";
-      asked.textContent = "";
       board.textContent = "";
-      S.cards.forEach(function (c) {
-        c.btn = h("button.gw-card", { type: "button", "aria-label": c.name + ". " + describe(c.p) }, [
-          h("span.gw-card__face", null, [person(F, c.p), h("span.gw-card__name", null, c.name)]),
+      S.cards.forEach(function (c, i) {
+        c.btn = h("button.gw-card", { type: "button", "aria-label": c.name, style: { "--d": (i * 40) + "ms" } }, [
+          h("span.gw-card__face", null, [h("span.gw-card__pic", null, [person(F, c.p)]), h("span.gw-card__name", null, c.name)]),
           h("span.gw-card__back", { "aria-hidden": "true" })
         ]);
         c.btn.addEventListener("click", function () { tap(c); });
         board.appendChild(c.btn);
       });
-      qBox.textContent = "";
+      asks.textContent = "";
+      var groups = {};
       S.qs = game.questions.map(function (q) {
-        var b = h("button.gw-q", { type: "button" }, qText(q, she));
-        b.addEventListener("click", function () { ask(q, b); });
-        return { q: q, btn: b };
+        var icon = q.kind === "tall" ? h("img.gw-ask__icon", { src: PA.asset(F + "thumb-" + (she ? "girl" : "boy") + "-tall-724.webp"), alt: "", draggable: "false" })
+          : q.kind === "colour" ? h("span.gw-ask__swatch", { style: { background: SWATCH[q.word] } })
+          : h("img.gw-ask__icon", { src: PA.asset(F + q.icon + "-724.webp"), alt: "", draggable: "false" });
+        var x = { q: q, used: false };
+        x.btn = h("button.gw-ask", { type: "button", "aria-label": qText(q, she) }, [icon, h("span.gw-ask__word", null, q.word), h("span.gw-ask__stamp", { "aria-hidden": "true" })]);
+        x.btn.addEventListener("click", function () { ask(x); });
+        if (!groups[q.group]) {
+          groups[q.group] = h("div.gw-group", { role: "group", "aria-label": q.group }, [h("span.gw-group__title", null, q.group)]);
+          asks.appendChild(groups[q.group]);
+        }
+        groups[q.group].appendChild(x.btn);
+        return x;
       });
-      S.qs.forEach(function (x) { qBox.appendChild(x.btn); });
-      lockQuestions(false);
+      lock(false);
     }
-    function lockQuestions(on) { S.qs.forEach(function (x) { x.btn.disabled = on || x.used; }); }
-    function ask(q, btn) {
-      if (S.busy || S.q) return;
-      var she = S.rooms[S.r].she, yes = holds(q, S.secret.p);
-      S.questions++;
-      var x = S.qs.find(function (k) { return k.q === q; }); x.used = true;
-      btn.classList.add(yes ? "is-yes" : "is-no");
-      btn.textContent = qText(q, she) + " " + (yes ? "Yes" : "No");
-      bubble.textContent = answer(q, yes, she);
+    function lock(on) { S.qs.forEach(function (x) { x.btn.disabled = on || x.used; }); asks.classList.toggle("is-locked", !!on); }
+    function ask(x) {
+      if (S.busy || S.q || x.used) return;
+      var she = game.rooms[S.r].she, yes = holds(x.q, S.secret.p);
+      S.questions++; x.used = true;
+      x.btn.classList.add(yes ? "is-yes" : "is-no");
+      x.btn.lastChild.textContent = yes ? "Yes" : "No";
+      talk(youSay, qText(x.q, she), "");
+      talk(ollieSay, answer(x.q, yes, she), yes ? "yes" : "no");
       ollieImg.src = PA.asset(OLLIE + "explica-400.webp");
-      var toGo = S.cards.filter(function (c) { return !c.down && holds(q, c.p) !== yes; });
+      var toGo = S.cards.filter(function (c) { return !c.down && holds(x.q, c.p) !== yes; });
       if (!toGo.length) {
         S.mistakes++;
-        f.say.textContent = "Oh no! That question didn't help. Ask another one.";
-        lockQuestions(false);
+        f.say.textContent = "Oh no! That question doesn't help: nobody goes down. Ask another one.";
+        lock(false);
         return;
       }
-      S.q = { q: q, yes: yes, left: toGo.length };
-      lockQuestions(true);
-      f.say.textContent = "Tap the " + (she ? "girls" : "boys") + " who can't be the patient. (" + toGo.length + " to go)";
+      S.q = { q: x.q, yes: yes, left: toGo.length };
+      lock(true);
+      f.say.textContent = "Put down the " + (she ? "girls" : "boys") + " who can't be the patient: " + toGo.length + " to go.";
     }
     function tap(c) {
       if (S.busy || c.down) return;
-      var she = S.rooms[S.r].she;
-      if (!S.q) { f.say.textContent = "First ask Ollie a question!"; shake(qBox); return; }
-      if (holds(S.q.q, c.p) === S.q.yes) {            /* aquesta carta encara pot ser: es queda dreta */
-        S.mistakes++; shake(c.btn);
-        f.say.textContent = keepWhy(S.q.q, S.q.yes, c.p, she);
-        return;
-      }
-      c.down = true; c.btn.classList.add("is-down"); c.btn.setAttribute("aria-label", c.name + ": down.");
+      var she = game.rooms[S.r].she;
+      if (!S.q) { f.say.textContent = "First ask Ollie a question!"; shake(asks); return; }
+      if (holds(S.q.q, c.p) === S.q.yes) { S.mistakes++; shake(c.btn); f.say.textContent = keepWhy(S.q.q, c.p, she); return; }
+      c.down = true; c.btn.classList.add("is-down"); c.btn.setAttribute("aria-label", c.name + ": down");
       S.q.left--;
       if (S.q.left > 0) { f.say.textContent = "Good! " + S.q.left + " to go."; return; }
       S.q = null;
@@ -24650,234 +24631,150 @@ PA.clinicGames = (function () {
       if (up.length === 1) { win(); return; }
       f.say.textContent = "Well done! " + up.length + " " + (she ? "girls" : "boys") + " left. Ask another question.";
       ollieImg.src = PA.asset(OLLIE + "pensa-400.webp");
-      lockQuestions(false);
+      lock(false);
     }
     function win() {
       S.busy = true;
-      var she = S.rooms[S.r].she;
+      var she = game.rooms[S.r].she;
       S.secret.btn.classList.add("is-found");
+      secret.lastChild.textContent = "";
+      secret.lastChild.appendChild(person(F, S.secret.p));
+      secret.classList.add("is-open");
       ollieImg.src = PA.asset(OLLIE + "celebra-400.webp");
-      bubble.textContent = "Yes! It's " + S.secret.name + "!";
+      talk(youSay, "Is it " + S.secret.name + "?", "");
+      talk(ollieSay, "Yes, it is! Well done!", "yes");
       f.say.textContent = "You found " + (she ? "her" : "him") + "! " + (she ? "She" : "He") + "'s got " + hairWords(S.secret.p) + ".";
       timer = setTimeout(function () {
         S.r++;
-        if (S.r < S.rooms.length) room();
+        if (S.r < game.rooms.length) room();
         else f.finish(S.mistakes, "You found all the patients! Questions: " + S.questions + ".",
           "3 stars: one mistake or none. Ask questions that put down a lot of cards!");
-      }, 2200);
+      }, 2600);
     }
     f.againBtn.addEventListener("click", newGame);
     newGame();
     return f.root;
   }
 
-  /* ============ Where's Joanna's Friend? ============ */
-  function friend(course, unit, section, stageId) {
-    var note = h("div.jf-note", { "aria-live": "polite" });
-    var scene = h("div.jf-scene", { role: "group", "aria-label": "The village square" });
-    var flash = h("div.jf-flash", { "aria-hidden": "true" });
-    var photo = h("div.jf-photo", { hidden: true, "aria-hidden": "true" });
-    var box = h("div.jf-box", null, [note, h("div.jf-frame", null, [scene, flash, photo])]);
-    var f = frame(course, unit, section, stageId, PA.getFriendGame, "friend", [box]);
-    var game = f.game, F = game.folder;
-    var bg = h("img.jf-bg", { src: PA.asset(game.background + "-1672.webp"), alt: "", draggable: "false" });
-    scene.style.setProperty("aspect-ratio", game.width + " / " + game.height);
-    var everyone = allPeople(game.bodies, game.shapes, game.colours);
-    var S, timer = 0;
+  /* ============ Picture Match ============ */
+  function pictureMatch(course, unit, section, stageId) {
+    var pairs = h("div.pm-pairs");
+    var tray = h("div.pm-tray", { role: "group", "aria-label": "Words" });
+    var box = h("div.pm-box", null, [pairs, h("div.pm-side", null, [h("p.pm-side__title", null, "Words"), tray])]);
+    var f = frame(course, unit, section, stageId, PA.getMatchGame, "match", [box]);
+    var game = f.game;
+    var S, timer = 0, held = null, drag = null;
 
-    function sentence(p) {
-      var P = girl(p) ? "She" : "He";
-      return "My friend has got " + hairWords(p) + ". " + P + (tall(p) ? "'s tall." : " isn't tall.");
-    }
-    function diff(a, b) {           /* quantes coses canvien entre dues persones */
-      return (girl(a) !== girl(b)) + (tall(a) !== tall(b)) + (a.shape.split("-")[0] !== b.shape.split("-")[0]) +
-        (a.shape.split("-")[1] !== b.shape.split("-")[1]) + (a.colour !== b.colour);
-    }
-    /* per què no és l'amic (la primera cosa que no lliga) */
-    function why(t, p) {
-      if (girl(t) !== girl(p)) return "No! My friend is a " + (girl(t) ? "girl" : "boy") + ".";
-      var P = girl(t) ? "she" : "he";
-      if (tall(t) !== tall(p)) return "No! My friend " + (tall(t) ? "is tall" : "isn't tall") + ".";
-      var a = t.shape.split("-"), b = p.shape.split("-");
-      if (a[0] !== b[0]) return "No! My friend has got " + a[0] + " hair.";
-      if (a[1] !== b[1]) return "No! My friend has got " + a[1] + " hair.";
-      return "No! My friend has got " + t.colour + " hair. Read again, " + (P === "she" ? "she's" : "he's") + " here!";
-    }
     function newGame() {
       clearTimeout(timer);
-      S = { targets: shuffle(everyone).slice(0, game.rounds), i: 0, mistakes: 0, busy: false };
+      var order = shuffle(game.items), sets = [];
+      for (var r = 0; r < game.rounds; r++) {
+        var set = [];
+        while (set.length < game.perRound) {
+          if (!order.length) order = shuffle(game.items);
+          var it = order.shift();
+          if (set.indexOf(it) === -1) set.push(it); else order.push(it);
+        }
+        sets.push(set);
+      }
+      S = { sets: sets, r: 0, mistakes: 0, busy: false };
       f.results.hidden = true; f.play.hidden = false; round();
     }
     function round() {
-      var t = S.targets[S.i];
-      /* gent: l'amic + uns quants que només canvien una cosa (els difícils) + la resta ben diferent */
-      var near = shuffle(everyone.filter(function (p) { return diff(p, t) === 1; })).slice(0, game.near);
-      var rest = shuffle(everyone.filter(function (p) { return diff(p, t) >= 2; })).slice(0, game.slots.length - 1 - near.length);
-      var crowd = shuffle([t].concat(near, rest));
-      S.busy = false;
-      f.countEl.textContent = (S.i + 1) + "/" + S.targets.length;
-      f.say.textContent = "Read Joanna's message. Find her friend and take a photo!";
-      note.textContent = "";
-      note.appendChild(h("span.jf-note__from", null, "Joanna"));
-      note.appendChild(h("span.jf-note__text", null, "Hi! I'm in the square with my friend. Can you take a photo of my friend? " + sentence(t)));
-      photo.hidden = true; photo.textContent = "";
-      scene.textContent = ""; scene.appendChild(bg);
-      game.slots.forEach(function (s, k) {
-        var p = crowd[k];
-        var b = h("button.jf-kid", { type: "button", "aria-label": describe(p),
-          style: { left: ((s[0] + (Math.random() * 50 - 25)) / game.width * 100) + "%", top: (s[1] / game.height * 100) + "%", height: (s[2] / game.height * 100) + "%", "z-index": String(s[1]) } },
-          [person(F, p)]);
-        if (s[3]) b.classList.add("is-flip");
-        b.addEventListener("click", function () { snap(p, b, t); });
-        scene.appendChild(b);
+      var set = S.sets[S.r];
+      S.left = set.length; S.busy = false; held = null;
+      f.countEl.textContent = (S.r + 1) + "/" + S.sets.length;
+      f.say.textContent = "Put each word next to its picture.";
+      pairs.textContent = ""; tray.textContent = "";
+      S.slots = set.map(function (it, i) {
+        var slot = h("button.pm-slot", { type: "button", "aria-label": "Empty box next to picture " + (i + 1) });
+        var sl = { it: it, el: slot, done: false };
+        slot.addEventListener("click", function () { if (held) drop(held, sl); });
+        pairs.appendChild(h("div.pm-pair", { style: { "--d": (i * 80) + "ms" } }, [
+          h("span.pm-pic", null, [h("img.pm-pic__img", { src: PA.asset(game.folder + it.id + "-800.webp"), alt: it.alt, draggable: "false" })]),
+          h("span.pm-arrow", { "aria-hidden": "true" }), slot]));
+        return sl;
+      });
+      shuffle(set).forEach(function (it) {
+        var t = h("button.pm-word", { type: "button" }, it.word);
+        var w = { it: it, el: t, done: false };
+        t.addEventListener("pointerdown", function (e) { startDrag(e, w); });
+        t.addEventListener("click", function () { if (S.busy || w.done || (drag && drag.moved)) return; hold(held === w ? null : w); });
+        tray.appendChild(t);
       });
     }
-    function snap(p, b, t) {
-      if (S.busy) return;
-      flash.classList.remove("is-on"); void flash.offsetWidth; flash.classList.add("is-on");
-      if (!same(p, t)) {
-        S.mistakes++; shake(b);
-        f.say.textContent = why(t, p);
+    function hold(w) {
+      if (held) held.el.classList.remove("is-held");
+      held = w;
+      pairs.classList.toggle("is-waiting", !!w);
+      if (w) { w.el.classList.add("is-held"); f.say.textContent = "Now tap the box next to the right picture."; }
+    }
+    function drop(w, sl) {
+      if (S.busy || w.done || sl.done) return;
+      hold(null);
+      if (w.it !== sl.it) {
+        S.mistakes++; shake(w.el); shake(sl.el);
+        f.say.textContent = "Not there! Look at the picture again and read the word.";
         return;
       }
-      S.busy = true; b.classList.add("is-found");
-      photo.textContent = "";
-      photo.appendChild(h("span.jf-photo__pic", null, [person(F, p)]));
-      photo.appendChild(h("span.jf-photo__ok", null, "Got it!"));
-      photo.hidden = false;
-      f.say.textContent = "Great photo! That's Joanna's friend.";
+      w.done = sl.done = true;
+      w.el.classList.add("is-gone"); w.el.disabled = true;
+      sl.el.textContent = w.it.word; sl.el.classList.add("is-done"); sl.el.disabled = true;
+      sl.el.setAttribute("aria-label", w.it.word);
+      S.left--;
+      if (S.left > 0) { f.say.textContent = "Yes! That's right."; return; }
+      S.busy = true;
+      f.say.textContent = "Well done! All the words are in the right place.";
       timer = setTimeout(function () {
-        S.i++;
-        if (S.i < S.targets.length) round();
-        else f.finish(S.mistakes, "Joanna's got all the photos!", "3 stars: one mistake or none. Read every word of the message!");
-      }, 1900);
+        S.r++;
+        if (S.r < S.sets.length) round();
+        else f.finish(S.mistakes, "Great matching!", "3 stars: one mistake or none. Read every word before you put it in its box!");
+      }, 1400);
+    }
+    /* arrossegar: una còpia segueix el dit; en deixar-la, es mira quin quadrat hi ha a sota */
+    function startDrag(e, w) {
+      if (S.busy || w.done || e.button > 0) return;
+      var r = w.el.getBoundingClientRect();
+      drag = { w: w, x0: e.clientX, y0: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top, moved: false, ghost: null, id: e.pointerId };
+      function inside(sl, ev) { var b = sl.el.getBoundingClientRect(); return !sl.done && ev.clientX >= b.left && ev.clientX <= b.right && ev.clientY >= b.top && ev.clientY <= b.bottom; }
+      function move(ev) {
+        if (!drag || ev.pointerId !== drag.id) return;
+        if (!drag.moved && Math.abs(ev.clientX - drag.x0) + Math.abs(ev.clientY - drag.y0) < 8) return;
+        if (!drag.moved) {
+          drag.moved = true; hold(null);
+          drag.ghost = w.el.cloneNode(true); drag.ghost.classList.add("pm-ghost");
+          drag.ghost.style.width = r.width + "px"; drag.ghost.style.height = r.height + "px";
+          document.body.appendChild(drag.ghost); w.el.classList.add("is-lifted");
+        }
+        ev.preventDefault();
+        drag.ghost.style.left = (ev.clientX - drag.dx) + "px"; drag.ghost.style.top = (ev.clientY - drag.dy) + "px";
+        S.slots.forEach(function (sl) { sl.el.classList.toggle("is-over", inside(sl, ev)); });
+      }
+      function up(ev) {
+        document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", up); document.removeEventListener("pointercancel", up);
+        if (!drag) return;
+        var d = drag;
+        if (d.ghost) { d.ghost.remove(); w.el.classList.remove("is-lifted"); }
+        S.slots.forEach(function (sl) { sl.el.classList.remove("is-over"); });
+        if (d.moved) {
+          var target = S.slots.find(function (sl) { return inside(sl, ev); });
+          if (target) drop(w, target);
+          setTimeout(function () { drag = null; }, 0);
+        } else drag = null;
+      }
+      document.addEventListener("pointermove", move, { passive: false });
+      document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up);
     }
     f.againBtn.addEventListener("click", newGame);
     newGame();
     return f.root;
   }
 
-  /* ============ Slot Machine ============ */
-  function slot(course, unit, section, stageId) {
-    var patImg = h("img.sm-patient__img", { alt: "", draggable: "false" });
-    var patName = h("span.sm-patient__name");
-    var patient = h("div.sm-patient", null, [h("span.sm-patient__ribbon", null, "Next patient!"), patImg, patName]);
-    var reelsBox = h("div.sm-reels");
-    var lever = h("button.sm-lever", { type: "button", "aria-label": "Pull the lever" }, [h("span.sm-lever__stick", { "aria-hidden": "true" }), h("span.sm-lever__ball", { "aria-hidden": "true" })]);
-    var bulbs = h("div.sm-bulbs", { "aria-hidden": "true" });
-    for (var i = 0; i < 14; i++) bulbs.appendChild(h("span.sm-bulb"));
-    var tray = h("div.sm-tray", { "aria-label": "Medals" });
-    var machine = h("div.sm-machine", null, [
-      bulbs,
-      h("p.sm-title", null, "What's the matter?"),
-      h("div.sm-window", null, [reelsBox]),
-      h("p.sm-hint", null, "Spin the wheels. Then pull the lever!"),
-      tray
-    ]);
-    var box = h("div.sm-box", null, [patient, h("div.sm-cab", null, [machine, lever])]);
-    var f = frame(course, unit, section, stageId, PA.getSlotGame, "slot", [box]);
-    var game = f.game;
-    var S, timer = 0, spinT = [];
-    var reels = game.reels.map(function (words, k) {
-      var cur = h("span.sm-reel__word.is-cur"), prev = h("span.sm-reel__word.is-prev"), next = h("span.sm-reel__word.is-next");
-      var up = h("button.sm-arrow.sm-arrow--up", { type: "button", "aria-label": "Turn wheel " + (k + 1) + " up" });
-      var down = h("button.sm-arrow.sm-arrow--down", { type: "button", "aria-label": "Turn wheel " + (k + 1) + " down" });
-      var strip = h("div.sm-reel__strip", { "aria-live": "polite" }, [prev, cur, next]);
-      var el = h("div.sm-reel.sm-reel--" + (k + 1), null, [up, strip, down]);
-      var R = { words: words, i: 0, el: el, cur: cur, prev: prev, next: next };
-      up.addEventListener("click", function () { turn(R, -1); });
-      down.addEventListener("click", function () { turn(R, 1); });
-      strip.addEventListener("click", function () { turn(R, 1); });
-      reelsBox.appendChild(el);
-      return R;
-    });
-    function show(R) {
-      var n = R.words.length;
-      R.cur.textContent = R.words[R.i];
-      R.prev.textContent = R.words[(R.i - 1 + n) % n];
-      R.next.textContent = R.words[(R.i + 1) % n];
-    }
-    function turn(R, d) {
-      if (S.busy) return;
-      R.i = (R.i + d + R.words.length) % R.words.length;
-      R.el.classList.remove("is-bad", "is-roll-up", "is-roll-down"); void R.el.offsetWidth;
-      R.el.classList.add(d > 0 ? "is-roll-down" : "is-roll-up");
-      show(R);
-    }
-    function target(p) {
-      var art = game.noArticle.indexOf(p.what) === -1;
-      return [p.she ? "She's" : "He's", art ? "got a" : "got", p.what];
-    }
-    function newGame() {
-      clearTimeout(timer);
-      S = { pats: shuffle(game.patients).slice(0, game.perGame), i: 0, mistakes: 0, busy: false };
-      tray.textContent = "";
-      S.pats.forEach(function () { tray.appendChild(h("span.sm-medal")); });
-      f.results.hidden = true; f.play.hidden = false; next();
-    }
-    function next() {
-      var p = S.pats[S.i];
-      f.countEl.textContent = (S.i + 1) + "/" + S.pats.length;
-      patImg.src = PA.asset(game.folder + p.img + "-800.webp");
-      patImg.alt = p.alt;
-      patName.textContent = p.name ? "This is " + p.name + "." : "";
-      patName.hidden = !p.name;
-      patient.classList.remove("is-cured", "is-in"); void patient.offsetWidth; patient.classList.add("is-in");
-      f.say.textContent = "What's the matter with " + (p.name || (p.she ? "her" : "him")) + "? Make the sentence and pull the lever!";
-      /* la màquina barreja els rodets; mai comença ja amb la frase bona */
-      var t = target(p);
-      S.busy = true;
-      spinT.forEach(clearTimeout); spinT = [];
-      reels.forEach(function (R, k) {
-        R.el.classList.add("is-spin");
-        spinT.push(setTimeout(function () {
-          R.el.classList.remove("is-spin");
-          R.i = Math.floor(Math.random() * R.words.length); show(R);
-          if (k === reels.length - 1) {
-            if (reels.every(function (X, j) { return X.words[X.i] === t[j]; })) { R.i = (R.i + 1) % R.words.length; show(R); }
-            S.busy = false;
-          }
-        }, 450 + k * 250));
-      });
-      reels.forEach(show);
-    }
-    lever.addEventListener("click", function () {
-      if (S.busy) return;
-      lever.classList.remove("is-pull"); void lever.offsetWidth; lever.classList.add("is-pull");
-      var p = S.pats[S.i], t = target(p), bad = [];
-      reels.forEach(function (R, k) { if (R.words[R.i] !== t[k]) bad.push(k); });
-      if (bad.length) {
-        S.mistakes++;
-        bad.forEach(function (k) { var R = reels[k]; R.el.classList.remove("is-bad"); void R.el.offsetWidth; R.el.classList.add("is-bad"); });
-        var k0 = bad[0];
-        f.say.textContent = k0 === 0 ? "Not yet! Look: is it a boy or a girl?"
-          : k0 === 1 ? "Not yet! Check the little word \"a\". We say \"a cough\", but \"earache\" and \"toothache\" have got no \"a\"."
-          : "Not yet! Look at the picture again. What's the matter?";
-        return;
-      }
-      S.busy = true;
-      machine.classList.remove("is-win"); void machine.offsetWidth; machine.classList.add("is-win");
-      patient.classList.add("is-cured");
-      tray.children[S.i].classList.add("is-on");
-      f.say.textContent = "Jackpot! " + t.join(" ") + ".";
-      timer = setTimeout(function () {
-        machine.classList.remove("is-win");
-        S.i++;
-        if (S.i < S.pats.length) next();
-        else f.finish(S.mistakes, "Jackpot! You helped all the patients!", "3 stars: one mistake or none. Look at the picture before you pull!");
-      }, 1700);
-    });
-    f.againBtn.addEventListener("click", newGame);
-    newGame();
-    return f.root;
-  }
-
-  return { guessWho: guessWho, friend: friend, slot: slot };
+  return { guessWho: guessWho, pictureMatch: pictureMatch };
 })();
 
 PA.views.guessWho = { build: PA.clinicGames.guessWho };
-PA.views.joannasFriend = { build: PA.clinicGames.friend };
-PA.views.slotMachine = { build: PA.clinicGames.slot };
+PA.views.pictureMatch = { build: PA.clinicGames.pictureMatch };
 
 </script>
   <script>
@@ -26482,10 +26379,8 @@ PA.views.unit = (function () {
           ? PA.views.kiteCatcher.build(course, unit, section, guideStage.id)     /* Kite Catcher (U4) */
           : PA.getGuessWhoGame && PA.getGuessWhoGame(guideStage.activity)
           ? PA.views.guessWho.build(course, unit, section, guideStage.id)                 /* Guess Who? at the Clinic (4t U1, 7-12) */
-          : PA.getFriendGame && PA.getFriendGame(guideStage.activity)
-          ? PA.views.joannasFriend.build(course, unit, section, guideStage.id)            /* Where's Joanna's Friend? (4t U1, 7-12) */
-          : PA.getSlotGame && PA.getSlotGame(guideStage.activity)
-          ? PA.views.slotMachine.build(course, unit, section, guideStage.id)              /* Slot Machine (4t U1, 7-12) */
+          : PA.getMatchGame && PA.getMatchGame(guideStage.activity)
+          ? PA.views.pictureMatch.build(course, unit, section, guideStage.id)             /* Picture Match (4t U1, 7-12) */
           : PA.getIdentikitGame && PA.getIdentikitGame(guideStage.activity)
           ? PA.views.identikit.build(course, unit, section, guideStage.id)                /* Identikit / Hair Studio (4t U1, 7-12) */
           : PA.getPlasterGame && PA.getPlasterGame(guideStage.activity)
