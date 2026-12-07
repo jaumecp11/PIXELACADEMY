@@ -3791,6 +3791,18 @@ span.letter-slot.is-filled {
 .sd-skin--xray .px-btn.sk-option.sd-shadow:disabled:not(.is-lit) { background: #0b1d3a; }   /* 7-12: la radiografia gran (ronda «What is it?») també fosca */
 /* 7-12 (mestre): les cartes desactivades (les altres en encertar i la gran de la ronda «What is it?») no s'han d'apagar; lesson.css les posava a .55 */
 .view--sort.view--shadow .px-btn.sk-option.sd-shadow:disabled:not(.is-wrong) { opacity: 1; }
+
+/* 7-12-2026 (mestre): X-Ray amb fons de sala de radiografies (ChatGPT) i les opcions damunt de les 3 pantalles */
+.sd-board.has-scene { background: var(--sd-bg) center / 100% 100% no-repeat; box-shadow: 0 0 0 var(--px) var(--outline), 0 calc(var(--px) * 2.5) 0 0 var(--shadow); }
+.sd-board.has-scene .sd-lamp { display: none; }
+.sd-board.has-scene .sd-shadows { position: absolute; inset: 0; display: block; }
+.sd-board.has-scene .px-btn.sk-option.sd-shadow.is-on-screen { position: absolute; width: auto; aspect-ratio: auto; padding: .6cqw; border-radius: 0;
+  box-shadow: none; background: #0b1d3a; }
+.sd-board.has-scene .px-btn.sk-option.sd-shadow.is-on-screen:hover:not(:disabled) { outline: .5cqw solid #7fd8ff; outline-offset: -.5cqw; }
+.sd-board.has-scene .px-btn.sk-option.sd-shadow.is-on-screen.is-lit { background: #fff; }
+.sd-board.has-scene .px-btn.sk-option.sd-shadow.is-on-screen.is-ok { background: #bff0c8; outline: .6cqw solid #2fae5b; outline-offset: -.6cqw; }
+.sd-board.has-scene .sd-words { position: absolute; left: 0; right: 0; bottom: 9%; }
+.sd-board.has-scene.is-guess .sd-shadows, .sd-board.has-scene .sd-shadows { grid-row: auto; }
 /* PIXEL ACADEMY — Town or Village? (3r · Unit 6 · Grammar, 29-11-2026)
    Dues escenes 4:3 una al costat de l'altra; es toca la que fa certa la frase. */
 .tv-banner { grid-template-columns: auto 1fr; }
@@ -13251,6 +13263,9 @@ PA.safariGames = PA.safariGames || {};
     title: "X-Ray Detective",
     prompt: "Look at the X-rays! Which one is it? Tap the right X-ray or the right word.",
     skin: "xray",
+    /* 7-12-2026 (mestre): sala de radiografies del ChatGPT amb 3 pantalles; les opcions van damunt (x, y, amplada, alçada en %) */
+    background: "assets/img/safari/xray-room-1672.webp", options: 3,
+    screens: [[22.2, 19.6, 16.8, 41], [43.8, 19.6, 16.9, 41], [65.5, 19.6, 16.8, 41]],
     folder: C, perGame: 10,
     things: {
       "ear": xr("ear", "the ear", B), "feet": xr("feet", "the feet", B), "hand": xr("hand", "the hand", B),
@@ -23049,6 +23064,19 @@ PA.views.shadowDetective = (function () {
         context: course.label + " · " + unit.label + " · " + section.name, title: game.title }),
       h("main.sections.dither.guide-page.sort-page.sd-page", null, [play, results])
     ]);
+    /* game.background + game.screens (7-12-2026, 4t X-Ray): fons de la sala i les opcions a sobre de les pantalles */
+    if (game.background) {
+      var bgSrc = PA.asset(game.background);
+      if (!/^data:/.test(bgSrc)) bgSrc = new URL(bgSrc, document.baseURI).href;   /* dins una variable CSS, una ruta relativa es resoldria des del full d'estils */
+      board.classList.add("has-scene"); board.style.setProperty("--sd-bg", "url(\"" + bgSrc + "\")");
+    }
+    function onScreen(el, k) {
+      if (!game.screens) return el;
+      var r = game.screens[k];
+      el.classList.add("is-on-screen");
+      ["left", "top", "width", "height"].forEach(function (p, i) { el.style.setProperty(p, r[i] + "%"); });
+      return el;
+    }
     var all = Object.keys(game.things);
     all.forEach(function (id) { new Image().src = PA.asset((game.things[id].folder || game.folder) + id + "-400.webp"); });
 
@@ -23077,14 +23105,14 @@ PA.views.shadowDetective = (function () {
       var others = shuffle(all.filter(function (id) { return id !== target; }));
       if (mode === "lineup") {
         qEl.textContent = "Which one is " + the(target) + "?";
-        shuffle([target].concat(others.slice(0, 3))).forEach(function (id) {
-          var el = shadow(id, false);
+        shuffle([target].concat(others.slice(0, (game.options || 4) - 1))).forEach(function (id, k) {
+          var el = onScreen(shadow(id, false), k);
           el.addEventListener("click", function () { answer(id, el); });
           shadows.appendChild(el);
         });
       } else {
-        qEl.textContent = "Look at the shadow. What is it?";
-        S.big = shadow(target, true); S.big.disabled = true;
+        qEl.textContent = game.skin === "xray" ? "Look at the X-ray. What is it?" : "Look at the shadow. What is it?";
+        S.big = onScreen(shadow(target, true), game.screens ? Math.floor(game.screens.length / 2) : 0); S.big.disabled = true;
         shadows.appendChild(S.big);
         shuffle([target].concat(others.slice(0, 2))).forEach(function (id) {
           var b = h("button.px-btn.sk-option.sd-word", { type: "button" }, game.things[id].name);
