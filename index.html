@@ -4386,6 +4386,50 @@ span.letter-slot.is-filled {
 .gw-card.is-back .gw-card__num { top: 76%; left: 50%; right: auto; translate: -50% -50%; font-size: clamp(1.1rem, 1.8vw, 1.6rem); box-shadow: 0 0 0 4px #ffb400, 0 4px 0 4px #0b1460; }
 @media (prefers-reduced-motion: reduce) { .gw-card.is-flip { animation: none; } }
 .gw-card.is-back .gw-card__num { display: none; }   /* 13:21 (mestre): el dors, sense número */
+/* PIXEL ACADEMY — Listenings de físic de 4t · U1 (School Photo, Ambulance Run). Motor: js/views/listen-4t.js */
+.view--l4 .rg-banner { grid-template-columns: auto 1fr auto; }
+.l4-players { display: flex; gap: 8px; }
+.l4-play { font-size: .95rem; padding: .3em .9em; }
+.l4-play--slow { --tone: #6fa8ff; }
+.is-shake { animation: pk-shake .4s steps(4, end); }
+/* School Photo */
+.rg-body--l4-photo { display: flex; justify-content: center; }
+.l4-photo { position: relative; width: min(100%, calc((100vh - var(--inner-hero-h) - 175px) * 16 / 9)); aspect-ratio: 16 / 9;
+  background: #fff; padding: 1.2%; box-shadow: 0 0 0 4px #0b1460, 0 7px 0 4px #0b1460; rotate: -.6deg; container-type: inline-size; }
+.l4-photo__img { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.l4-kids { position: absolute; inset: 1.2%; }
+.l4-kid { position: absolute; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 8px; }
+.l4-kid:hover, .l4-kid:focus-visible { outline: .35cqw dashed #ffd23f; background: rgba(255, 255, 255, .15); }
+.l4-kid.is-no { outline: .4cqw solid #e0302a; background: rgba(224, 48, 42, .15); }
+.l4-star { position: absolute; left: 50%; top: -2%; translate: -50% 0; width: 5cqw; aspect-ratio: 1; display: none;
+  background: #ffd23f; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  filter: drop-shadow(0 0 2px #0b1460); animation: pk-land .35s steps(4, end); }
+.l4-kid.is-starred .l4-star { display: block; }
+.l4-kid.is-starred { cursor: default; }
+/* Ambulance Run */
+.rg-body--l4-ambulance { display: flex; justify-content: center; }
+.l4-run { display: flex; align-items: center; gap: 14px; }
+.l4-map { position: relative; height: calc(100vh - var(--inner-hero-h) - 175px); min-height: 320px; aspect-ratio: 1484 / 1060; max-width: calc(100vw - 230px);
+  box-shadow: 0 0 0 4px #0b1460, 0 7px 0 4px #0b1460; container-type: inline-size; }
+.l4-map__img { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.l4-amb { position: absolute; width: 11cqw; translate: -50% -80%; transition: left 1.2s steps(12, end), top 1.2s steps(12, end); z-index: 3; }
+.l4-amb__img { display: block; width: 100%; image-rendering: pixelated; filter: drop-shadow(0 3px 0 rgba(11, 20, 96, .35)); }
+.l4-amb.is-flip .l4-amb__img { transform: scaleX(-1); }
+.l4-window { position: absolute; translate: -50% 0; z-index: 4; padding: 1.2cqw; background: #fff7e0; box-shadow: 0 0 0 4px #0b1460, 0 6px 0 4px #0b1460;
+  animation: pk-land .35s steps(4, end); }
+.l4-window.is-up { translate: -50% -100%; }
+.l4-window[hidden] { display: none; }
+.l4-window__title { margin: 0 0 .6cqw; text-align: center; font-weight: 900; color: #0b1460; font-size: 2cqw; }
+.l4-window__kids { display: flex; gap: 1cqw; }
+.l4-face { width: 13cqw; aspect-ratio: 1; padding: 0; border: 0; cursor: pointer; background: #dff1ff; box-shadow: 0 0 0 3px #0b1460, 0 4px 0 3px #0b1460; }
+.l4-face img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; pointer-events: none; }
+.l4-face:hover:not(:disabled) { background: #ffe36b; transform: translateY(-3px); }
+.l4-face.is-ok { background: #c9f2d3; box-shadow: 0 0 0 4px #2fae5b, 0 4px 0 4px #1d7a3c; }
+.l4-face.is-no, .l4-face:disabled { background: #ffd5d5; opacity: .6; cursor: default; }
+.l4-seats { display: flex; flex-direction: column; gap: 6px; width: 70px; padding: 8px 6px; min-height: 120px; background: #fff; box-shadow: 0 0 0 3px #0b1460, 0 5px 0 3px #0b1460; }
+.l4-seats::before { content: "In the ambulance"; font-size: .62rem; font-weight: 900; color: #0b1460; text-align: center; line-height: 1.1; }
+.l4-seat { width: 100%; aspect-ratio: 1; object-fit: contain; background: #dff1ff; image-rendering: pixelated; animation: pk-land .35s steps(4, end); }
+.l4-kid.is-starred { outline: .4cqw solid #ffd23f; outline-offset: -.2cqw; background: rgba(255, 227, 107, .18); box-shadow: 0 0 1.2cqw rgba(255, 210, 63, .9); }
 /* PIXEL ACADEMY — Pizza Maker! (3r · Unit 3 · Vocabulary, repte final) */
 .pm-page { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 1.6vh, 18px); }
 .pm-play { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 1.8vh, 20px); width: min(100%, 1180px); }
@@ -7253,7 +7297,7 @@ PA.courses = [
           { type: "vocabulary", image: "curs-4/unit-1/vocabulary", map: "get-well-vocabulary" },
           { type: "grammar",    image: "curs-4/unit-1/grammar",    map: "get-well-grammar" },
           { type: "reading",    image: "curs-4/unit-1/reading",    activities: "4t/unit-1/reading" },
-          { type: "listening",  image: "curs-4/unit-1/listening" }
+          { type: "listening",  image: "curs-4/unit-1/listening",  activities: "4t/unit-1/listening" }
         ]
       },
       { id: "unit-2",  label: "Unit 2",  title: "My day",                image: "curs-4/unit-2-my-day" }
@@ -9545,7 +9589,8 @@ PA.voicePacks = {
   "3r-unit-3": "assets/audio/u3-george.json",   /* 28 */
   "3r-unit-4": "assets/audio/u4-george.json",   /* 28 */
   "3r-unit-5": "assets/audio/u5-george.json",   /* 28 */
-  "3r-unit-6": "assets/audio/u6-george.json"    /* 18 · L1 i L3 */
+  "3r-unit-6": "assets/audio/u6-george.json",   /* 18 · L1 i L3 */
+  "4t-unit-1": "assets/audio/4t-u1-george.json" /* 36 · L1-L4 (7-12-2026) */
 };
 
 </script>
@@ -13592,6 +13637,134 @@ PA.activitySets["4t/unit-1/reading"] = { screen: "reading", items: [
 </script>
   <script>
 /*
+ * PIXEL ACADEMY — DADES de Listening de 4t · Unit 1 (Get Well Soon, Ollie!) — mestre 7-12-2026, 14:09-14:28
+ * Veu: George (ElevenLabs), paquet «4t-unit-1» (js/data/voices.js). Mentre no hi sigui, sona la veu del navegador.
+ *   L1 · Clinic Statues  — malalties: les cartes dels pacients ballen; «What's the matter with her? She's got earache.» → tocar-la.
+ *   L2 · Yes, I Have!    — Have you got…?: el metge pregunta al pacient i l'alumne respon per ell (Yes, I have. / No, I haven't.).
+ *   L3 · School Photo    — físic: foto de grup de la classe (ChatGPT, pendent) → enganxar l'estrella al nen que es descriu.
+ *   L4 · Ambulance Run   — físic: l'ambulància recorre el poble; a cada parada «Pick up the girl. She's got…» → 3 nens a la finestra.
+ * Imatges noves (ChatGPT): foto de classe i ambulància (assets/img/skills/curs-4/unit-1/listening/).
+ */
+window.PA = window.PA || {};
+PA.activitySets = PA.activitySets || {};
+PA.statuesGames = PA.statuesGames || {};
+PA.skillActivities = PA.skillActivities || {};
+
+PA.activitySets["4t/unit-1/listening"] = { screen: "listening", items: [
+  { id: "1", title: "Clinic Statues", maxStars: 3, activity: "4t-u1-l1" },
+  { id: "2", title: "Yes, I Have!",   maxStars: 3, activity: "4t-u1-l2" },
+  { id: "3", title: "School Photo",   maxStars: 3, activity: "4t-u1-l3" },
+  { id: "4", title: "Ambulance Run",  maxStars: 3, activity: "4t-u1-l4" }
+] };
+
+(function () {
+  var C = "assets/img/field-guides/clinic/";
+
+  /* L1 · Clinic Statues — motor Musical Statues; escena: la sala d'espera (buida) de la clínica */
+  var ids = ["cough", "cold", "cut", "temperature", "earache", "toothache", "headache", "stomach-ache"];
+  var cards = {}, names = {};
+  var ALT = { cough: "the girl with a cough", cold: "the boy with a cold", cut: "the girl with a cut", temperature: "the boy with a temperature",
+              earache: "the girl with earache", toothache: "the boy with toothache", headache: "the boy with a headache", "stomach-ache": "the girl with a stomach-ache" };
+  ids.forEach(function (n) { cards[n] = C + n; names[n] = ALT[n]; });
+  function st(card, she, what) {
+    return { say: "What's the matter with " + (she ? "her" : "him") + "? " + (she ? "She's" : "He's") + " got " + what + ".", card: card };
+  }
+  PA.statuesGames["4t-u1-l1"] = {
+    title: "Clinic Statues",
+    prompt: "Watch the patients dance! When the music stops, listen and tap the right patient. Quick!",
+    scene: "assets/img/safari/clinic-panorama", sceneAlt: "The clinic waiting room with chairs, a big window and the sea.",
+    floor: [12, 50, 76, 40],
+    cards: cards, names: names, perRound: 6, seconds: 9, danceMin: 2.6, danceMax: 4.8,
+    stars: [{ min: 7, stars: 3 }, { min: 5, stars: 2 }, { min: 3, stars: 1 }],
+    rounds: [st("cough", true, "a cough"), st("cold", false, "a cold"), st("cut", true, "a cut"),
+             st("temperature", false, "a temperature"), st("earache", true, "earache"), st("toothache", false, "toothache"),
+             st("headache", false, "a headache"), st("stomach-ache", true, "a stomach-ache")]
+  };
+
+  /* L2 · Yes, I Have! — skill yesno: la carta del pacient + la pregunta del metge */
+  function card(name, label) { return { src: C + name + "-800.webp", w: 800, h: 800, label: label }; }
+  function yi(name, q, yes) {
+    return { say: "Have you got " + q + "?", picture: card(name, ALT[name] || name),
+             answers: ["Yes, I have.", "No, I haven't."], answer: yes ? "Yes, I have." : "No, I haven't." };
+  }
+  PA.skillActivities["4t-u1-l2"] = {
+    title: "Yes, I Have!", kind: "yesno",
+    instruction: "Listen to the doctor. Look at the patient. Answer for the patient!",
+    stars: [5, 8, 10],
+    answers: ["Yes, I have.", "No, I haven't."],
+    items: [
+      yi("cut", "a cut", true),          yi("cold", "a temperature", false),
+      yi("earache", "earache", true),     yi("toothache", "a headache", false),
+      yi("cough", "a cough", true),       yi("stomach-ache", "toothache", false),
+      yi("temperature", "a temperature", true), yi("headache", "a stomach-ache", false),
+      yi("toothache", "toothache", true), yi("cut", "a cold", false)
+    ]
+  };
+
+  /* L3 · School Photo — foto de grup del ChatGPT (assets/source/4t/unit-1/listening/school-photo-v1.png).
+     Caixes en % mesurades a la imatge de 1254×706. 8 i 9 tenen els mateixos cabells: només fan de distracció. */
+  function k(x0, y0, x1, y1, text) { return { box: [x0 / 12.54, y0 / 7.06, x1 / 12.54, y1 / 7.06], text: text }; }
+  PA.listen4tGames = PA.listen4tGames || {};
+  PA.listen4tGames["4t-u1-l3"] = {
+    mode: "photo",
+    prompt: "This is the class photo! Listen to the description and put a star on the right child.",
+    photo: "assets/img/skills/curs-4/unit-1/listening/school-photo", photoAlt: "A class photo: six children stand at the back and six children sit at the front.",
+    perGame: 8,
+    kids: {
+      k1: k(80, 110, 250, 380, "She's got long, straight, red hair."),
+      k2: k(275, 40, 425, 380, "He's got short, curly, dark hair. He's tall and thin."),
+      k3: k(420, 115, 640, 380, "She's got long, curly, fair hair."),
+      k4: k(645, 115, 790, 380, "He's got short, straight, fair hair."),
+      k5: k(810, 75, 975, 380, "She's got long, straight, dark hair. She's tall and thin."),
+      k6: k(1000, 105, 1160, 380, "He's got short, curly, red hair."),
+      k7: k(35, 385, 205, 695, "He's got short, straight, dark hair."),
+      k8: k(220, 390, 415, 695, "She's got short, curly, fair hair."),
+      k9: k(425, 380, 600, 695, "He's got short, curly, fair hair."),
+      k10: k(600, 380, 830, 695, "She's got long, curly, red hair."),
+      k11: k(830, 395, 1010, 695, "She's got short, straight, dark hair."),
+      k12: k(1015, 380, 1225, 695, "He's got long, curly, dark hair.")
+    },
+    rounds: [
+      { kid: "k1",  say: "Find the girl with long, straight, red hair." },
+      { kid: "k2",  say: "Find the tall, thin boy with short, curly, dark hair." },
+      { kid: "k3",  say: "Find the girl with long, curly, fair hair." },
+      { kid: "k4",  say: "Find the boy with short, straight, fair hair." },
+      { kid: "k5",  say: "Find the tall, thin girl with long, straight, dark hair." },
+      { kid: "k6",  say: "Find the boy with short, curly, red hair." },
+      { kid: "k7",  say: "Find the boy with short, straight, dark hair." },
+      { kid: "k10", say: "Find the girl with long, curly, red hair." },
+      { kid: "k11", say: "Find the girl with short, straight, dark hair." },
+      { kid: "k12", say: "Find the boy with long, curly, dark hair." }
+    ],
+    stars: [{ maxMistakes: 1, stars: 3 }, { maxMistakes: 3, stars: 2 }, { maxMistakes: 999, stars: 1 }]
+  };
+
+  /* L4 · Ambulance Run — mapa de la unitat (Vocabulary), parades al camí (% del mapa 1484×1060) i els 10 nens del Looks Guide */
+  var LK = "assets/img/field-guides/looks/";
+  function a(id, she, length, type, colour, tall) {
+    var P = she ? "She" : "He";
+    return { img: LK + id, she: she, length: length, type: type, colour: colour, tall: !!tall,
+             say: "Pick up the " + (she ? "girl" : "boy") + ". " + P + "'s got " + length + ", " + type + ", " + colour + " hair." + (tall ? " " + P + "'s tall and thin." : "") };
+  }
+  PA.listen4tGames["4t-u1-l4"] = {
+    mode: "ambulance",
+    prompt: "Drive the ambulance through the village! At every stop, listen and pick up the right child. Then go to the clinic!",
+    map: "assets/img/maps/get-well", mapAlt: "The seaside village with the path to the clinic.",
+    ambulance: "assets/img/skills/curs-4/unit-1/listening/ambulance",
+    start: [12, 92], goal: [80, 27],
+    stops: [[24, 91], [68, 91], [90, 79], [47, 68], [5, 50], [55, 34]],
+    kids: [a("long-straight-dark", true, "long", "straight", "dark"), a("long-curly-fair", true, "long", "curly", "fair"),
+           a("short-curly-dark", true, "short", "curly", "dark"), a("long-straight-red", true, "long", "straight", "red"),
+           a("tall-thin-girl", true, "long", "straight", "fair", true), a("short-curly-red", false, "short", "curly", "red"),
+           a("short-straight-fair", false, "short", "straight", "fair"), a("short-straight-red", false, "short", "straight", "red"),
+           a("long-curly-dark", false, "long", "curly", "dark"), a("tall-thin-boy", false, "short", "straight", "dark", true)],
+    stars: [{ maxMistakes: 1, stars: 3 }, { maxMistakes: 3, stars: 2 }, { maxMistakes: 999, stars: 1 }]
+  };
+})();
+
+</script>
+  <script>
+/*
  * PIXEL ACADEMY — DADES de Grammar de 3r · Unit 6 (Pebble Bay Detectives!)
  * ------------------------------------------------------------
  * Is there a (café)? Yes, there is. / No, there isn't. · Are there any (shops)? Yes, there are. / No, there aren't.
@@ -15653,6 +15826,10 @@ PA.views.activities = (function () {
     /* Jocs de Reading nous (3r · U6): vista pròpia */
     if (item.activity && PA.getListenGame && PA.getListenGame(item.activity)) {
       return PA.views.listenGames.build(course, unit, section, item, set);
+    }
+    /* Listenings de físic de 4t U1 (School Photo, Ambulance Run): js/views/listen-4t.js */
+    if (item.activity && PA.getListen4t && PA.getListen4t(item.activity)) {
+      return PA.views.listen4t.build(course, unit, section, item, set);
     }
     if (item.activity && PA.getReadGame && PA.getReadGame(item.activity)) {
       return PA.views.readingGames.build(course, unit, section, item, set);
@@ -25469,6 +25646,163 @@ PA.views.pictureMatch = { build: PA.clinicGames.pictureMatch };
 PA.views.nextPatient = { build: PA.clinicGames.nextPatient };
 PA.views.patientPuzzle = { build: PA.clinicGames.patientPuzzle };
 PA.views.looksLesson = { build: PA.clinicGames.looksLesson };
+
+</script>
+  <script>
+/*
+ * PIXEL ACADEMY — Listenings de físic de 4t · Unit 1 (mestre 7-12-2026, 14:28: «School photo i Ambulance Run»)
+ * ------------------------------------------------------------
+ *   photo     · School Photo  — la foto de grup de la classe (ChatGPT); en George descriu un nen
+ *                               («Find the boy with short, straight, fair hair.») i se li enganxa una estrella.
+ *   ambulance · Ambulance Run — l'ambulància recorre el camí del poble (mapa de la unitat); a cada parada
+ *                               en George diu a qui ha de recollir i a la finestra hi ha 3 nens del Looks Guide:
+ *                               toca el bo, puja a l'ambulància i continua fins a la consulta.
+ * Marc, estrelles i resultats: els de Reading (PA.views.readingGames.frame). Veu: PA.views.skill.speak (George si hi és).
+ * La frase escrita només surt després de respondre. Dades: js/data/listening-4t-unit1.js · Estils: css/listen-4t.css
+ */
+window.PA = window.PA || {};
+PA.views = PA.views || {};
+PA.listen4tGames = PA.listen4tGames || {};
+PA.getListen4t = function (id) { return PA.listen4tGames[id] || null; };
+
+PA.views.listen4t = (function () {
+  var h = PA.h;
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function speak(text, slow, done) { var sk = PA.views.skill; if (sk && sk.speak) return sk.speak(text, slow, done || function () {}); if (done) done(); return false; }
+  function shake(el) { el.classList.remove("is-shake"); void el.offsetWidth; el.classList.add("is-shake"); }
+
+  /* botons Listen / Slow a la faixa */
+  function players(F) {
+    var cur = "";
+    var listen = h("button.px-btn.sk-play.l4-play", { type: "button" }, "Listen");
+    var slow = h("button.px-btn.sk-play.l4-play.l4-play--slow", { type: "button" }, "Slow");
+    function go(s) { if (!cur) return; listen.classList.toggle("is-playing", !s); slow.classList.toggle("is-playing", s);
+      speak(cur, s, function () { listen.classList.remove("is-playing"); slow.classList.remove("is-playing"); }); }
+    listen.addEventListener("click", function () { go(false); });
+    slow.addEventListener("click", function () { go(true); });
+    F.banner.appendChild(h("span.l4-players", null, [listen, slow]));
+    return { say: function (t) { cur = t; setTimeout(function () { go(false); }, 300); } };
+  }
+
+  /* ---------- photo ---------- */
+  function photo(F, game) {
+    var P = players(F);
+    var kids = h("div.l4-kids");
+    var img = h("img.l4-photo__img", { src: PA.asset(game.photo + "-1672.webp"), alt: game.photoAlt || "", draggable: "false" });
+    F.body.appendChild(h("div.l4-photo", null, [img, kids]));
+    var S;
+    function start() { S = { order: shuffle(game.rounds).slice(0, game.perGame || game.rounds.length), i: -1, mistakes: 0 }; kids.textContent = ""; draw(); next(); }
+    function draw() {
+      Object.keys(game.kids).forEach(function (id) {
+        var b = game.kids[id].box;
+        var z = h("button.l4-kid", { type: "button", "aria-label": "A child", "data-id": id,
+          style: { left: b[0] + "%", top: b[1] + "%", width: (b[2] - b[0]) + "%", height: (b[3] - b[1]) + "%" } }, [h("span.l4-star", { "aria-hidden": "true" })]);
+        z.addEventListener("click", function () { pick(id, z); });
+        kids.appendChild(z);
+      });
+    }
+    function next() {
+      S.i++;
+      if (S.i >= S.order.length) { S.state = "end"; return F.finish(S.mistakes, "What a great photo!"); }
+      var r = S.order[S.i]; S.state = "play";
+      F.count.textContent = (S.i + 1) + "/" + S.order.length;
+      F.line.textContent = "Listen. Put a star on the right child!";
+      F.say.textContent = "";
+      P.say(r.say);
+    }
+    function pick(id, z) {
+      if (S.state !== "play") return;
+      var r = S.order[S.i];
+      if (z.classList.contains("is-starred")) return;
+      if (id === r.kid) {
+        S.state = "between"; z.classList.add("is-starred");
+        F.say.textContent = "Yes! " + r.say;
+        setTimeout(function () { if (F.root.isConnected) next(); }, 2300);
+      } else {
+        S.mistakes++; shake(z); z.classList.add("is-no"); setTimeout(function () { z.classList.remove("is-no"); }, 700);
+        F.say.textContent = "No! " + game.kids[id].text + " Listen again.";
+      }
+    }
+    return start;
+  }
+
+  /* ---------- ambulance ---------- */
+  function ambulance(F, game) {
+    var P = players(F);
+    var amb = h("div.l4-amb", null, [h("img.l4-amb__img", { src: PA.asset(game.ambulance + "-400.webp"), alt: "The ambulance", draggable: "false" })]);
+    var win = h("div.l4-window", { hidden: true }, [h("p.l4-window__title", null, "Who is it?"), h("div.l4-window__kids")]);
+    var seats = h("div.l4-seats", { "aria-label": "In the ambulance" });
+    var map = h("div.l4-map", null, [h("img.l4-map__img", { src: PA.asset(game.map + "-1484.webp"), alt: game.mapAlt || "", draggable: "false" }), amb, win]);
+    F.body.appendChild(h("div.l4-run", null, [map, seats]));
+    var S;
+    function feat(k) { return k.length + ", " + k.type + ", " + k.colour; }
+    function diff(a, b) { return (a.she !== b.she) * 5 + (a.length !== b.length) + (a.type !== b.type) + (a.colour !== b.colour) + (a.tall !== b.tall); }
+    function moveTo(p, done) {
+      amb.style.left = p[0] + "%"; amb.style.top = p[1] + "%";
+      amb.classList.toggle("is-flip", p[0] < S.x); S.x = p[0];
+      setTimeout(done, 1300);
+    }
+    function start() {
+      S = { order: shuffle(game.kids).slice(0, game.stops.length), i: -1, mistakes: 0, x: game.start[0] };
+      seats.textContent = ""; win.hidden = true;
+      amb.style.transition = "none"; amb.style.left = game.start[0] + "%"; amb.style.top = game.start[1] + "%"; void amb.offsetWidth; amb.style.transition = "";
+      next();
+    }
+    function next() {
+      S.i++; win.hidden = true; F.say.textContent = "";
+      if (S.i >= S.order.length) {
+        S.state = "end"; F.line.textContent = "To the clinic!";
+        return moveTo(game.goal, function () { F.finish(S.mistakes, "Everybody is at the clinic!"); });
+      }
+      S.state = "drive"; F.count.textContent = (S.i + 1) + "/" + S.order.length;
+      F.line.textContent = "Drive to the next stop...";
+      moveTo(game.stops[S.i], stop);
+    }
+    function stop() {
+      var k = S.order[S.i];
+      var near = shuffle(game.kids.filter(function (x) { return x !== k && x.she === k.she; }))
+        .sort(function (a, b) { return diff(a, k) - diff(b, k); }).slice(0, 2);
+      var box = win.lastChild; box.textContent = "";
+      shuffle([k].concat(near)).forEach(function (x) {
+        var b = h("button.l4-face", { type: "button", "aria-label": "A child" }, [h("img", { src: PA.asset(x.img + "-400.webp"), alt: "", draggable: "false" })]);
+        b.addEventListener("click", function () { pick(x, b); });
+        box.appendChild(b);
+      });
+      var p = game.stops[S.i];
+      win.style.left = Math.min(Math.max(p[0], 24), 76) + "%"; win.style.top = (p[1] > 55 ? p[1] - 8 : p[1] + 8) + "%";
+      win.classList.toggle("is-up", p[1] > 55);
+      win.hidden = false; S.state = "play";
+      F.line.textContent = "Listen! Who do you pick up?";
+      P.say(k.say);
+    }
+    function pick(x, b) {
+      if (S.state !== "play") return;
+      var k = S.order[S.i];
+      if (x === k) {
+        S.state = "between"; b.classList.add("is-ok");
+        F.say.textContent = "Yes! " + (k.she ? "She" : "He") + "'s got " + feat(k) + " hair." + (k.tall ? " " + (k.she ? "She" : "He") + "'s tall." : "");
+        seats.appendChild(h("img.l4-seat", { src: PA.asset(k.img + "-400.webp"), alt: "", draggable: "false" }));
+        setTimeout(function () { if (F.root.isConnected) next(); }, 1800);
+      } else {
+        S.mistakes++; shake(b); b.classList.add("is-no"); b.disabled = true;
+        F.say.textContent = "No! " + (x.she ? "She" : "He") + "'s got " + feat(x) + " hair." + (x.tall ? " " + (x.she ? "She" : "He") + "'s tall." : "") + " Listen again.";
+      }
+    }
+    return start;
+  }
+
+  function build(course, unit, section, item, set) {
+    var game = PA.getListen4t(item.activity);
+    var F = PA.views.readingGames.frame(course, unit, section, item, set, game, "l4-" + game.mode);
+    F.root.classList.add("view--l4");
+    var start = ({ photo: photo, ambulance: ambulance })[game.mode](F, game);
+    F.start.addEventListener("click", function () { F.overlay.hidden = true; start(); });
+    F.again.addEventListener("click", function () { F.reset(); });
+    F.reset();
+    return F.root;
+  }
+  return { build: build };
+})();
 
 </script>
   <script>
