@@ -7750,7 +7750,7 @@ PA.maps = {
       { id: "stage-8", type: "game", label: "Guess Who?", activity: "4t-u1-guess-who" },
       { id: "stage-9", type: "game", label: "Picture Match", activity: "4t-u1-picture-match" },
       { id: "stage-10", type: "game", label: "X-Ray Detective", activity: "4t-u1-xray" },
-      { id: "stage-11", type: "challenge", label: "Vocabulary Review", comingSoon: true }
+      { id: "stage-11", type: "challenge", label: "Vocabulary Review", activity: "4t-u1-vocab-review", keepUnlocked: true }
     ]
   }),
   /* 4t · Unit 1 — esquelet (6-12-2026): «comingSoon» fins que cada joc estigui fet. Disseny: docs/jocs/curs-4/unitat-1.md */
@@ -7767,7 +7767,7 @@ PA.maps = {
       { id: "stage-7", type: "theory", label: "What Does She Look Like?", activity: "4t-u1-look-like" },
       { id: "stage-8", type: "exercise", label: "Is or Has Got?", activity: "4t-u1-is-or-has-got" },
       { id: "stage-9", type: "game", label: "Identikit", activity: "4t-u1-identikit" },
-      { id: "stage-10", type: "challenge", label: "Grammar Review", comingSoon: true }
+      { id: "stage-10", type: "challenge", label: "Grammar Review", activity: "4t-u1-grammar-review", keepUnlocked: true }
     ]
   }),
   "pebble-bay-vocabulary": PA.mapItinerary("pebble-bay", {
@@ -13491,6 +13491,34 @@ PA.safariGames = PA.safariGames || {};
   };
 })();
 
+/* ---------- V11 · Vocabulary Review (repte final, 7-12-2026) — model de 3r U6: 12 exercicis barrejats ----------
+   Quin mal és (carta), part del cos, cabells (llarg / curt, llis / arrissat, color), contraris i 2 frases per ordenar. */
+(function () {
+  var C = "field-guides/clinic/", B = "field-guides/body/", L = "field-guides/looks/";
+  function ch(sprite, question, ok, others) { return { sprite: sprite, question: question, answer: ok, options: [ok].concat(others) }; }
+  PA.skillActivities["4t-u1-vocab-review"] = {
+    title: "Vocabulary Review", kind: "choose", bigSprite: true,
+    instruction: "Look, read and choose!",
+    stars: [5, 8, 10],   /* de 12 */
+    items: [
+      ch(C + "cough", "What's the matter?", "a cough", ["a cold", "toothache"]),
+      ch(B + "knee", "What part of the body is it?", "knee", ["ear", "hand"]),
+      ch(L + "short-curly-red", "What colour is his hair?", "red", ["fair", "dark"]),
+      { board: "words", max: 1, sprite: C + "temperature", question: "Put the words in order.",
+        lines: [{ who: "Joanna", text: "What's the matter with him?" }, { who: "Mark", build: "He's got a temperature." }] },
+      ch(C + "cut", "She's got a cut on her ___.", "knee", ["hand", "head"]),
+      ch(L + "short-straight-fair", "His hair isn't long. It's ___.", "short", ["curly", "red"]),
+      ch(B + "feet", "What are they?", "feet", ["hands", "ears"]),
+      ch(C + "toothache", "What's the matter?", "toothache", ["headache", "earache"]),
+      ch(L + "long-straight-red", "Her hair isn't curly. It's ___.", "straight", ["short", "fair"]),
+      { board: "words", max: 1, sprite: L + "long-curly-fair", question: "Put the words in order.",
+        lines: [{ who: "Mark", text: "Look at her hair!" }, { who: "Joanna", build: "It's long, curly and fair." }] },
+      ch(L + "tall-thin-boy", "He's tall and ___.", "thin", ["short", "fair"]),
+      ch(C + "stomach-ache", "What's the matter?", "a stomach-ache", ["a headache", "a cold"])
+    ]
+  };
+})();
+
 </script>
   <script>
 /*
@@ -14215,6 +14243,45 @@ PA.skillActivities = PA.skillActivities || {};
     stars: [{ maxMistakes: 1, stars: 3 }, { maxMistakes: 3, stars: 2 }, { maxMistakes: 999, stars: 1 }]
   };
   /* V7 Hair Studio: substituït per Guess Who? (7-12-2026) → js/data/_historic/grammar-4t-unit1-abans-slot-machine.js.txt */
+})();
+
+/* ---------- G10 · Grammar Review (repte final, 7-12-2026) — model de 3r U6: tria, ordena i construeix ----------
+   him / her · He's / She's · la 's (is / has got) · Have you got…? (resposta i pregunta) · ordre dels adjectius ·
+   2 rondes «quina frase és certa?» amb dues pistes (cabells + mal). */
+(function () {
+  var C = "field-guides/clinic/", L = "field-guides/looks/";
+  function ch(sprite, question, ok, others) { return { sprite: sprite, question: question, answer: ok, options: [ok].concat(others) }; }
+  function cols(w, v, c) {
+    return [{ name: "1", tone: "who", options: w, answer: w[0] },
+            { name: "2", tone: "verb", options: v, answer: v[0] },
+            { name: "3", tone: "more", options: c, answer: c[0] }];
+  }
+  PA.skillActivities["4t-u1-grammar-review"] = {
+    title: "Grammar Review", kind: "choose", bigSprite: true,
+    instruction: "Choose, build and order!",
+    stars: [5, 8, 10],   /* de 12 */
+    items: [
+      ch(C + "earache", "What's the matter with ___?", "her", ["him", "she"]),
+      ch(L + "tall-thin-boy", "Which sentence is right?", "He's tall and thin.", ["He's got tall and thin."]),
+      { board: "words", max: 1, sprite: C + "cough", question: "Put the words in order.",
+        lines: [{ who: "Doctor", build: "Have you got a cough?" }, { who: "Patient", text: "Yes, I have." }] },
+      ch(C + "headache", "You are the patient. Doctor: Have you got a cold?", "No, I haven't.", ["Yes, I have."]),
+      { board: "build", max: 1, sprite: C + "temperature", question: "Look at the boy. Build the sentence.",
+        groups: cols(["He", "She", "They"], ["has got", "have got", "is"], ["a temperature", "temperature", "a temperatures"]) },
+      ch(L + "long-curly-fair", "She's got ___ hair.", "long, curly, fair", ["fair, curly, long", "curly, long, fair"]),
+      ch(C + "stomach-ache", "___ got a stomach-ache.", "She's", ["He's", "She"]),
+      ch(C + "cold", "Which sentence is true?", "He's got curly, red hair and a cold.",
+         ["He's got straight, red hair and a cold.", "He's got curly, red hair and a cough."]),
+      { board: "words", max: 1, sprite: L + "short-straight-red", question: "Put the words in order.",
+        lines: [{ who: "Joanna", text: "What does he look like?" }, { who: "Mark", build: "He's got short, straight, red hair." }] },
+      ch(C + "toothache", "What's the matter with ___?", "him", ["her", "he"]),
+      ch(C + "cut", "Which sentence is true?", "She's got short, fair hair and a cut.",
+         ["She's got long, fair hair and a cut.", "She's got short, fair hair and a cold."]),
+      { board: "build", max: 1, sprite: L + "long-straight-dark", question: "Look at the girl. Build the sentence.",
+        groups: cols(["She", "He", "They"], ["has got", "is", "have got"],
+                     ["long, dark hair", "dark, long hair", "long hair, dark"]) }
+    ]
+  };
 })();
 
 </script>
@@ -26313,6 +26380,7 @@ PA.skillBoardPicture = function (it, h) {
 PA.skillBoards.build = function (act, it, k) {
   var h = k.h, picks = {}, done = false, fresh = null;
   var opts = it.groups.map(function (g) { return k.shuffle(g.options); });
+  var ownStop = /[.?!]$/.test(it.groups[it.groups.length - 1].answer);
   var groupsBox = h("div.ozoo-groups.sk-build__groups");
   groupsBox.style.setProperty("--cols", it.groups.length);
   var sentence = h("p.ozoo-sentence.sk-build__sentence", { "aria-live": "polite" });
@@ -26337,12 +26405,13 @@ PA.skillBoards.build = function (act, it, k) {
         w ? h("span.ozoo-tile" + (done ? (w === g.answer ? ".is-ok" : ".is-no") : "") + (fresh === g.name ? ".is-new" : ""), null, w)
           : h("span.ozoo-slot__hint", { "aria-hidden": "true" }, g.name)));
     });
-    sentence.appendChild(h("span.ozoo-stop", { "aria-hidden": "true" }, "."));
+    /* 7-12-2026: si la darrera columna ja porta el punt («cap.», «near here?») no se n'afegeix un altre */
+    if (!ownStop) sentence.appendChild(h("span.ozoo-stop", { "aria-hidden": "true" }, "."));
     fresh = null;
     k.ready(turn === -1);
   }
   draw();
-  var answer = it.groups.map(function (g) { return g.answer; }).join(" ") + ".";
+  var answer = it.groups.map(function (g) { return g.answer; }).join(" ") + (ownStop ? "" : ".");
   return {
     el: h("div.sk-build", null, [PA.skillBoardPicture(it, h), h("div.sk-build__right", null, [groupsBox, sentence])]),
     check: function () {
