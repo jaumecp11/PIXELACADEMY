@@ -3437,6 +3437,10 @@ span.letter-slot.is-filled {
 }
 .ms-say:empty { display: none; }
 @media (prefers-reduced-motion: reduce) { .ms-floor .ms-card { animation: none !important; } }
+
+/* 4t U2 (Routine Statues): rellotge de paret posat pel codi */
+.ms-wall { position: absolute; aspect-ratio: 1; pointer-events: none; }
+.ms-wall .px-clock { width: 100%; }
 /* PIXEL ACADEMY — Weekend Phone Call (3r · Unit 4 · Listening 4, 28-11-2026)
    Esquerra: l'Emma al telèfon + Listen/Slow. Dreta: Saturday / Sunday i la safata d'objectes. */
 .pc-status { margin: 0; text-align: center; font-weight: 700; color: #0b1460; line-height: 1.15; font-size: clamp(1.1rem, 2vw, 1.7rem); }
@@ -4465,6 +4469,20 @@ span.letter-slot.is-filled {
 
 /* 4t U2 (What Time Do You…?): les 4 respostes curtes (Yes, he does…) en 2 × 2 */
 .sk-kind--choose.has-text .sk-options:has(> .sk-option:nth-child(4):last-child) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: stretch; }
+
+/* 4t U2 · L4 Ollie's Alarm Radio: el Day Planner amb la ràdio de l'Ollie en lloc de la frase */
+.dp-radio { display: flex; align-items: center; gap: 12px; }
+.dp-radio__ollie { position: relative; width: clamp(100px, 12vw, 150px); aspect-ratio: 1; }
+.dp-radio.is-talking .dp-radio__ollie { animation: al-ring .5s steps(2, end) infinite; }
+.dp-radio__btns { display: flex; flex-direction: column; gap: 8px; }
+@media (prefers-reduced-motion: reduce) { .dp-radio.is-talking .dp-radio__ollie { animation: none; } }
+
+/* 4t U2 · L3 Does She?: l'agenda de la Joanna dins el Yes / No */
+.sk-yesno__tt { display: flex; flex-direction: column; align-items: center; gap: 4px; width: min(100%, 460px); margin: 0 auto; }
+.sk-yesno__tt .sk-tt__title { margin: 0; font-weight: 900; color: #0b1460; }
+.sk-yesno__tt .px-timetable { width: 100%; }
+/* 4t U2 · L2 What Time Is It?: rellotges com a cartes */
+.sk-card__art > .px-clock { width: 100%; }
 /* PIXEL ACADEMY — Listenings de físic de 4t · U1 (School Photo, Ambulance Run). Motor: js/views/listen-4t.js */
 .view--l4 .rg-banner { grid-template-columns: auto 1fr auto; }
 .l4-players { display: flex; gap: 8px; }
@@ -9802,7 +9820,8 @@ PA.voicePacks = {
   "3r-unit-4": "assets/audio/u4-george.json",   /* 30 clips */
   "3r-unit-5": "assets/audio/u5-george.json",   /* 30 clips */
   "3r-unit-6": "assets/audio/u6-george.json",   /* 18 · L1 i L3 */
-  "4t-unit-1": "assets/audio/4t-u1-george.json" /* 36 · L1-L4 (7-12-2026) */
+  "4t-unit-1": "assets/audio/4t-u1-george.json", /* 36 · L1-L4 (7-12-2026) */
+  "4t-unit-2": "assets/audio/4t-u2-george.json"  /* L1-L4 (8-12-2026); L3 per trossos */
 };
 
 </script>
@@ -13982,12 +14001,7 @@ PA.activitySets["4t/unit-1/listening"] = { screen: "listening", items: [
 window.PA = window.PA || {};
 PA.activitySets = PA.activitySets || {};
 /* Reading: js/data/reading-4t-unit2.js (8-12-2026) */
-PA.activitySets["4t/unit-2/listening"] = { screen: "listening", items: [
-  { id: "1", title: "Routine Statues",       maxStars: 3, comingSoon: true },
-  { id: "2", title: "What Time Is It?",      maxStars: 3, comingSoon: true },
-  { id: "3", title: "Does She?",             maxStars: 3, comingSoon: true },
-  { id: "4", title: "Ollie's Alarm Radio",   maxStars: 3, comingSoon: true }
-] };
+/* Listening: js/data/listening-4t-unit2.js (8-12-2026) */
 
 /* ======================= VOCABULARY (8-12-2026, 00:40; disseny ★ aprovat el 7-12) ======================= */
 (function () {
@@ -14545,6 +14559,127 @@ PA.activitySets["4t/unit-2/reading"] = { screen: "reading", items: [
       yn("Does Ollie watch TV with Mark?", "Yes, he does."),
       wt("What time does Joanna watch TV?", "She watches TV at six o'clock.", ["She watches TV at half past six.", "She watches TV at quarter past five."])
     ]
+  };
+})();
+
+</script>
+  <script>
+/*
+ * PIXEL ACADEMY — DADES de Listening de 4t · Unit 2 «Wake Up, Mark!» (8-12-2026)
+ * Veu: George (ElevenLabs Starter), paquet «4t-unit-2» (js/data/voices.js). Mentre no hi sigui, sona la veu del navegador.
+ *   L1 · Routine Statues      — en Mark i la Joanna ballen a l'habitació; «She brushes her teeth.» → tocar la carta (he / she!).
+ *   L2 · What Time Is It?     — «It's quarter to eight.» → tocar el rellotge bo entre 4 (rellotges del codi).
+ *   L3 · Does She?            — l'agenda de la Joanna + «Does Joanna eat dinner…» «…at eight o'clock?» → Yes, she does. / No, she doesn't.
+ *                               Gravat per TROSSOS: 6 començaments + 6 hores = 36 preguntes possibles amb 12 clips.
+ *   L4 · Ollie's Alarm Radio  — el Day Planner (Grammar 9) en versió escoltar: l'Ollie diu el dia d'en Mark i es porten les cartes als rellotges.
+ * Totes les frases que es graven: assets/source/audio/4t-u2-frases.txt (el mateix ordre). Disseny: docs/jocs/curs-4/unitat-2.md §6.
+ */
+window.PA = window.PA || {};
+PA.activitySets = PA.activitySets || {};
+PA.statuesGames = PA.statuesGames || {};
+PA.skillActivities = PA.skillActivities || {};
+PA.plannerGames = PA.plannerGames || {};
+
+PA.activitySets["4t/unit-2/listening"] = { screen: "listening", items: [
+  { id: "1", title: "Routine Statues",     maxStars: 3, activity: "4t-u2-l1" },
+  { id: "2", title: "What Time Is It?",    maxStars: 3, activity: "4t-u2-l2" },
+  { id: "3", title: "Does She?",           maxStars: 3, activity: "4t-u2-l3" },
+  { id: "4", title: "Ollie's Alarm Radio", maxStars: 3, activity: "4t-u2-l4" }
+] };
+
+(function () {
+  var R = "assets/img/field-guides/routines/";
+
+  /* L1 · Routine Statues — motor Musical Statues; escena: l'habitació d'en Mark (la de Crazy Alarm Clock!) */
+  var MK = ["get-up", "eat-breakfast", "go-to-school", "come-home", "watch-tv", "eat-dinner", "brush-teeth", "go-to-bed"];
+  var JO = ["get-up", "eat-breakfast", "watch-tv", "eat-dinner", "brush-teeth", "go-to-bed"];
+  var cards = {}, names = {};
+  MK.forEach(function (n) { cards["mark-" + n] = R + "mark-" + n; names["mark-" + n] = "Mark: " + n.replace(/-/g, " "); });
+  JO.forEach(function (n) { cards["joanna-" + n] = R + "joanna-" + n; names["joanna-" + n] = "Joanna: " + n.replace(/-/g, " "); });
+  function st(say, card) { return { say: say, card: card }; }
+  PA.statuesGames["4t-u2-l1"] = {
+    title: "Routine Statues",
+    prompt: "Mark and Joanna dance in Mark's room! When the music stops, listen: he or she? Tap the right picture. Quick!",
+    scene: "assets/img/skills/curs-4/unit-2/alarm/mark-room", sceneAlt: "Mark's bedroom with a bed, a wall clock, a window and a rug.",
+    floor: [24, 52, 70, 44],
+    wall: { cx: 49.7, cy: 31.5, d: 27.4, h: 7, m: 0 },
+    cards: cards, names: names, perRound: 6, seconds: 9, danceMin: 2.6, danceMax: 4.8,
+    stars: [{ min: 8, stars: 3 }, { min: 6, stars: 2 }, { min: 3, stars: 1 }],
+    rounds: [st("He gets up.", "mark-get-up"), st("She gets up.", "joanna-get-up"),
+             st("He eats breakfast.", "mark-eat-breakfast"), st("She eats breakfast.", "joanna-eat-breakfast"),
+             st("He goes to school.", "mark-go-to-school"), st("He comes home.", "mark-come-home"),
+             st("He watches TV.", "mark-watch-tv"), st("She watches TV.", "joanna-watch-tv"),
+             st("She brushes her teeth.", "joanna-brush-teeth"), st("He goes to bed.", "mark-go-to-bed")]
+  };
+
+  /* L2 · What Time Is It? — 4 rellotges; les trampes: quarter past / quarter to i l'hora del costat */
+  var TIMES = [[7, 0], [7, 15], [7, 30], [7, 45], [8, 15], [8, 45], [4, 30], [5, 45], [6, 0], [9, 15], [6, 45], [9, 45], [8, 0], [5, 15], [4, 0], [6, 30]];
+  var clocks = {};
+  function key(t) { return t[0] + ":" + (t[1] < 10 ? "0" : "") + t[1]; }
+  TIMES.forEach(function (t) { clocks[key(t)] = { clock: t, label: PA.timeWords(t[0], t[1]), hideLabel: true }; });
+  function wt(t, others) {
+    return { say: "It's " + PA.timeWords(t[0], t[1]) + ".", answer: key(t), options: [key(t)].concat(others.map(key)) };
+  }
+  PA.skillActivities["4t-u2-l2"] = {
+    title: "What Time Is It?", kind: "pick", mode: "listen", shuffleCards: true,
+    instruction: "Listen. Which clock is it?",
+    cards: clocks,
+    stars: [5, 7, 9],
+    items: [
+      wt([7, 0], [[7, 30], [8, 0], [6, 0]]),
+      wt([7, 15], [[7, 45], [8, 15], [6, 45]]),
+      wt([7, 45], [[7, 15], [8, 45], [6, 45]]),
+      wt([8, 45], [[8, 15], [9, 45], [7, 45]]),
+      wt([4, 30], [[4, 0], [6, 30], [5, 15]]),
+      wt([5, 45], [[5, 15], [6, 45], [4, 30]]),
+      wt([9, 15], [[9, 45], [8, 15], [7, 15]]),
+      wt([7, 30], [[6, 30], [7, 0], [4, 30]]),
+      wt([8, 15], [[8, 45], [7, 15], [9, 15]]),
+      wt([6, 0], [[6, 30], [7, 0], [4, 0]])
+    ]
+  };
+
+  /* L3 · Does She? — l'agenda de la Joanna (les hores de la Grammar) + pregunta feta amb 2 trossos */
+  function row(img, subject, h, m) { return { img: "field-guides/routines/" + img, subject: subject, h: h, m: m }; }
+  var JO_DAY = [row("joanna-get-up", "get up", 7, 15), row("joanna-eat-breakfast", "eat breakfast", 7, 45), row("joanna-watch-tv", "watch TV", 6, 0)];
+  var JO_NIGHT = [row("joanna-eat-dinner", "eat dinner", 8, 0), row("joanna-brush-teeth", "brush her teeth", 8, 30), row("joanna-go-to-bed", "go to bed", 9, 15)];
+  var STEM = { "get up": "Does Joanna get up", "eat breakfast": "Does Joanna eat breakfast", "watch TV": "Does Joanna watch TV",
+               "eat dinner": "Does Joanna eat dinner", "brush her teeth": "Does Joanna brush her teeth", "go to bed": "Does Joanna go to bed" };
+  function ds(tt, title, subject, t) {
+    var r = tt.find(function (x) { return x.subject === subject; }), yes = r.h === t[0] && r.m === t[1];
+    return { timetable: tt, ttTitle: title, say: STEM[subject] + " at " + PA.timeWords(t[0], t[1]) + "?",
+             answer: yes ? "Yes, she does." : "No, she doesn't." };
+  }
+  PA.skillActivities["4t-u2-l3"] = {
+    title: "Does She?", kind: "yesno",
+    instruction: "Look at Joanna's day. Listen to the question and answer!",
+    answers: ["Yes, she does.", "No, she doesn't."],
+    stars: [5, 7, 9],
+    items: [
+      ds(JO_DAY, "Joanna's day", "get up", [7, 15]),
+      ds(JO_NIGHT, "Joanna's night", "eat dinner", [8, 30]),
+      ds(JO_DAY, "Joanna's day", "eat breakfast", [7, 15]),
+      ds(JO_NIGHT, "Joanna's night", "go to bed", [9, 15]),
+      ds(JO_DAY, "Joanna's day", "watch TV", [6, 0]),
+      ds(JO_NIGHT, "Joanna's night", "brush her teeth", [8, 0]),
+      ds(JO_DAY, "Joanna's day", "get up", [6, 0]),
+      ds(JO_NIGHT, "Joanna's night", "eat dinner", [8, 0]),
+      ds(JO_DAY, "Joanna's day", "watch TV", [7, 45]),
+      ds(JO_NIGHT, "Joanna's night", "brush her teeth", [8, 30])
+    ]
+  };
+
+  /* L4 · Ollie's Alarm Radio — Day Planner amb listen: true (js/views/alarm-games.js) */
+  function pl(img, say, h, m) { return { img: "field-guides/routines/" + img, sentence: say, say: say, h: h, m: m }; }
+  PA.plannerGames["4t-u2-l4"] = {
+    title: "Ollie's Alarm Radio", listen: true,
+    pages: [
+      { who: "Mark", title: "Mark's day", rows: [
+        pl("mark-get-up", "Mark gets up at seven o'clock.", 7, 0), pl("mark-eat-breakfast", "Mark eats breakfast at quarter past seven.", 7, 15),
+        pl("mark-go-to-school", "Mark goes to school at quarter to nine.", 8, 45), pl("mark-come-home", "Mark comes home at half past four.", 16, 30),
+        pl("mark-watch-tv", "Mark watches TV at quarter to six.", 17, 45), pl("mark-go-to-bed", "Mark goes to bed at nine o'clock.", 21, 0)] }
+    ],
+    stars: [{ maxMistakes: 1, stars: 3 }, { maxMistakes: 3, stars: 2 }, { maxMistakes: 999, stars: 1 }]
   };
 })();
 
@@ -16654,6 +16789,10 @@ PA.views.activities = (function () {
     /* Jocs de Reading nous (3r · U6): vista pròpia */
     if (item.activity && PA.getListenGame && PA.getListenGame(item.activity)) {
       return PA.views.listenGames.build(course, unit, section, item, set);
+    }
+    /* Ollie's Alarm Radio (4t U2 · L4): el Day Planner en versió escoltar (js/views/alarm-games.js) */
+    if (item.activity && PA.getPlannerGame && PA.getPlannerGame(item.activity)) {
+      return PA.views.dayPlanner.buildItem(course, unit, section, item, set);
     }
     /* Listenings de físic de 4t U1 (School Photo, Ambulance Run): js/views/listen-4t.js */
     if (item.activity && PA.getListen4t && PA.getListen4t(item.activity)) {
@@ -22455,7 +22594,10 @@ PA.views.musicalStatues = (function () {
     var overlayText = h("p.run-overlay__text");
     var overlayBtn = h("button.px-btn.guide-btn.run-overlay__btn", { type: "button" }, "Start");
     var overlay = h("div.run-overlay.ms-overlay", null, [overlayText, overlayBtn]);
-    var box = h("div.ms-box", null, [scene, floor, say, overlay]);
+    /* game.wall (4t U2): rellotge del codi dins el forat blanc del rellotge de paret de l'escena (cx, cy, d en %) */
+    var wall = game.wall ? h("div.ms-wall", { "aria-hidden": "true", style: { left: (game.wall.cx - game.wall.d / 2) + "%", width: game.wall.d + "%",
+      top: (game.wall.cy - game.wall.d / 2 * 1672 / 941) + "%" } }, PA.pixelClock(game.wall.h, game.wall.m, { label: "" })) : null;
+    var box = h("div.ms-box", null, [scene, wall, floor, say, overlay].filter(Boolean));
 
     var resStars = h("span.guide-results__stars", { "aria-hidden": "true" });
     var resTitle = h("h2.guide-results__title", { id: "ms-results-title", tabindex: "-1" });
@@ -26456,7 +26598,8 @@ PA.alarmViews = (function () {
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function shake(el) { el.classList.remove("is-shake"); void el.offsetWidth; el.classList.add("is-shake"); }
   function pop(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
-  function frame(course, unit, section, stageId, getter, cls, play) {
+  function frame(course, unit, section, stageId, getter, cls, play, item, set) {
+    if (item) return PA.gameShell({ course: course, unit: unit, section: section, item: item, set: set, game: getter(item.activity), cls: cls, play: play });
     var stageData = PA.getMap(section.map).stages.find(function (s) { return s.id === stageId; });
     return PA.gameShell({ course: course, unit: unit, section: section, stageId: stageId, game: getter(stageData.activity), cls: cls, play: play });
   }
@@ -26615,15 +26758,33 @@ PA.alarmViews = (function () {
   }
 
   /* ======================= Day Planner ======================= */
-  function dayPlanner(course, unit, section, stageId) {
+  function dayPlanner(course, unit, section, stageId, item, set) {
     var title = h("h2.dp-title");
     var agenda = h("ol.dp-agenda", { "aria-label": "The diary" });
     var book = h("section.dp-book", null, [title, agenda]);
     var sentence = h("p.dp-sentence", { "aria-live": "polite" });
     var pool = h("div.dp-pool", { role: "group", "aria-label": "Routine cards" });
-    var side = h("div.dp-side", null, [h("p.dp-read", null, "Read:"), sentence, pool]);
-    var box = h("div.dp-box", null, [book, side]);
-    var f = frame(course, unit, section, stageId, PA.getPlannerGame, "day-planner", [box]);
+    var game0 = item ? PA.getPlannerGame(item.activity) : null;
+    /* versió escoltar (Ollie's Alarm Radio, 4t U2 · L4): la frase no es veu; l'Ollie la diu per la ràdio */
+    var listen = !!(game0 && game0.listen), radio = null;
+    if (listen) {
+      var play = h("button.px-btn.sk-play.dp-listen", { type: "button", "aria-label": "Listen" }, [PA.views.skill.speakerIcon(false), "Listen"]);
+      var slow = h("button.px-btn.sk-play.sk-play--slow.dp-listen", { type: "button", "aria-label": "Listen slowly" }, [PA.views.skill.speakerIcon(true), "Slow"]);
+      radio = h("div.dp-radio", null, [h("div.dp-radio__ollie", { role: "img", "aria-label": "Ollie's alarm radio" }, [
+          h("div.al-ollie__clock", { style: { left: "43.2%", top: "19.1%", width: "40%" } }, PA.pixelClock(7, 0, { label: "" })),
+          h("img.al-ollie__img", { src: PA.asset("assets/img/skills/curs-4/unit-2/alarm/ollie-alarm-400.webp"), alt: "", draggable: "false" })]),
+        h("div.dp-radio__btns", null, [play, slow])]);
+      play.addEventListener("click", function () { talk(false); });
+      slow.addEventListener("click", function () { talk(true); });
+    }
+    function talk(isSlow) {
+      if (!S || !S.cur) return;
+      radio.classList.add("is-talking");
+      PA.views.skill.speak(S.cur.say || S.cur.sentence, isSlow, function () { radio.classList.remove("is-talking"); });
+    }
+    var side = h("div.dp-side", null, listen ? [radio, pool] : [h("p.dp-read", null, "Read:"), sentence, pool]);
+    var box = h("div.dp-box" + (listen ? ".is-listen" : ""), null, [book, side]);
+    var f = frame(course, unit, section, stageId, PA.getPlannerGame, "day-planner", [box], item, set);
     var game = f.game, S, held = null;
 
     function newGame() { S = { p: 0, mistakes: 0 }; f.reset(); page(); }
@@ -26658,7 +26819,8 @@ PA.alarmViews = (function () {
       S.cur = S.order[S.i]; S.busy = false;
       f.count.textContent = game.pages[S.p].who + " · " + (S.i + 1) + "/" + S.order.length;
       sentence.textContent = S.cur.sentence; pop(sentence, "is-new");
-      f.say.textContent = "Read the sentence. Put the picture next to the right clock.";
+      f.say.textContent = listen ? "Listen to Ollie's radio. Put the picture next to the right clock." : "Read the sentence. Put the picture next to the right clock.";
+      if (listen && S.i > 0) setTimeout(function () { talk(false); }, 350);
     }
     function hold(C) {
       if (held) held.el.classList.remove("is-held");
@@ -26669,7 +26831,7 @@ PA.alarmViews = (function () {
       hold(null);
       if (C.r !== S.cur) {
         S.mistakes++; shake(C.el);
-        f.say.textContent = "Read again: «" + S.cur.sentence + "» Find that picture."; return;
+        f.say.textContent = listen ? "Listen again and find that picture." : "Read again: «" + S.cur.sentence + "» Find that picture."; return;
       }
       if (Sl.r !== S.cur) {
         S.mistakes++; shake(Sl.li);
@@ -26685,7 +26847,7 @@ PA.alarmViews = (function () {
         if (S.i < S.order.length) { turn(); return; }
         S.p++;
         if (S.p < game.pages.length) { f.say.textContent = "Great! Now " + game.pages[S.p].title + "."; setTimeout(page, 900); return; }
-        f.finish(S.mistakes, "The diaries are ready!", "Read the time on each clock: o'clock, quarter past, half past, quarter to.");
+        f.finish(S.mistakes, listen ? "Mark's day is ready!" : "The diaries are ready!", "Read the time on each clock: o'clock, quarter past, half past, quarter to.");
       }, 800);
     }
     f.again.addEventListener("click", newGame);
@@ -26696,7 +26858,8 @@ PA.alarmViews = (function () {
   return { crazyAlarm: crazyAlarm, dayPlanner: dayPlanner };
 })();
 PA.views.crazyAlarm = { build: PA.alarmViews.crazyAlarm };
-PA.views.dayPlanner = { build: PA.alarmViews.dayPlanner };
+PA.views.dayPlanner = { build: PA.alarmViews.dayPlanner,
+  buildItem: function (course, unit, section, item, set) { return PA.alarmViews.dayPlanner(course, unit, section, null, item, set); } };
 
 </script>
   <script>
@@ -27871,6 +28034,8 @@ PA.views.skill = (function () {
       var showLabel = !listen && !meta.hideLabel;
       return h("button.sk-card" + (meta.room ? ".sk-card--room" : "") + (meta.pizza || meta.lunch ? ".sk-card--food" : ""), { type: "button", "aria-label": listen ? "Picture " + (act.items[idx].options.indexOf(o) + 1) : meta.label }, [
         h("span.sk-card__art", null, meta.room ? PA.roomArt(meta.room, meta.h, meta.m, { bigClock: meta.bigClock })
+          /* 4t U2 (What Time Is It?): la carta és un rellotge del codi */
+          : meta.clock ? PA.pixelClock(meta.clock[0], meta.clock[1], { label: listen ? "" : meta.label })
           /* U3: pizza o carmanyola muntades amb les cartes de menjar */
           : meta.pizza ? PA.pizzaArt(meta.pizza, { size: 400, label: listen ? "" : meta.label })
           : meta.lunch ? PA.lunchboxArt(meta.lunch)
@@ -27991,6 +28156,12 @@ PA.views.skill = (function () {
               h("img", { src: PA.asset("assets/img/personatges/3r/pix-explica-400.webp"), alt: "", width: "400", height: "400" }),
               h("div.sk-porder__bubble", null, [h("p.sk-porder__q", null, it.say), player])]),
             h("div.sk-pizza.sk-pizza--order" + (it.no ? ".has-no" : ""), null, PA.pizzaArt(it.pizza, { size: 800 }))]));
+        } else if (it.timetable) {
+          /* 4t U2 (Does She?): l'agenda de la Joanna en lloc d'una imatge */
+          task.appendChild(h("div.sk-yesno__tt", null, [it.ttTitle ? h("p.sk-tt__title", null, it.ttTitle) : null,
+            PA.timetable(it.timetable, { label: it.ttTitle || "Timetable" })].filter(Boolean)));
+          if (PA.audioOn()) task.appendChild(player);
+          else task.appendChild(h("p.sk-porder__q.sk-yesno__q", null, String(it.say).replace(/[{}]/g, "")));
         } else {
           var pp = picture(it.picture, it.point);
           /* it.mark: ✓ / ✗ de la web damunt la carta (U4 · Do You?) */
