@@ -4484,6 +4484,48 @@ span.letter-slot.is-filled {
 .sk-yesno__tt .px-timetable { width: 100%; }
 /* 4t U2 · L2 What Time Is It?: rellotges com a cartes */
 .sk-card__art > .px-clock { width: 100%; }
+
+/* ---------- Crazy Alarm Clock! v2 (mestre 8-12 13:57): horari gran a l'esquerra (4 rajoles), un sol despertador ---------- */
+.al-box--v2 { align-items: stretch; --tile: min(calc((var(--H) - 150px) / 2), 132px); }
+.al-day--big { width: auto; padding: 10px 14px; justify-content: center; }
+.al-day--big .al-day__title { font-size: clamp(1.2rem, 2vw, 1.7rem); }
+.al-day--big .al-day__list { flex: 0 0 auto; }
+.al-day--big .px-timetable { display: grid; grid-template-columns: repeat(2, auto); gap: 10px; width: auto; }
+.al-day--big .px-timetable__row { display: grid; grid-template-columns: var(--tile) var(--tile); grid-template-rows: auto auto; gap: 4px 8px; padding: 8px;
+  justify-items: center; align-items: center; border-radius: 2px; transition: background .2s; }
+.al-day--big .px-timetable__icon.is-card { width: var(--tile); grid-column: 1; grid-row: 1; }
+.al-day--big .px-clock--sm { width: var(--tile); margin: 0; grid-column: 2; grid-row: 1; }
+.al-day--big .px-timetable__name { grid-column: 1 / -1; grid-row: 2; font-size: clamp(1.05rem, 1.7vw, 1.4rem); font-weight: 900; }
+.px-timetable__row.is-asked { background: #fff1a8; box-shadow: inset 0 0 0 4px #e0a100; animation: al-glow 1s steps(2, end) infinite; }
+.px-timetable__row.is-asked.is-fixed { animation: none; background: #d6f5df; box-shadow: inset 0 0 0 4px #2fae5b; }
+@keyframes al-glow { 50% { box-shadow: inset 0 0 0 4px #ffd23f; } }
+.al-side { flex: 0 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-width: 0; }
+.al-stage { width: min(calc(var(--H) - 200px), 30vw); aspect-ratio: 1; }
+.al-ollie2 { position: relative; width: 100%; height: 100%; }
+.al-ollie2.is-ringing { animation: al-ring .7s steps(2, end) 2; transform-origin: 50% 100%; }
+.al-ollie__clock.is-fixed .px-clock { animation: al-fix .6s steps(3, end); }
+.al-side .al-answers--yn { grid-template-columns: repeat(2, auto); }
+.al-side .al-answers--fix { grid-template-columns: 1fr; gap: 6px; }
+.al-side .al-ans { padding: .35em .7em; }
+@media (prefers-reduced-motion: reduce) { .px-timetable__row.is-asked, .al-ollie2.is-ringing { animation: none; } }
+@media (max-width: 1000px), (orientation: portrait) { .al-box--v2 { --tile: 90px; } }
+
+/* ---------- Find the Right Ollie! (mestre 8-12 13:57) ---------- */
+.find-ollie-play { --H: calc(100vh - var(--inner-hero-h) - 120px); }
+.fo-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; height: var(--H); min-height: 330px; }
+.fo-sentence { margin: 0; max-width: min(90vw, 900px); text-align: center; font-weight: 900; color: #0b1460; background: #fff;
+  padding: .35em .9em; box-shadow: 0 0 0 3px #0b1460, 0 5px 0 3px #0b1460; font-size: clamp(1.05rem, 1.9vw, 1.55rem); }
+.fo-sentence.is-new { animation: al-drop .4s steps(4, end); }
+.fo-grid { --oc: min(calc((var(--H) - 84px) / 2 - 8px), 220px); display: grid; grid-template-columns: repeat(3, var(--oc)); gap: 10px clamp(18px, 4vw, 60px); }
+.fo-ollie { width: var(--oc); height: var(--oc); padding: 0; border: 0; background: none; cursor: pointer; animation: fo-bob 1.4s steps(2, end) infinite; animation-delay: var(--d); }
+.fo-ollie:focus-visible { outline: 4px solid #ffd23f; outline-offset: 2px; }
+.fo-ollie:hover .al-ollie__img { filter: drop-shadow(0 0 6px #ffd23f); }
+.fo-ollie.is-no { opacity: .35; animation: none; }
+.fo-ollie.is-out { opacity: .25; animation: none; transition: opacity .3s; }
+.fo-ollie.is-ok { animation: al-ring .35s steps(2, end) 3; }
+@keyframes fo-bob { 50% { translate: 0 -6px; } }
+@media (max-width: 1000px), (orientation: portrait) { .fo-grid { --oc: 150px; grid-template-columns: repeat(2, var(--oc)); } }
+@media (prefers-reduced-motion: reduce) { .fo-ollie, .fo-ollie.is-ok { animation: none; } }
 /* PIXEL ACADEMY — Listenings de físic de 4t · U1 (School Photo, Ambulance Run). Motor: js/views/listen-4t.js */
 .view--l4 .rg-banner { grid-template-columns: auto 1fr auto; }
 .l4-players { display: flex; gap: 8px; }
@@ -7921,16 +7963,17 @@ PA.maps = {
     numbered: true,
     accent: { color: "#9462DE", bright: "#C29BFF" },
     stages: [
-      { id: "stage-1", type: "theory", label: "What Time Does He…?", activity: "4t-u2-what-time-does" },
-      { id: "stage-2", type: "exercise", label: "-s or -es?", activity: "4t-u2-s-or-es" },
-      { id: "stage-3", type: "exercise", label: "Routine Sentence Builder", activity: "4t-u2-routine-builder" },   /* exercici, no joc (mestre 8-12) */
-      { id: "stage-4", type: "theory", label: "He Doesn't…", activity: "4t-u2-doesnt" },
-      { id: "stage-5", type: "exercise", label: "Does or Doesn't?", activity: "4t-u2-does-or-doesnt" },
-      { id: "stage-6", type: "game", label: "Crazy Alarm Clock!", activity: "4t-u2-crazy-alarm" },
-      { id: "stage-7", type: "theory", label: "Does He…? Yes, He Does!", activity: "4t-u2-does-he" },
-      { id: "stage-8", type: "exercise", label: "Ask the Question", activity: "4t-u2-ask-question" },
-      { id: "stage-9", type: "game", label: "Day Planner", activity: "4t-u2-day-planner" },
-      { id: "stage-10", type: "challenge", label: "Grammar Review", activity: "4t-u2-grammar-review", keepUnlocked: true }
+      { id: "stage-1", type: "theory", label: "What Time Does He…?", activity: "4t-u2-what-time-does", position: { x: 10, y: 90 } },
+      { id: "stage-2", type: "exercise", label: "-s or -es?", activity: "4t-u2-s-or-es", position: { x: 27, y: 90 } },
+      { id: "stage-3", type: "exercise", label: "Routine Sentence Builder", activity: "4t-u2-routine-builder", position: { x: 44, y: 90 } },   /* exercici, no joc (mestre 8-12) */
+      { id: "stage-ollies", type: "game", label: "Find the Right Ollie!", activity: "4t-u2-find-ollie", position: { x: 61, y: 90 } },   /* joc nou (mestre 8-12) */
+      { id: "stage-4", type: "theory", label: "He Doesn't…", activity: "4t-u2-doesnt", position: { x: 78, y: 90 } },
+      { id: "stage-5", type: "exercise", label: "Does or Doesn't?", activity: "4t-u2-does-or-doesnt", position: { x: 76, y: 57 } },
+      { id: "stage-6", type: "game", label: "Crazy Alarm Clock!", activity: "4t-u2-crazy-alarm", position: { x: 52, y: 57 } },
+      { id: "stage-7", type: "theory", label: "Does He…? Yes, He Does!", activity: "4t-u2-does-he", position: { x: 28, y: 57 } },
+      { id: "stage-8", type: "exercise", label: "Ask the Question", activity: "4t-u2-ask-question", position: { x: 14, y: 27 } },
+      { id: "stage-9", type: "game", label: "Day Planner", activity: "4t-u2-day-planner", position: { x: 38, y: 27 } },
+      { id: "stage-10", type: "challenge", label: "Grammar Review", activity: "4t-u2-grammar-review", keepUnlocked: true, position: { x: 62, y: 27 } }
     ]
   }),
   "pebble-bay-vocabulary": PA.mapItinerary("pebble-bay", {
@@ -14326,10 +14369,7 @@ PA.plannerGames = PA.plannerGames || {};
   }
   PA.alarmGames["4t-u2-crazy-alarm"] = {
     title: "Crazy Alarm Clock!", mascotInScene: true,
-    room: "assets/img/skills/curs-4/unit-2/alarm/mark-room", roomW: 1672, roomH: 941,
-    wall: { cx: 49.7, cy: 31.5, d: 27.4 },                       /* forat blanc del rellotge de paret, en % */
-    ollie: "assets/img/skills/curs-4/unit-2/alarm/ollie-alarm",
-    hole: { cx: 63.2, cy: 39.1, d: 40 },                         /* forat transparent del despertador de l'Ollie, en % */
+    /* v2 (mestre 8-12 13:57): un sol rellotge (el despertador de l'Ollie) i l'horari gran amb la fila preguntada en groc */
     days: {
       Mark: [row("mark-get-up", "get up", 7, 0), row("mark-eat-breakfast", "eat breakfast", 7, 15), row("mark-watch-tv", "watch TV", 5, 45), row("mark-go-to-bed", "go to bed", 9, 0)],
       Joanna: [row("joanna-get-up", "get up", 7, 15), row("joanna-eat-breakfast", "eat breakfast", 7, 45), row("joanna-eat-dinner", "eat dinner", 8, 0), row("joanna-go-to-bed", "go to bed", 9, 15)]
@@ -14343,6 +14383,28 @@ PA.plannerGames = PA.plannerGames || {};
       al("Joanna", "joanna-eat-breakfast", "eat breakfast", "eats breakfast", 7, 45, 7, 45, [7, 15]),
       al("Joanna", "joanna-eat-dinner", "eat dinner", "eats dinner", 7, 45, 8, 0, [8, 15]),
       al("Joanna", "joanna-go-to-bed", "go to bed", "goes to bed", 9, 15, 9, 15, [9, 45])
+    ],
+    stars: [{ maxMistakes: 1, stars: 3 }, { maxMistakes: 3, stars: 2 }, { maxMistakes: 999, stars: 1 }]
+  };
+
+  /* ---------- G3b · Find the Right Ollie! (joc nou, idea del mestre 8-12 13:57) — molts Ollies amb despertadors a hores
+     diferents; es llegeix la frase (afirmativa o amb doesn't) i es toca l'Ollie de l'hora bona. Les hores trampa: quarter past /
+     quarter to, l'hora del costat i les agulles intercanviades (6:00 ↔ 12:30). ---------- */
+  PA.ollieGames = PA.ollieGames || {};
+  function fo(text, t, others) { return { text: text, time: t, others: others }; }
+  PA.ollieGames["4t-u2-find-ollie"] = {
+    title: "Find the Right Ollie!", mascotInScene: true, perGame: 8,
+    rounds: [
+      fo("Mark gets up at seven o'clock.", [7, 0], [[7, 30], [6, 45], [8, 0], [7, 15], [5, 0]]),
+      fo("Joanna eats breakfast at quarter to eight.", [7, 45], [[7, 15], [8, 45], [6, 45], [8, 15], [7, 30]]),
+      fo("Mark doesn't go to bed at eight o'clock. He goes to bed at nine o'clock.", [9, 0], [[8, 0], [9, 30], [10, 0], [8, 45], [9, 15]]),
+      fo("Joanna watches TV at six o'clock.", [6, 0], [[12, 30], [6, 30], [5, 0], [7, 0], [6, 15]]),
+      fo("Mark comes home at half past four.", [4, 30], [[5, 30], [4, 0], [4, 15], [6, 30], [3, 30]]),
+      fo("Joanna doesn't eat dinner at seven o'clock. She eats dinner at eight o'clock.", [8, 0], [[7, 0], [8, 30], [9, 0], [7, 45], [8, 15]]),
+      fo("Mark plays football at quarter past five.", [5, 15], [[5, 45], [3, 15], [5, 30], [6, 15], [4, 15]]),
+      fo("Joanna brushes her teeth at half past eight.", [8, 30], [[8, 0], [9, 30], [7, 30], [8, 45], [8, 15]]),
+      fo("Mark doesn't watch TV at six o'clock. He watches TV at quarter to six.", [5, 45], [[6, 0], [6, 45], [5, 15], [5, 30], [6, 15]]),
+      fo("Joanna goes to bed at quarter past nine.", [9, 15], [[9, 45], [3, 45], [9, 0], [10, 15], [8, 15]])
     ],
     stars: [{ maxMistakes: 1, stars: 3 }, { maxMistakes: 3, stars: 2 }, { maxMistakes: 999, stars: 1 }]
   };
@@ -26593,6 +26655,8 @@ PA.alarmGames = PA.alarmGames || {};
 PA.plannerGames = PA.plannerGames || {};
 PA.getAlarmGame = function (id) { return PA.alarmGames[id] || null; };
 PA.getPlannerGame = function (id) { return PA.plannerGames[id] || null; };
+PA.ollieGames = PA.ollieGames || {};
+PA.getOllieGame = function (id) { return PA.ollieGames[id] || null; };
 
 PA.alarmViews = (function () {
   var h = PA.h;
@@ -26639,39 +26703,32 @@ PA.alarmViews = (function () {
     return list.find(function (q) { var b = q.el.getBoundingClientRect(); return x >= b.left && x <= b.right && y >= b.top && y <= b.bottom; });
   }
 
-  /* ======================= Crazy Alarm Clock! ======================= */
+  /* ======================= Crazy Alarm Clock! (v2, mestre 8-12 13:57) =======================
+     Un sol rellotge (el despertador de l'Ollie); l'horari, gran, a l'esquerra, amb la fila preguntada il·luminada.
+     La v1 (habitació amb rellotge de paret i carta) és a js/views/_historic/crazy-alarm-v1-habitacio-2026-12-08.js.txt */
+  function ollieAlarm(t, label) {
+    return h("div.al-ollie2", { role: "img", "aria-label": label || "" }, [
+      h("div.al-ollie__clock", { style: { left: "43.2%", top: "19.1%", width: "40%" } }, PA.pixelClock(t[0], t[1], { label: "" })),
+      h("img.al-ollie__img", { src: PA.asset("assets/img/skills/curs-4/unit-2/alarm/ollie-alarm-800.webp"), alt: "", draggable: "false" })]);
+  }
   function crazyAlarm(course, unit, section, stageId) {
     var dayTitle = h("h2.al-day__title");
     var dayList = h("div.al-day__list");
-    var day = h("aside.al-day", { "aria-label": "The real timetable" }, [dayTitle, dayList]);
-    var scene = h("div.al-scene", { role: "img" });
+    var day = h("section.al-day.al-day--big", { "aria-label": "The real timetable" }, [dayTitle, dayList]);
+    var stage = h("div.al-stage");
     var q = h("p.al-q", { "aria-live": "polite" });
     var answers = h("div.al-answers", { role: "group", "aria-label": "Answers" });
     var nextBtn = h("button.px-btn.guide-btn.al-next", { type: "button", hidden: true }, "Next alarm");
-    var qbar = h("div.al-qbar", null, [q, answers, nextBtn]);
-    var box = h("div.al-box", null, [day, h("div.al-main", null, [h("div.al-frame", null, [scene]), qbar])]);
+    var side = h("div.al-side", null, [stage, q, answers, nextBtn]);
+    var box = h("div.al-box.al-box--v2", null, [day, side]);
     var f = frame(course, unit, section, stageId, PA.getAlarmGame, "crazy-alarm", [box]);
-    var game = f.game, S;
-    var asp = game.roomH / game.roomW;
-    scene.style.setProperty("aspect-ratio", game.roomW + " / " + game.roomH);
+    var game = f.game, S, ollie = null;
 
-    var bg = h("img.al-bg", { src: PA.asset(game.room + "-1672.webp"), alt: "", draggable: "false" });
-    var wall = h("div.al-wall", { style: { left: (game.wall.cx - game.wall.d / 2) + "%", width: game.wall.d + "%",
-      top: (game.wall.cy - game.wall.d / 2 / asp) + "%" } });
-    /* l'Ollie salta al llit: alçada 64 % de l'habitació, peus a baix de tot */
-    var OH = 64, OW = OH * asp, OX = 3, OY = 98 - OH;
-    var ollieClock = h("div.al-ollie__clock", { style: { left: (game.hole.cx - game.hole.d / 2) + "%", top: (game.hole.cy - game.hole.d / 2) + "%", width: game.hole.d + "%" } });
-    var ollie = h("div.al-ollie", { style: { left: OX + "%", top: OY + "%", width: OW + "%" } }, [
-      ollieClock, h("img.al-ollie__img", { src: PA.asset(game.ollie + "-800.webp"), alt: "", draggable: "false" })]);
-    var cardImg = h("img.al-card__img", { alt: "" });
-    var card = h("div.al-card", null, [cardImg]);
-    scene.appendChild(bg); scene.appendChild(wall); scene.appendChild(card); scene.appendChild(ollie);
-
-    function setClocks(t) {
-      wall.textContent = ""; ollieClock.textContent = "";
-      wall.appendChild(PA.pixelClock(t[0], t[1], { label: "The wall clock: " + PA.timeWords(t[0], t[1]) }));
-      ollieClock.appendChild(PA.pixelClock(t[0], t[1], { label: "Ollie's alarm clock: " + PA.timeWords(t[0], t[1]) }));
+    function setClock(t) {
+      var el = ollieAlarm(t, "Ollie's alarm clock: " + PA.timeWords(t[0], t[1]));
+      stage.textContent = ""; stage.appendChild(el); ollie = el;
     }
+    function rows() { return dayList.querySelectorAll(".px-timetable__row"); }
     function showDay(who) {
       if (S.day === who) return;
       S.day = who;
@@ -26682,77 +26739,117 @@ PA.alarmViews = (function () {
     function pron(r) { return r.who === "Joanna" ? "she" : "he"; }
     function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
-    function newGame() {
-      S = { order: shuffle(game.rounds), i: 0, mistakes: 0, day: null };
-      f.reset(); turn();
-    }
+    function newGame() { S = { order: shuffle(game.rounds), i: 0, mistakes: 0, day: null }; f.reset(); turn(); }
     function turn() {
       var r = S.cur = S.order[S.i];
-      S.step = 1; S.missed = false;
       f.count.textContent = (S.i + 1) + "/" + S.order.length;
       showDay(r.who);
-      setClocks(r.alarm);
-      cardImg.src = PA.cardSrc(r.img, 400);
-      card.setAttribute("aria-label", r.routine);
-      scene.setAttribute("aria-label", "Ollie's alarm rings at " + PA.timeWords(r.alarm[0], r.alarm[1]) + ". The picture: " + r.routine + ".");
-      pop(ollie, "is-ringing"); pop(wall, "is-ringing"); pop(card, "is-new");
-      f.say.textContent = "Ring ring! Ollie changed the clocks. Look at " + r.who + "'s day. Is the alarm right?";
+      Array.prototype.forEach.call(rows(), function (li) {
+        li.classList.toggle("is-asked", li.getAttribute("data-subject") === r.routine);
+        li.classList.remove("is-fixed");
+      });
+      setClock(r.alarm); pop(ollie, "is-ringing");
+      f.say.textContent = "Ring ring! Ollie's alarm is crazy. Look at " + r.who + "'s day. Is the alarm right?";
       q.textContent = "Does " + r.who + " " + r.routine + " at " + PA.timeWords(r.alarm[0], r.alarm[1]) + "?";
-      buttons(["Yes, he does.", "No, he doesn't.", "Yes, she does.", "No, she doesn't."], step1, ".al-answers--yn");
+      buttons(["Yes, he does.", "No, he doesn't.", "Yes, she does.", "No, she doesn't."], step1, "al-answers--yn");
       nextBtn.hidden = true;
     }
     function buttons(list, onPick, mod) {
-      answers.textContent = ""; answers.className = "al-answers" + (mod ? " " + mod.slice(1) : "");
+      answers.textContent = ""; answers.className = "al-answers " + mod;
       list.forEach(function (t) {
-        var b = h("button.px-btn.al-ans" + (/n't/.test(t) ? ".is-neg" : ""), { type: "button" }, t);
+        var b = h("button.px-btn.al-ans", { type: "button" }, t);
         b.addEventListener("click", function () { onPick(t, b); });
         answers.appendChild(b);
       });
     }
     function lock() { Array.prototype.forEach.call(answers.children, function (b) { b.disabled = true; }); }
+    function asked() { return Array.prototype.find.call(rows(), function (li) { return li.classList.contains("is-asked"); }); }
     function step1(t, b) {
       var r = S.cur, ok = r.alarm[0] === r.real[0] && r.alarm[1] === r.real[1];
       var want = (ok ? "Yes, " : "No, ") + pron(r) + (ok ? " does." : " doesn't.");
       if (t !== want) {
-        S.mistakes++; S.missed = true; shake(b); b.disabled = true; b.classList.add("is-no");
-        var yesno = /^Yes/.test(t) === ok;
-        f.say.textContent = yesno ? "Look: " + r.who + " is a " + (pron(r) === "he" ? "boy → he" : "girl → she") + "." : "Look at the clock in " + r.who + "'s day again.";
+        S.mistakes++; shake(b); b.disabled = true; b.classList.add("is-no");
+        f.say.textContent = /^Yes/.test(t) === ok ? r.who + " is a " + (pron(r) === "he" ? "boy → he" : "girl → she") + "."
+          : "Compare the two clocks: the yellow line and Ollie's alarm.";
         return;
       }
       b.classList.add("is-ok"); lock();
       if (ok) { ring(cap(pron(r)) + " " + r.verb3 + " at " + PA.timeWords(r.real[0], r.real[1]) + ". Good alarm, Ollie!"); return; }
-      /* No: s'arregla l'hora */
-      S.step = 2;
-      f.say.textContent = "Crazy Ollie! Fix the clocks!";
+      f.say.textContent = "Crazy Ollie! Fix the alarm!";
       q.textContent = "What time does " + pron(r) + " " + r.routine + "?";
       var times = shuffle([r.real, r.alarm, r.other]);
       setTimeout(function () {
-        buttons(times.map(function (t) { return cap(pron(r)) + " " + r.verb3 + " at " + PA.timeWords(t[0], t[1]) + "."; }), step2, ".al-answers--fix");
+        buttons(times.map(function (t) { return cap(pron(r)) + " " + r.verb3 + " at " + PA.timeWords(t[0], t[1]) + "."; }), step2, "al-answers--fix");
         answers.firstChild.focus({ preventScroll: true });
       }, 450);
     }
     function step2(t, b) {
       var r = S.cur, want = cap(pron(r)) + " " + r.verb3 + " at " + PA.timeWords(r.real[0], r.real[1]) + ".";
-      if (t !== want) { S.mistakes++; shake(b); b.disabled = true; b.classList.add("is-no"); f.say.textContent = "Look at the clocks in " + r.who + "'s day."; return; }
+      if (t !== want) { S.mistakes++; shake(b); b.disabled = true; b.classList.add("is-no"); f.say.textContent = "Look at the yellow line in " + r.who + "'s day."; return; }
       b.classList.add("is-ok"); lock();
-      setClocks(r.real); pop(wall, "is-fixed"); pop(ollieClock, "is-fixed");
+      setClock(r.real); pop(ollie.querySelector(".al-ollie__clock"), "is-fixed");
       ring(want + " Now the alarm is right!");
     }
     function ring(text) {
-      pop(ollie, "is-ringing"); pop(wall, "is-ringing");
+      pop(ollie, "is-ringing");
+      var li = asked(); if (li) li.classList.add("is-fixed");
       f.say.textContent = "Ring ring! " + text;
-      var last = S.i >= S.order.length - 1;
-      nextBtn.textContent = last ? "See results" : "Next alarm";
+      nextBtn.textContent = S.i >= S.order.length - 1 ? "See results" : "Next alarm";
       nextBtn.hidden = false; nextBtn.focus({ preventScroll: true });
     }
     nextBtn.addEventListener("click", function () {
       if (S.i >= S.order.length - 1) {
-        f.finish(S.mistakes, S.mistakes === 0 ? "Perfect! Mark is never late now!" : "All the alarms are fixed!",
+        f.finish(S.mistakes, S.mistakes === 0 ? "Perfect! Mark and Joanna are never late now!" : "All the alarms are fixed!",
           "Remember: Does he…? → Yes, he does. / No, he doesn't.");
         return;
       }
       S.i++; turn();
     });
+    f.again.addEventListener("click", newGame);
+    newGame();
+    return f.root;
+  }
+
+  /* ======================= Find the Right Ollie! (mestre 8-12 13:57) =======================
+     Molts Ollies, cadascun amb el seu despertador a una hora diferent; es llegeix la frase i es toca l'Ollie de l'hora bona. */
+  function findOllie(course, unit, section, stageId) {
+    var sentence = h("p.fo-sentence", { "aria-live": "polite" });
+    var grid = h("div.fo-grid", { role: "group", "aria-label": "Ollies with alarm clocks" });
+    var box = h("div.fo-box", null, [sentence, grid]);
+    var f = frame(course, unit, section, stageId, PA.getOllieGame, "find-ollie", [box]);
+    var game = f.game, S;
+    function key(t) { return t[0] * 60 + t[1]; }
+    function newGame() { S = { order: shuffle(game.rounds).slice(0, game.perGame || 8), i: 0, mistakes: 0 }; f.reset(); turn(); }
+    function turn() {
+      var r = S.cur = S.order[S.i]; S.busy = false;
+      f.count.textContent = (S.i + 1) + "/" + S.order.length;
+      sentence.textContent = r.text; pop(sentence, "is-new");
+      f.say.textContent = "Read. Which Ollie has got the right time? Tap him!";
+      grid.textContent = "";
+      shuffle([r.time].concat(r.others)).forEach(function (t, k) {
+        var b = h("button.fo-ollie", { type: "button", "aria-label": "Ollie: " + PA.timeWords(t[0], t[1]), style: { "--d": (k * 0.37 % 1.4).toFixed(2) + "s" } },
+          ollieAlarm(t, ""));
+        b.addEventListener("click", function () { pick(b, t); });
+        grid.appendChild(b);
+      });
+    }
+    function pick(b, t) {
+      if (S.busy || b.disabled) return;
+      var r = S.cur;
+      if (key(t) !== key(r.time)) {
+        S.mistakes++; shake(b); b.disabled = true; b.classList.add("is-no");
+        f.say.textContent = "No! That Ollie says " + PA.timeWords(t[0], t[1]) + ". Read again!"; return;
+      }
+      S.busy = true; b.classList.add("is-ok"); pop(b, "is-ringing");
+      Array.prototype.forEach.call(grid.children, function (o) { if (o !== b) o.classList.add("is-out"); });
+      f.say.textContent = "Ring ring! " + PA.timeWords(t[0], t[1]).replace(/^./, function (c) { return c.toUpperCase(); }) + ". Well done!";
+      setTimeout(function () {
+        S.i++;
+        if (S.i < S.order.length) { turn(); return; }
+        f.finish(S.mistakes, S.mistakes === 0 ? "Perfect! You found all the Ollies!" : "You found all the Ollies!",
+          "Read the whole sentence: doesn't means no!");
+      }, 1100);
+    }
     f.again.addEventListener("click", newGame);
     newGame();
     return f.root;
@@ -26856,9 +26953,10 @@ PA.alarmViews = (function () {
     return f.root;
   }
 
-  return { crazyAlarm: crazyAlarm, dayPlanner: dayPlanner };
+  return { crazyAlarm: crazyAlarm, dayPlanner: dayPlanner, findOllie: findOllie };
 })();
 PA.views.crazyAlarm = { build: PA.alarmViews.crazyAlarm };
+PA.views.findOllie = { build: PA.alarmViews.findOllie };
 PA.views.dayPlanner = { build: PA.alarmViews.dayPlanner,
   buildItem: function (course, unit, section, item, set) { return PA.alarmViews.dayPlanner(course, unit, section, null, item, set); } };
 
@@ -28697,6 +28795,8 @@ PA.views.unit = (function () {
           ? PA.views.kiteCatcher.build(course, unit, section, guideStage.id)     /* Kite Catcher (U4) */
           : PA.getAlarmGame && PA.getAlarmGame(guideStage.activity)
           ? PA.views.crazyAlarm.build(course, unit, section, guideStage.id)               /* Crazy Alarm Clock! (4t U2, 8-12) */
+          : PA.getOllieGame && PA.getOllieGame(guideStage.activity)
+          ? PA.views.findOllie.build(course, unit, section, guideStage.id)                /* Find the Right Ollie! (4t U2, 8-12) */
           : PA.getPlannerGame && PA.getPlannerGame(guideStage.activity)
           ? PA.views.dayPlanner.build(course, unit, section, guideStage.id)               /* Day Planner (4t U2, 8-12) */
           : PA.getGuessWhoGame && PA.getGuessWhoGame(guideStage.activity)
