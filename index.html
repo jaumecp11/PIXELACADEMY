@@ -7962,18 +7962,18 @@ PA.maps = {
   "wake-up-grammar": PA.mapItinerary("wake-up", {
     numbered: true,
     accent: { color: "#9462DE", bright: "#C29BFF" },
-    stages: [
-      { id: "stage-1", type: "theory", label: "What Time Does He…?", activity: "4t-u2-what-time-does", position: { x: 10, y: 90 } },
-      { id: "stage-2", type: "exercise", label: "-s or -es?", activity: "4t-u2-s-or-es", position: { x: 27, y: 90 } },
-      { id: "stage-3", type: "exercise", label: "Routine Sentence Builder", activity: "4t-u2-routine-builder", position: { x: 44, y: 90 } },   /* exercici, no joc (mestre 8-12) */
-      { id: "stage-ollies", type: "game", label: "Find the Right Ollie!", activity: "4t-u2-find-ollie", position: { x: 61, y: 90 } },   /* joc nou (mestre 8-12) */
-      { id: "stage-4", type: "theory", label: "He Doesn't…", activity: "4t-u2-doesnt", position: { x: 78, y: 90 } },
-      { id: "stage-5", type: "exercise", label: "Does or Doesn't?", activity: "4t-u2-does-or-doesnt", position: { x: 76, y: 57 } },
-      { id: "stage-6", type: "game", label: "Crazy Alarm Clock!", activity: "4t-u2-crazy-alarm", position: { x: 52, y: 57 } },
-      { id: "stage-7", type: "theory", label: "Does He…? Yes, He Does!", activity: "4t-u2-does-he", position: { x: 28, y: 57 } },
-      { id: "stage-8", type: "exercise", label: "Ask the Question", activity: "4t-u2-ask-question", position: { x: 14, y: 27 } },
-      { id: "stage-9", type: "game", label: "Day Planner", activity: "4t-u2-day-planner", position: { x: 38, y: 27 } },
-      { id: "stage-10", type: "challenge", label: "Grammar Review", activity: "4t-u2-grammar-review", keepUnlocked: true, position: { x: 62, y: 27 } }
+    stages: [   /* posicions: tools/repartir_caselles.py (11 a la mateixa distància pel centre del camí, 13-12) */
+      { id: "stage-1", type: "theory", label: "What Time Does He…?", activity: "4t-u2-what-time-does", position: { x: 10.1, y: 89.2 } },
+      { id: "stage-2", type: "exercise", label: "-s or -es?", activity: "4t-u2-s-or-es", position: { x: 37.1, y: 89.2 } },
+      { id: "stage-3", type: "exercise", label: "Routine Sentence Builder", activity: "4t-u2-routine-builder", position: { x: 64.2, y: 89.2 } },   /* exercici, no joc (mestre 8-12) */
+      { id: "stage-4", type: "theory", label: "He Doesn't…", activity: "4t-u2-doesnt", position: { x: 90.7, y: 86.7 } },
+      { id: "stage-ollies", type: "game", label: "Find the Right Ollie!", activity: "4t-u2-find-ollie", position: { x: 89.2, y: 57.6 } },   /* joc nou (mestre 8-12); darrere de la teoria del doesn't (reunió 13-12) */
+      { id: "stage-5", type: "exercise", label: "Does or Doesn't?", activity: "4t-u2-does-or-doesnt", position: { x: 62.2, y: 56.8 } },
+      { id: "stage-6", type: "game", label: "Crazy Alarm Clock!", activity: "4t-u2-crazy-alarm", position: { x: 35.0, y: 56.8 } },
+      { id: "stage-7", type: "theory", label: "Does He…? Yes, He Does!", activity: "4t-u2-does-he", position: { x: 8.5, y: 54.3 } },
+      { id: "stage-8", type: "exercise", label: "Ask the Question", activity: "4t-u2-ask-question", position: { x: 12.3, y: 27.6 } },
+      { id: "stage-9", type: "game", label: "Day Planner", activity: "4t-u2-day-planner", position: { x: 38.8, y: 27.3 } },
+      { id: "stage-10", type: "challenge", label: "Grammar Review", activity: "4t-u2-grammar-review", keepUnlocked: true, position: { x: 66.0, y: 27.3 } }
     ]
   }),
   "pebble-bay-vocabulary": PA.mapItinerary("pebble-bay", {
@@ -14551,11 +14551,11 @@ PA.activitySets["4t/unit-2/reading"] = { screen: "reading", items: [
     instruction: "Read Joanna's diary. True or false?",
     textTitle: "Joanna's Diary · Monday",
     text: ["I get up at quarter past seven.",
-           "I eat breakfast with Mark at quarter to eight.",
+           "I eat breakfast at quarter to eight. Mark eats breakfast before me.",
            "We go to school at quarter to nine.",
            "I come home at half past four.",
            "I {don't play} football. I watch TV at six o'clock.",
-           "I eat dinner with my family at eight o'clock.",
+           "I eat dinner at eight o'clock.",
            "I brush my teeth at half past eight.",
            "I go to bed at quarter past nine. Good night!"],
     stars: [4, 6, 7],
@@ -14567,7 +14567,7 @@ PA.activitySets["4t/unit-2/reading"] = { screen: "reading", items: [
       tf("Joanna eats dinner at this time.", false, 5, "joanna-eat-dinner", [7, 0]),
       tf("Joanna brushes her teeth at half past eight.", true, 6, "joanna-brush-teeth"),
       tf("Joanna goes to bed at this time.", false, 7, "joanna-go-to-bed", [9, 45]),
-      tf("Joanna eats breakfast with Mark.", true, 1, "joanna-eat-breakfast")
+      tf("Joanna eats breakfast with Mark.", false, 1, "joanna-eat-breakfast")   /* 13-12: en Mark esmorza a les 7:15 */
     ]
   };
 
@@ -15501,7 +15501,7 @@ window.PA = window.PA || {};
      quadre de resultats porta el seu Pix, css/pix.css). */
   /* escenes on en Pix ja hi és dibuixat (U2: arribada, a peu, la corda de la campana · U3: dinar, Tuna Thief ·
      U5: parc del Green Team Day, còmic Pix and the Hose i la carta d'en Pix amb la mànega, reunió U5 29-11) */
-  var SCENES_WITH_MASCOT = /skills\/curs-3\/unit-[23]\/(arrivals|getting-walk|bell-\d|lunch|tuna-\d)-\d+\.webp|skills\/curs-3\/unit-5\/(gt-park|cb-\d)-\d+\.webp|skills\/curs-3\/unit-6\/(town-scene|tv-town|cb-\d|mc-\d)-\d+\.webp|field-guides\/showtime\/pix-[a-z-]+-\d+\.webp|[\/-]ollie-[a-z0-9-]*\d+\.webp/;
+  var SCENES_WITH_MASCOT = /skills\/curs-3\/unit-[23]\/(arrivals|getting-walk|bell-\d|lunch|tuna-\d)-\d+\.webp|skills\/curs-3\/unit-5\/(gt-park|cb-\d)-\d+\.webp|skills\/curs-3\/unit-6\/(town-scene|tv-town|cb-\d|mc-\d)-\d+\.webp|field-guides\/showtime\/pix-[a-z-]+-\d+\.webp|skills\/curs-4\/unit-2\/reading\/wake-up-mark-\d-\d+\.webp|[\/-]ollie-[a-z0-9-]*\d+\.webp/;   /* 13-12: vinyetes de R1 de 4t U2 (l'Ollie hi surt) */
   var SAY = { explica: "Let's learn!", pensa: "Think!", celebra: "Amazing!", anima: "Well done!", retry: "Try again!" };
   var side = null, sideImg = null, sideSay = null, raf = 0, routeKey = null, blocked = false, shown = false;
   function ensureSide() {
