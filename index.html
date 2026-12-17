@@ -5585,6 +5585,11 @@ body.wb-dragging, body.wb-dragging * { cursor: grabbing !important; }
   .wb-th, .wb-th__ollie, .wb-th__head, .wb-th__cell, .wb-th__lab, .wb-th__note { transition: none; }
   .wb-look.is-hint { animation: none; }
 }
+/* 17-12 (vespre): amb les 57 caselles noves, algunes parelles i classificacions anaven just a 1190×711 → menys aire vertical */
+.wb-style-A .wb-main { gap: clamp(10px, 2vh, 20px); }
+.wb-style-A .wb-card { padding-top: calc(var(--px) * 4); padding-bottom: calc(var(--px) * 4); }
+.wb-th__cell { padding-top: 6px; padding-bottom: 6px; }
+.wb-th__grid { row-gap: clamp(5px, 0.9vh, 8px); }
 /* ============================================================
    What are they like? — Grammar 1 (They are / They aren't + adjectiu).
    Targeta amb la il·lustració sencera (transparència original), l'etiqueta
@@ -8427,16 +8432,21 @@ PA.maps = {
     numbered: true,
     accent: { color: "#9462DE", bright: "#C29BFF" },
     stages: [
-      { id: "stage-1", type: "theory",    label: "What time is it?",    activity: "u2-what-time", position: { x: 24.6, y: 91 } },
-      { id: "stage-2", type: "exercise",  label: "Clock Match",         activity: "u2-clock-match", position: { x: 28.4, y: 73.3 } },
-      { id: "stage-3", type: "game",      label: "Set the Clock!",      activity: "u2-set-clock", position: { x: 14.8, y: 59.1 } },
-      { id: "stage-4", type: "theory",    label: "My Timetable",        activity: "u2-my-timetable", position: { x: 36.1, y: 59.3 } },
-      { id: "stage-5", type: "exercise",  label: "Timetable Detective", activity: "u2-timetable-detective", position: { x: 58.8, y: 58.2 } },
-      { id: "stage-6", type: "theory",    label: "Ruby and Oscar",      activity: "u2-ruby-oscar", position: { x: 44.6, y: 41.5 } },
+      /* posicions: 6 al tram de baix i 7 al de dalt del pont (el pont talla el camí) · 17-12 (mestre): 5 caselles noves de Word Blocks abans del repàs; el repàs és Word Blocks barrejats de la unitat (antic a _historic/maps-abans-wb-17-12) */
+      { id: "stage-1", type: "theory",    label: "What time is it?",    activity: "u2-what-time", position: { x: 24.6, y: 91.2 } },
+      { id: "stage-2", type: "exercise",  label: "Clock Match",         activity: "u2-clock-match", position: { x: 34.0, y: 80.1 } },
+      { id: "stage-3", type: "game",      label: "Set the Clock!",      activity: "u2-set-clock", position: { x: 22.3, y: 71.8 } },
+      { id: "stage-4", type: "theory",    label: "My Timetable",        activity: "u2-my-timetable", position: { x: 14.4, y: 60.1 } },
+      { id: "stage-5", type: "exercise",  label: "Timetable Detective", activity: "u2-timetable-detective", position: { x: 27.0, y: 55.8 } },
+      { id: "stage-6", type: "theory",    label: "Ruby and Oscar",      activity: "u2-ruby-oscar", position: { x: 40.6, y: 61.8 } },   /* 24-11-2026: pràctica de he walks / he doesn't walk abans del Review (qui ja tenia el Review obert el conserva) */
       /* 24-11-2026: pràctica de he walks / he doesn't walk abans del Review (qui ja tenia el Review obert el conserva) */
-      /* l'escena «school» té 7 punts: la casella nova va al tram de dalt, entre la 6 i el Review */
-      { id: "stage-6b", type: "exercise", label: "Tick or Cross?",      activity: "u2-tick-cross", position: { x: 59.4, y: 29.3 } },
-      { id: "stage-7", type: "challenge", label: "Grammar Review",      activity: "u2-grammar-review", keepUnlocked: true, position: { x: 82.5, y: 30.4 } }
+      { id: "stage-6b", type: "exercise", label: "Tick or Cross?",      activity: "u2-tick-cross", position: { x: 59.7, y: 55.0 } },
+      { id: "stage-wb-order", type: "exercise", label: "Word Order", activity: "u2-wb-order", position: { x: 53.4, y: 45.0 } },
+      { id: "stage-wb-gap", type: "exercise", label: "Fill the Gap", activity: "u2-wb-gap", position: { x: 43.5, y: 39.6 } },
+      { id: "stage-wb-sort", type: "exercise", label: "Sort It Out!", activity: "u2-wb-sort", position: { x: 49.3, y: 29.9 } },
+      { id: "stage-wb-fix", type: "exercise", label: "Fix the Sentence", activity: "u2-wb-fix", position: { x: 60.4, y: 29.5 } },
+      { id: "stage-wb-match", type: "game", label: "Find the Answer", activity: "u2-wb-match", position: { x: 71.4, y: 32.0 } },
+      { id: "stage-7", type: "challenge", label: "Grammar Review",      activity: "u2-wb-review", keepUnlocked: true, position: { x: 82.5, y: 30.4 } }
     ]
   }),
 
@@ -8461,12 +8471,19 @@ PA.maps = {
     numbered: true,
     accent: { color: "#9462DE", bright: "#C29BFF" },
     stages: [
-      { id: "stage-1", type: "theory",    label: "What is on your pizza?", activity: "u3-on-your-pizza", position: { x: 9, y: 87.5 } },
-      { id: "stage-2", type: "exercise",  label: "Some or Any?",          activity: "u3-some-any", position: { x: 8.0, y: 69.9 } },
-      { id: "stage-3", type: "game",      label: "Pizza Order",           activity: "u3-pizza-order", position: { x: 25.3, y: 62.4 } },
-      { id: "stage-4", type: "theory",    label: "Would you like…?",      activity: "u3-would-you-like", position: { x: 40.4, y: 51.5 } },
-      { id: "stage-5", type: "theory",    label: "Does she like…?",       activity: "u3-does-she-like", position: { x: 39.6, y: 32.3 } },
-      { id: "stage-6", type: "exercise",  label: "Ask Ruby and Oscar",    activity: "u3-ask-ruby-oscar", position: { x: 59.2, y: 31.5 } },
+      /* 17-12 (mestre): 5 caselles noves de Word Blocks abans del repàs; el repàs és Word Blocks barrejats de la unitat (antic a _historic/maps-abans-wb-17-12) */
+      { id: "stage-1", type: "theory",    label: "What is on your pizza?", activity: "u3-on-your-pizza", position: { x: 9.8, y: 88.7 } },
+      { id: "stage-2", type: "exercise",  label: "Some or Any?",          activity: "u3-some-any", position: { x: 9.6, y: 76.9 } },
+      { id: "stage-3", type: "game",      label: "Pizza Order",           activity: "u3-pizza-order", position: { x: 10.8, y: 65.2 } },
+      { id: "stage-4", type: "theory",    label: "Would you like…?",      activity: "u3-would-you-like", position: { x: 19.1, y: 61.5 } },
+      { id: "stage-5", type: "theory",    label: "Does she like…?",       activity: "u3-does-she-like", position: { x: 28.4, y: 62.8 } },
+      { id: "stage-6", type: "exercise",  label: "Ask Ruby and Oscar",    activity: "u3-ask-ruby-oscar", position: { x: 37.2, y: 59.3 } },
+      { id: "stage-wb-order", type: "exercise", label: "Word Order", activity: "u3-wb-order", position: { x: 40.2, y: 48.8 } },
+      { id: "stage-wb-gap", type: "exercise", label: "Fill the Gap", activity: "u3-wb-gap", position: { x: 34.5, y: 39.0 } },
+      { id: "stage-wb-sort", type: "exercise", label: "Sort It Out!", activity: "u3-wb-sort", position: { x: 41.6, y: 32.2 } },
+      { id: "stage-wb-fix", type: "exercise", label: "Fix the Sentence", activity: "u3-wb-fix", position: { x: 51.0, y: 29.7 } },
+      { id: "stage-wb-match", type: "game", label: "Find the Answer", activity: "u3-wb-match", position: { x: 59.7, y: 31.6 } },
+      { id: "stage-review", type: "challenge", label: "Grammar Review", activity: "u3-wb-review", keepUnlocked: true, position: { x: 69.0, y: 33.8 } },
       { id: "stage-7", type: "challenge", label: "Pizza Builder!",        activity: "u3-pizza-builder",   keepUnlocked: true, position: { x: 77.0, y: 27.4 } }
     ]
   }),
@@ -8491,13 +8508,19 @@ PA.maps = {
     numbered: true,
     accent: { color: "#9462DE", bright: "#C29BFF" },
     stages: [
-      { id: "stage-1", type: "theory",    label: "Do you…?",          activity: "u4-do-you", position: { x: 10.5, y: 91 } },
-      { id: "stage-2", type: "exercise",  label: "Yes, I do!",        activity: "u4-yes-i-do", position: { x: 9.4, y: 69.6 } },
-      { id: "stage-3", type: "game",      label: "What do you do?",   activity: "u4-what-do-you-do", position: { x: 29.0, y: 62.8 } },
-      { id: "stage-4", type: "theory",    label: "Can he? Can she?",  activity: "u4-can-he-she", position: { x: 51.2, y: 59.7 } },
-      { id: "stage-5", type: "exercise",  label: "Can or Can't?",     activity: "u4-can-or-cant", position: { x: 47.3, y: 42.4 } },
-      { id: "stage-6", type: "game",      label: "Talent Show",       activity: "u4-talent-show", position: { x: 61.8, y: 30.3 } },
-      { id: "stage-7", type: "challenge", label: "Grammar Review",    activity: "u4-grammar-review", keepUnlocked: true, position: { x: 83.3, y: 27.4 } }
+      /* 17-12 (mestre): 5 caselles noves de Word Blocks abans del repàs; el repàs és Word Blocks barrejats de la unitat (antic a _historic/maps-abans-wb-17-12) */
+      { id: "stage-1", type: "theory",    label: "Do you…?",          activity: "u4-do-you", position: { x: 10.7, y: 90.8 } },
+      { id: "stage-2", type: "exercise",  label: "Yes, I do!",        activity: "u4-yes-i-do", position: { x: 7.4, y: 77.2 } },
+      { id: "stage-3", type: "game",      label: "What do you do?",   activity: "u4-what-do-you-do", position: { x: 14.3, y: 66.5 } },
+      { id: "stage-4", type: "theory",    label: "Can he? Can she?",  activity: "u4-can-he-she", position: { x: 24.5, y: 62.8 } },
+      { id: "stage-5", type: "exercise",  label: "Can or Can't?",     activity: "u4-can-or-cant", position: { x: 35.4, y: 63.6 } },
+      { id: "stage-6", type: "game",      label: "Talent Show",       activity: "u4-talent-show", position: { x: 46.0, y: 60.3 } },
+      { id: "stage-wb-order", type: "exercise", label: "Word Order", activity: "u4-wb-order", position: { x: 54.9, y: 54.1 } },
+      { id: "stage-wb-gap", type: "exercise", label: "Fill the Gap", activity: "u4-wb-gap", position: { x: 49.7, y: 44.0 } },
+      { id: "stage-wb-sort", type: "exercise", label: "Sort It Out!", activity: "u4-wb-sort", position: { x: 51.0, y: 32.9 } },
+      { id: "stage-wb-fix", type: "exercise", label: "Fix the Sentence", activity: "u4-wb-fix", position: { x: 61.9, y: 29.0 } },
+      { id: "stage-wb-match", type: "game", label: "Find the Answer", activity: "u4-wb-match", position: { x: 72.5, y: 28.5 } },
+      { id: "stage-7", type: "challenge", label: "Grammar Review",    activity: "u4-wb-review", keepUnlocked: true, position: { x: 82.7, y: 27.4 } }
     ]
   }),
 
@@ -8523,13 +8546,19 @@ PA.maps = {
     numbered: true,
     accent: { color: "#9462DE", bright: "#C29BFF" },
     stages: [
-      { id: "stage-1", type: "theory",    label: "Has he got…?",         activity: "u5-has-he-got", position: { x: 19.6, y: 90.0 } },
-      { id: "stage-2", type: "exercise",  label: "Yes, he has!",         activity: "u5-yes-he-has", position: { x: 54.8, y: 87.7 } },
-      { id: "stage-3", type: "game",      label: "Who Is It? Backstage", activity: "u5-who-is-it", position: { x: 88.6, y: 74.9 } },
-      { id: "stage-4", type: "theory",    label: "What is he doing?",    activity: "u5-what-is-he-doing", position: { x: 58.7, y: 66.1 } },
-      { id: "stage-5", type: "exercise",  label: "He is or He isn't?",   activity: "u5-he-is-or-isnt", position: { x: 24.8, y: 54.2 } },
-      { id: "stage-6", type: "game",      label: "Green Team Day",       activity: "u5-green-team-day", position: { x: 40.4, y: 39.5 } },
-      { id: "stage-7", type: "challenge", label: "Grammar Review",       activity: "u5-grammar-review", keepUnlocked: true, position: { x: 78.1, y: 35.0 } }
+      /* 17-12 (mestre): 5 caselles noves de Word Blocks abans del repàs; el repàs és Word Blocks barrejats de la unitat (antic a _historic/maps-abans-wb-17-12) */
+      { id: "stage-1", type: "theory",    label: "Has he got…?",         activity: "u5-has-he-got", position: { x: 19.6, y: 90.2 } },
+      { id: "stage-2", type: "exercise",  label: "Yes, he has!",         activity: "u5-yes-he-has", position: { x: 40.2, y: 88.8 } },
+      { id: "stage-3", type: "game",      label: "Who Is It? Backstage", activity: "u5-who-is-it", position: { x: 59.3, y: 87.1 } },
+      { id: "stage-4", type: "theory",    label: "What is he doing?",    activity: "u5-what-is-he-doing", position: { x: 79.4, y: 83.3 } },
+      { id: "stage-5", type: "exercise",  label: "He is or He isn't?",   activity: "u5-he-is-or-isnt", position: { x: 87.1, y: 68.0 } },
+      { id: "stage-6", type: "game",      label: "Green Team Day",       activity: "u5-green-team-day", position: { x: 66.8, y: 67.3 } },
+      { id: "stage-wb-order", type: "exercise", label: "Word Order", activity: "u5-wb-order", position: { x: 49.1, y: 59.2 } },
+      { id: "stage-wb-gap", type: "exercise", label: "Fill the Gap", activity: "u5-wb-gap", position: { x: 30.1, y: 54.4 } },
+      { id: "stage-wb-sort", type: "exercise", label: "Sort It Out!", activity: "u5-wb-sort", position: { x: 17.5, y: 43.4 } },
+      { id: "stage-wb-fix", type: "exercise", label: "Fix the Sentence", activity: "u5-wb-fix", position: { x: 37.9, y: 40.2 } },
+      { id: "stage-wb-match", type: "game", label: "Find the Answer", activity: "u5-wb-match", position: { x: 57.7, y: 36.5 } },
+      { id: "stage-7", type: "challenge", label: "Grammar Review",       activity: "u5-wb-review", keepUnlocked: true, position: { x: 78.1, y: 35.0 } }
     ]
   }),
 
@@ -8555,34 +8584,47 @@ PA.maps = {
     numbered: true,
     accent: { color: "#9462DE", bright: "#C29BFF" },
     stages: [
-      { id: "stage-1", type: "theory", label: "What's the Matter?", activity: "4t-u1-whats-the-matter" },
-      { id: "stage-2", type: "exercise", label: "Him or Her?", activity: "4t-u1-him-or-her" },
-      { id: "stage-3", type: "game", label: "Sentence Builder", activity: "4t-u1-sentence-builder" },
-      { id: "stage-4", type: "theory", label: "Have You Got a Cough?", activity: "4t-u1-have-you-got" },
-      { id: "stage-5", type: "exercise", label: "Yes, I Have!", activity: "4t-u1-yes-i-have" },
-      { id: "stage-6", type: "game", label: "Next Patient!", activity: "4t-u1-next-patient" },
-      { id: "stage-7", type: "theory", label: "What Does She Look Like?", activity: "4t-u1-look-like" },
-      { id: "stage-8", type: "exercise", label: "Is or Has Got?", activity: "4t-u1-is-or-has-got" },
-      { id: "stage-9", type: "game", label: "Identikit", activity: "4t-u1-identikit" },
-      { id: "stage-10", type: "challenge", label: "Grammar Review", activity: "4t-u1-grammar-review", keepUnlocked: true }
+      /* 17-12 (mestre): 5 caselles noves de Word Blocks abans del repàs; el repàs és Word Blocks barrejats de la unitat (antic a _historic/maps-abans-wb-17-12) */
+      { id: "stage-1", type: "theory", label: "What's the Matter?", activity: "4t-u1-whats-the-matter", position: { x: 22.8, y: 92.7 } },
+      { id: "stage-2", type: "exercise", label: "Him or Her?", activity: "4t-u1-him-or-her", position: { x: 40.1, y: 91.5 } },
+      { id: "stage-3", type: "game", label: "Sentence Builder", activity: "4t-u1-sentence-builder", position: { x: 57.5, y: 91.3 } },
+      { id: "stage-4", type: "theory", label: "Have You Got a Cough?", activity: "4t-u1-have-you-got", position: { x: 74.1, y: 91.2 } },
+      { id: "stage-5", type: "exercise", label: "Yes, I Have!", activity: "4t-u1-yes-i-have", position: { x: 89.5, y: 84.6 } },
+      { id: "stage-6", type: "game", label: "Next Patient!", activity: "4t-u1-next-patient", position: { x: 80.1, y: 71.8 } },
+      { id: "stage-7", type: "theory", label: "What Does She Look Like?", activity: "4t-u1-look-like", position: { x: 63.3, y: 70.6 } },
+      { id: "stage-8", type: "exercise", label: "Is or Has Got?", activity: "4t-u1-is-or-has-got", position: { x: 46.8, y: 67.8 } },
+      { id: "stage-9", type: "game", label: "Identikit", activity: "4t-u1-identikit", position: { x: 29.2, y: 68.1 } },
+      { id: "stage-wb-order", type: "exercise", label: "Word Order", activity: "4t-u1-wb-order", position: { x: 12.9, y: 64.4 } },
+      { id: "stage-wb-gap", type: "exercise", label: "Fill the Gap", activity: "4t-u1-wb-gap", position: { x: 6.6, y: 46.0 } },
+      { id: "stage-wb-sort", type: "exercise", label: "Sort It Out!", activity: "4t-u1-wb-sort", position: { x: 21.0, y: 36.6 } },
+      { id: "stage-wb-fix", type: "exercise", label: "Fix the Sentence", activity: "4t-u1-wb-fix", position: { x: 37.7, y: 33.4 } },
+      { id: "stage-wb-match", type: "game", label: "Find the Answer", activity: "4t-u1-wb-match", position: { x: 54.9, y: 37.0 } },
+      { id: "stage-10", type: "challenge", label: "Grammar Review", activity: "4t-u1-wb-review", keepUnlocked: true, position: { x: 71.8, y: 34.2 } }
     ]
   }),
   /* 4t · Unit 2 «Wake Up, Mark!» — esquelet (7-12-2026): «comingSoon» fins que cada joc estigui fet. Disseny: docs/jocs/curs-4/unitat-2.md */
   "market-grammar": PA.mapItinerary("market", {
     numbered: true,
     accent: { color: "#9462DE", bright: "#C29BFF" },
-    stages: [   /* 12 caselles a la mateixa distància pel centre del camí (17-12); 7 de producció (guardia-grammar) */
+    stages: [   /* 12 caselles del 17-12 (guardia-grammar) + 6 de columnes; repartides pels trams rectes del camí */
+      /* 17-12 (mestre): barreja de Word Blocks i jocs de columnes (open-zoo, js/data/grammar-4t-unit3-fileres.js); 18 caselles */
       { id: "stage-1", type: "theory", label: "This, That, These, Those", activity: "4t-u3-this-that", position: { x: 6.0, y: 90.0 } },
-      { id: "stage-2", type: "exercise", label: "One or More?", activity: "4t-u3-one-or-more", position: { x: 32.4, y: 90.0 } },
-      { id: "stage-3", type: "exercise", label: "This or These?", activity: "4t-u3-this-these", position: { x: 58.8, y: 90.0 } },
-      { id: "stage-4", type: "theory", label: "Do You Like This Watch?", activity: "4t-u3-do-you-like", position: { x: 85.2, y: 90.0 } },
-      { id: "stage-5", type: "exercise", label: "Word Order", activity: "4t-u3-word-order", position: { x: 91.6, y: 63.1 } },
-      { id: "stage-6", type: "exercise", label: "Change the Sentence", activity: "4t-u3-change-it", position: { x: 66.2, y: 59.0 } },
-      { id: "stage-7", type: "theory", label: "Whose Is This?", activity: "4t-u3-whose", position: { x: 39.8, y: 59.0 } },
-      { id: "stage-8", type: "exercise", label: "My or Mine?", activity: "4t-u3-my-mine", position: { x: 13.4, y: 59.0 } },
-      { id: "stage-9", type: "exercise", label: "Fix the Sentence", activity: "4t-u3-fix-it", position: { x: 5.9, y: 32.7 } },
-      { id: "stage-10", type: "game", label: "Find the Answer", activity: "4t-u3-find-answer", position: { x: 31.2, y: 28.0 } },
-      { id: "stage-11", type: "exercise", label: "Ask the Question", activity: "4t-u3-ask-question", position: { x: 57.6, y: 28.0 } },
+      { id: "stage-near-far", type: "exercise", label: "Near or Far?", activity: "4t-u3-near-far", position: { x: 22.3, y: 90.0 } },
+      { id: "stage-2", type: "exercise", label: "One or More?", activity: "4t-u3-one-or-more", keepUnlocked: true, position: { x: 38.5, y: 90.0 } },
+      { id: "stage-3", type: "exercise", label: "This or These?", activity: "4t-u3-this-these", keepUnlocked: true, position: { x: 54.8, y: 90.0 } },
+      { id: "stage-price", type: "exercise", label: "Ollie's Price Board", activity: "4t-u3-price-board", position: { x: 71.0, y: 90.0 } },
+      { id: "stage-serve", type: "game", label: "Serve the Customer!", activity: "4t-u3-serve", position: { x: 85.9, y: 87.2 } },
+      { id: "stage-4", type: "theory", label: "Do You Like This Watch?", activity: "4t-u3-do-you-like", keepUnlocked: true, position: { x: 91.0, y: 65.6 } },
+      { id: "stage-5", type: "exercise", label: "Word Order", activity: "4t-u3-word-order", keepUnlocked: true, position: { x: 77.3, y: 60.8 } },
+      { id: "stage-survey", type: "exercise", label: "Customer Survey", activity: "4t-u3-survey", position: { x: 61.2, y: 59.0 } },
+      { id: "stage-6", type: "exercise", label: "Change the Sentence", activity: "4t-u3-change-it", keepUnlocked: true, position: { x: 44.9, y: 59.0 } },
+      { id: "stage-7", type: "theory", label: "Whose Is This?", activity: "4t-u3-whose", keepUnlocked: true, position: { x: 28.6, y: 59.0 } },
+      { id: "stage-8", type: "exercise", label: "My or Mine?", activity: "4t-u3-my-mine", keepUnlocked: true, position: { x: 13.0, y: 57.7 } },
+      { id: "stage-chart", type: "exercise", label: "Whose Is It?", activity: "4t-u3-chart", position: { x: 7.0, y: 36.6 } },
+      { id: "stage-owner", type: "game", label: "Back to the Owner!", activity: "4t-u3-back-to-owner", position: { x: 19.1, y: 30.3 } },
+      { id: "stage-9", type: "exercise", label: "Fix the Sentence", activity: "4t-u3-fix-it", keepUnlocked: true, position: { x: 35.2, y: 28.0 } },
+      { id: "stage-10", type: "game", label: "Find the Answer", activity: "4t-u3-find-answer", keepUnlocked: true, position: { x: 51.5, y: 28.0 } },
+      { id: "stage-11", type: "exercise", label: "Ask the Question", activity: "4t-u3-ask-question", keepUnlocked: true, position: { x: 67.7, y: 28.0 } },
       { id: "stage-12", type: "challenge", label: "Grammar Review", activity: "4t-u3-review", keepUnlocked: true, position: { x: 84.0, y: 28.0 } }
     ]
   }),
@@ -8605,17 +8647,23 @@ PA.maps = {
     numbered: true,
     accent: { color: "#9462DE", bright: "#C29BFF" },
     stages: [   /* posicions: tools/repartir_caselles.py (11 a la mateixa distància pel centre del camí, 13-12) */
+      /* 17-12 (mestre): 5 caselles noves de Word Blocks abans del repàs; el repàs és Word Blocks barrejats de la unitat (antic a _historic/maps-abans-wb-17-12) */
       { id: "stage-1", type: "theory", label: "What Time Does He…?", activity: "4t-u2-what-time-does", position: { x: 10.1, y: 89.2 } },
-      { id: "stage-2", type: "exercise", label: "-s or -es?", activity: "4t-u2-s-or-es", position: { x: 37.1, y: 89.2 } },
-      { id: "stage-3", type: "exercise", label: "Routine Sentence Builder", activity: "4t-u2-routine-builder", position: { x: 64.2, y: 89.2 } },   /* exercici, no joc (mestre 8-12) */
-      { id: "stage-4", type: "theory", label: "He Doesn't…", activity: "4t-u2-doesnt", position: { x: 90.7, y: 86.7 } },
-      { id: "stage-ollies", type: "game", label: "Find the Right Ollie!", activity: "4t-u2-find-ollie", position: { x: 89.2, y: 57.6 } },   /* joc nou (mestre 8-12); darrere de la teoria del doesn't (reunió 13-12) */
-      { id: "stage-5", type: "exercise", label: "Does or Doesn't?", activity: "4t-u2-does-or-doesnt", position: { x: 62.2, y: 56.8 } },
-      { id: "stage-6", type: "game", label: "Crazy Alarm Clock!", activity: "4t-u2-crazy-alarm", position: { x: 35.0, y: 56.8 } },
-      { id: "stage-7", type: "theory", label: "Does He…? Yes, He Does!", activity: "4t-u2-does-he", position: { x: 8.5, y: 54.3 } },
-      { id: "stage-8", type: "exercise", label: "Ask the Question", activity: "4t-u2-ask-question", position: { x: 12.3, y: 27.6 } },
-      { id: "stage-9", type: "game", label: "Day Planner", activity: "4t-u2-day-planner", position: { x: 38.8, y: 27.3 } },
-      { id: "stage-10", type: "challenge", label: "Grammar Review", activity: "4t-u2-grammar-review", keepUnlocked: true, position: { x: 66.0, y: 27.3 } }
+      { id: "stage-2", type: "exercise", label: "-s or -es?", activity: "4t-u2-s-or-es", position: { x: 28.0, y: 89.2 } },
+      { id: "stage-3", type: "exercise", label: "Routine Sentence Builder", activity: "4t-u2-routine-builder", position: { x: 46.2, y: 89.1 } },   /* exercici, no joc (mestre 8-12) */
+      { id: "stage-4", type: "theory", label: "He Doesn't…", activity: "4t-u2-doesnt", position: { x: 64.2, y: 89.2 } },
+      { id: "stage-ollies", type: "game", label: "Find the Right Ollie!", activity: "4t-u2-find-ollie", position: { x: 82.4, y: 89.2 } },   /* joc nou (mestre 8-12); darrere de la teoria del doesn't (reunió 13-12) */
+      { id: "stage-5", type: "exercise", label: "Does or Doesn't?", activity: "4t-u2-does-or-doesnt", position: { x: 95.5, y: 77.5 } },
+      { id: "stage-6", type: "game", label: "Crazy Alarm Clock!", activity: "4t-u2-crazy-alarm", position: { x: 89.2, y: 57.6 } },
+      { id: "stage-7", type: "theory", label: "Does He…? Yes, He Does!", activity: "4t-u2-does-he", position: { x: 71.3, y: 56.8 } },
+      { id: "stage-8", type: "exercise", label: "Ask the Question", activity: "4t-u2-ask-question", position: { x: 53.2, y: 56.8 } },
+      { id: "stage-9", type: "game", label: "Day Planner", activity: "4t-u2-day-planner", position: { x: 35.0, y: 56.8 } },
+      { id: "stage-wb-order", type: "exercise", label: "Word Order", activity: "4t-u2-wb-order", position: { x: 16.8, y: 56.8 } },
+      { id: "stage-wb-gap", type: "exercise", label: "Fill the Gap", activity: "4t-u2-wb-gap", position: { x: 3.9, y: 44.8 } },
+      { id: "stage-wb-sort", type: "exercise", label: "Sort It Out!", activity: "4t-u2-wb-sort", position: { x: 12.3, y: 27.6 } },
+      { id: "stage-wb-fix", type: "exercise", label: "Fix the Sentence", activity: "4t-u2-wb-fix", position: { x: 29.7, y: 27.3 } },
+      { id: "stage-wb-match", type: "game", label: "Find the Answer", activity: "4t-u2-wb-match", position: { x: 47.8, y: 27.3 } },
+      { id: "stage-10", type: "challenge", label: "Grammar Review", activity: "4t-u2-wb-review", keepUnlocked: true, position: { x: 66.0, y: 27.3 } }
     ]
   }),
   "pebble-bay-vocabulary": PA.mapItinerary("pebble-bay", {
@@ -8641,14 +8689,20 @@ PA.maps = {
     accent: { color: "#9462DE", bright: "#C29BFF" },
     /* 8 caselles com el Vocabulary (mestre 29-11): + Town or Village?; el repte final és el repàs barrejat */
     stages: [
-      { id: "stage-1", type: "theory",    label: "Is there a…?",       activity: "u6-is-there-a", position: { x: 11.6, y: 91 } },
-      { id: "stage-2", type: "exercise",  label: "Yes, there is!",     activity: "u6-yes-there-is", position: { x: 43.7, y: 89.7 } },
-      { id: "stage-3", type: "game",      label: "Town Builder",       activity: "u6-town-builder", position: { x: 75.7, y: 83.9 } },
-      { id: "stage-4", type: "game",      label: "Town or Village?",   activity: "u6-town-or-village", position: { x: 65.2, y: 63.6 } },
-      { id: "stage-5", type: "game",      label: "Where is the Dog?",  activity: "u6-where-is-the-dog", position: { x: 32.2, y: 66.6 } },
-      { id: "stage-6", type: "theory",    label: "Where is my scarf?", activity: "u6-where-is-my", position: { x: 10.5, y: 46.6 } },
-      { id: "stage-7", type: "exercise",  label: "His or Her?",        activity: "u6-his-or-her", position: { x: 42.1, y: 36.3 } },
-      { id: "stage-8", type: "challenge", label: "Grammar Review",     activity: "u6-grammar-review", keepUnlocked: true, position: { x: 74.7, y: 29.7 } }
+      /* 17-12 (mestre): 5 caselles noves de Word Blocks abans del repàs; el repàs és Word Blocks barrejats de la unitat (antic a _historic/maps-abans-wb-17-12) */
+      { id: "stage-1", type: "theory",    label: "Is there a…?",       activity: "u6-is-there-a", position: { x: 11.5, y: 91.1 } },
+      { id: "stage-2", type: "exercise",  label: "Yes, there is!",     activity: "u6-yes-there-is", position: { x: 29.1, y: 87.7 } },
+      { id: "stage-3", type: "game",      label: "Town Builder",       activity: "u6-town-builder", position: { x: 48.2, y: 88.4 } },
+      { id: "stage-4", type: "game",      label: "Town or Village?",   activity: "u6-town-or-village", position: { x: 67.3, y: 87.0 } },
+      { id: "stage-5", type: "game",      label: "Where is the Dog?",  activity: "u6-where-is-the-dog", position: { x: 81.3, y: 76.0 } },
+      { id: "stage-6", type: "theory",    label: "Where is my scarf?", activity: "u6-where-is-my", position: { x: 67.6, y: 63.8 } },
+      { id: "stage-7", type: "exercise",  label: "His or Her?",        activity: "u6-his-or-her", position: { x: 48.0, y: 65.2 } },
+      { id: "stage-wb-order", type: "exercise", label: "Word Order", activity: "u6-wb-order", position: { x: 29.6, y: 66.9 } },
+      { id: "stage-wb-gap", type: "exercise", label: "Fill the Gap", activity: "u6-wb-gap", position: { x: 11.8, y: 60.9 } },
+      { id: "stage-wb-sort", type: "exercise", label: "Sort It Out!", activity: "u6-wb-sort", position: { x: 17.3, y: 39.9 } },
+      { id: "stage-wb-fix", type: "exercise", label: "Fix the Sentence", activity: "u6-wb-fix", position: { x: 36.4, y: 36.5 } },
+      { id: "stage-wb-match", type: "game", label: "Find the Answer", activity: "u6-wb-match", position: { x: 56.9, y: 37.0 } },
+      { id: "stage-8", type: "challenge", label: "Grammar Review",     activity: "u6-wb-review", keepUnlocked: true, position: { x: 74.7, y: 29.7 } }
     ]
   }),
 
@@ -8659,14 +8713,20 @@ PA.maps = {
     numbered: true,
     accent: { color: "#9462DE", bright: "#C29BFF" },
     stages: [
-      { id: "g1-what-like",    type: "theory",    label: "What are they like?",      activity: "u1-what-like", position: { x: 32.0, y: 83.0 } },
-      { id: "g1-are-arent",    type: "exercise",  label: "They are or they aren't?", activity: "u1-are-or-arent", position: { x: 41.8, y: 65.8 } },
-      { id: "g1-pens",         type: "game",      label: "Rescue Centre Homes",      activity: "u1-rescue-pens", position: { x: 57.7, y: 61.1 } },
-      { id: "g1-what-do",      type: "theory",    label: "What do they do?",         activity: "u1-what-do", position: { x: 68.3, y: 49.7 } },
-      { id: "g1-do-dont",      type: "exercise",  label: "Do or don't?",             activity: "u1-do-or-dont", position: { x: 53.7, y: 41.4 } },
-      { id: "g1-feeding",      type: "game",      label: "Feeding Time!",            activity: "u1-feeding-time", position: { x: 52.0, y: 29.0 } },
-      { id: "g1-builder",      type: "game",      label: "Animal Sentence Builder",  activity: "u1-sentence-builder", position: { x: 68.1, y: 26.1 } },
-      { id: "g1-review",       type: "challenge", label: "Grammar Review",           activity: "u1-grammar-review", position: { x: 83.8, y: 21.7 } }
+      /* 17-12 (mestre): 5 caselles noves de Word Blocks abans del repàs; el repàs és Word Blocks barrejats de la unitat (antic a _historic/maps-abans-wb-17-12) */
+      { id: "g1-what-like",    type: "theory",    label: "What are they like?",      activity: "u1-what-like", position: { x: 31.9, y: 82.2 } },
+      { id: "g1-are-arent",    type: "exercise",  label: "They are or they aren't?", activity: "u1-are-or-arent", position: { x: 37.5, y: 73.7 } },
+      { id: "g1-pens",         type: "game",      label: "Rescue Centre Homes",      activity: "u1-rescue-pens", position: { x: 43.4, y: 65.1 } },
+      { id: "g1-what-do",      type: "theory",    label: "What do they do?",         activity: "u1-what-do", position: { x: 52.9, y: 62.4 } },
+      { id: "g1-do-dont",      type: "exercise",  label: "Do or don't?",             activity: "u1-do-or-dont", position: { x: 62.7, y: 60.4 } },
+      { id: "g1-feeding",      type: "game",      label: "Feeding Time!",            activity: "u1-feeding-time", position: { x: 69.5, y: 52.4 } },
+      { id: "g1-builder",      type: "game",      label: "Animal Sentence Builder",  activity: "u1-sentence-builder", position: { x: 62.6, y: 44.1 } },
+      { id: "g1-wb-order", type: "exercise", label: "Word Order", activity: "u1-wb-order", position: { x: 53.0, y: 41.7 } },
+      { id: "g1-wb-gap", type: "exercise", label: "Fill the Gap", activity: "u1-wb-gap", position: { x: 47.2, y: 34.2 } },
+      { id: "g1-wb-sort", type: "exercise", label: "Sort It Out!", activity: "u1-wb-sort", position: { x: 55.5, y: 28.2 } },
+      { id: "g1-wb-fix", type: "exercise", label: "Fix the Sentence", activity: "u1-wb-fix", position: { x: 65.5, y: 27.0 } },
+      { id: "g1-wb-match", type: "game", label: "Find the Answer", activity: "u1-wb-match", position: { x: 75.6, y: 27.5 } },
+      { id: "g1-review",       type: "challenge", label: "Grammar Review",           activity: "u1-wb-review", keepUnlocked: true, position: { x: 83.8, y: 21.6 } }
     ]
   })
 };
@@ -15666,7 +15726,7 @@ PA.skillActivities = PA.skillActivities || {};
     ]
   };
 
-  /* ---------- G12 · Grammar Review (barrejat; 2 de la U1 i la U2) ---------- */
+  /* ---------- G12 · Grammar Review (barrejat; només la U3: mestre 17-12) ---------- */
   WB["4t-u3-review"] = {
     theory: { title: "Everything together", rows: [
       { label: "one / more", cells: ["**This** cap ++is++ red.", "**These** caps ++are++ red."] },
@@ -15683,11 +15743,620 @@ PA.skillActivities = PA.skillActivities || {};
       gap("The ring is [hers].", ["her", "she"], { hint: "Read the first sentence. Drag the right word into the gap.", task: "It's her ring.", taskKind: "from", tip: "her ring → hers" }),
       { kind: "match", hint: "Drag the right answer next to each question.", pairs: [["Whose is this wallet?", "It's his."], ["Whose are these key rings?", "They're theirs."], ["Do you like that hat?", "No, I don't."]], tip: "Whose is…? → It's · Whose are…? → They're" },
       order("Whose are these gloves?", ["is"], { hint: "Look at the answer. Build the question.", task: "Answer: They're Grace's.", taskKind: "answer", tip: "these gloves → Whose are…?" }),
-      order("Joanna gets up at quarter past seven.", ["get"], { hint: "Unit 2: put the words in order. One word is extra!", tip: "Joanna (she) + gets up" }),
-      fix("Ollie {have|has} got a temperature.", ["having", "is"], "Unit 1: he / she + has got"),
-      gap("Does Mark go to school? Yes, he [does].", ["do", "is"], { hint: "Unit 2: drag the right word into the gap.", tip: "Does he…? → Yes, he does." })
+      order("Grace likes that striped umbrella.", ["like"], { hint: "Put the words in order. One word is extra!", tip: "Grace (she) + likes" }),
+      fix("Whose {are|is} this wallet?", ["am", "be"], "this wallet → Whose is…?"),
+      gap("Do you like these key rings? Yes, I [do].", ["does", "am"], { hint: "Drag the right word into the gap.", tip: "Do you…? → Yes, I do." })
     ]
   };
+})();
+
+</script>
+  <script>
+/* ============================================================
+   4t U3 · jocs de columnes (open-zoo, «fileres per tipus de paraula»), 17-12-2026.
+   El mestre: «vull una barreja entre els Word Blocks i els de clicar per columnes» → tornen al mapa com a caselles
+   noves, al costat dels Word Blocks (js/data/grammar-4t-unit3.js). Recuperats de
+   js/_historic/grammar-4t-unit3-fileres-17-12.js.txt (sense Fix the Sentence, Ask Ollie ni el repàs, que ja fan els Word Blocks).
+   ============================================================ */
+(function () {
+  var M = "field-guides/market/", CU = "skills/curs-4/unit-3/customers/";
+  PA.openZooGames = PA.openZooGames || {};
+  var DEM = ["This", "That", "These", "Those"], dem = ["this", "that", "these", "those"];
+  function ch(group, tone, answer, options, after) { return { group: group, tone: tone, answer: answer, options: options, after: after }; }
+  function gv(words) { return { group: words, tone: "given", given: true, answer: words, options: [words] }; }
+  function oz(o) { o.folder = "assets/img/"; o.choices = 4; o.pools = {}; o.confusables = []; return o; }
+  var STARS8 = [{ min: 7, stars: 3 }, { min: 5, stars: 2 }, { min: 3, stars: 1 }];
+
+  /* ---------- G3 · Ollie's Price Board: [This / That / These / Those] watch [is / are] green. ---------- */
+  function pb(card, noun, near, plural, adj) {
+    var w = (near ? (plural ? "These" : "This") : (plural ? "Those" : "That"));
+    return { id: "pb-" + card, image: M + card, badge: near ? "near" : "far", parts: [
+      ch("Near or far?", "who", w, DEM), gv(noun), ch("is / are", "verb", plural ? "are" : "is", ["is", "are"]), gv(adj)] };
+  }
+  var PRICE = [pb("watch-green", "watch", true, false, "green"), pb("umbrella-spotty", "umbrella", false, false, "spotty"),
+    pb("earrings-white", "earrings", true, true, "white"), pb("gloves-striped", "gloves", false, true, "striped"),
+    pb("hat-checked", "hat", false, false, "checked"), pb("sunglasses-black", "sunglasses", true, true, "black"),
+    pb("bracelet-colourful", "bracelet", true, false, "colourful"), pb("necklace-pink", "necklace", false, false, "pink")];
+  PA.openZooGames["4t-u3-price-board"] = oz({
+    title: "Ollie's Price Board", instruction: "Near or far? One or more? Build Ollie's sentence.",
+    stars: STARS8, rounds: PRICE });
+
+  /* ---------- G5 · Customer Survey: el client + la cosa + ✓/✗ → Grace [likes] [the striped umbrella]. ---------- */
+  var THINGS = ["the striped umbrella", "the checked hat", "the white earrings", "the yellow key ring", "the green watch", "the checked gloves", "the pink necklace"];
+  function others(t, n) { return THINGS.filter(function (x) { return x !== t; }).slice(0, n); }
+  function sv(who, kid, card, thing, yes) {
+    return { id: "sv-" + kid + "-" + card, image: CU + kid + "-glass", inset: M + card, mark: yes ? "yes" : "no", parts: [
+      gv(who), ch("likes?", "verb", yes ? "likes" : "doesn't like", ["likes", "doesn't like", "like"]),
+      ch("What?", "more", thing, [thing].concat(others(thing, 2)))] };
+  }
+  function qa(kid, card, question, yes) {
+    return { id: "qa-" + kid + "-" + card, image: CU + kid + "-glass", inset: M + card, mark: yes ? "yes" : "no", prompt: "Ollie: «" + question + "»", parts: [
+      ch("Yes / No", "verb", yes ? "Yes" : "No", ["Yes", "No"], ","), ch("Answer", "more", yes ? "I do" : "I don't", ["I do", "I don't", "I does"])] };
+  }
+  var SURVEY = [sv("Grace", "grace", "umbrella-striped", "the striped umbrella", true), qa("grace", "gloves-checked", "Do you like these gloves?", false),
+    sv("Noah", "noah", "hat-checked", "the checked hat", true), sv("Noah", "noah", "earrings-white", "the white earrings", false),
+    qa("ella", "key-ring-yellow", "Do you like this key ring?", true), sv("Ella", "ella", "necklace-pink", "the pink necklace", false),
+    sv("Arlo", "arlo", "watch-green", "the green watch", true), qa("arlo", "hat-checked", "Do you like this hat?", false)];
+  PA.openZooGames["4t-u3-survey"] = oz({
+    title: "Customer Survey", instruction: "✓ likes · ✗ doesn't like. Build the sentence.",
+    stars: STARS8, rounds: SURVEY });
+
+  /* ---------- G8 · Whose Is It?: l'amo + la cosa → [It's / They're] [his / hers / theirs / mine]. (amos: tools/canon.json) ---------- */
+  function wh(kid, card, prompt, start, word) {
+    return { id: "wh-" + kid + "-" + card, image: CU + kid + "-glass", inset: M + card, prompt: prompt, parts: [
+      ch("It's / They're", "verb", start, ["It's", "They're"]), ch("Whose?", "who", word, ["his", "hers", "theirs", "mine"])] };
+  }
+  var WHOSE = [wh("grace", "umbrella-spotty", "Grace: «My umbrella is spotty.» Whose is it?", "It's", "hers"),
+    wh("noah", "wallet-brown", "Noah: «My wallet is brown.» Whose is it?", "It's", "his"),
+    wh("ella", "rucksack-blue", "Arlo and Ella: «Our rucksacks are blue.» Whose are they?", "They're", "theirs"),
+    wh("noah", "belt-striped", "Noah: «My belt is striped.» Whose is it?", "It's", "his"),
+    wh("grace", "ring-red", "Ollie: «Grace, whose is this ring?»", "It's", "mine"),
+    wh("arlo", "key-ring-yellow", "Arlo and Ella: «Our key rings are yellow.» Whose are they?", "They're", "theirs"),
+    wh("grace", "ring-red", "Grace: «My ring is red.» Whose is it?", "It's", "hers"),
+    wh("noah", "wallet-brown", "Ollie: «Noah, whose is this wallet?»", "It's", "mine")];
+  WHOSE[6].id += "-2"; WHOSE[7].id += "-2";
+  PA.openZooGames["4t-u3-chart"] = oz({
+    title: "Whose Is It?", instruction: "Read. Whose is it? Build the answer.", panelTitle: "Your answer",
+    stars: STARS8, rounds: WHOSE });
+
+  /* ---------- G6 · Serve the Customer! (mestre 17-12: refet amb les fileres; el joc vell és a js/_historic/market-games-17-12.js.txt)
+     El client toca el vidre (a prop) o assenyala lluny; la cosa, en petit a la cantonada. I like [those] [striped] [gloves]. ---------- */
+  var PATS = ["striped", "spotty", "checked", "colourful"];
+  function sc(kid, name, card, pat, noun, near, plural, nouns) {
+    var w = near ? (plural ? "these" : "this") : (plural ? "those" : "that");
+    var pats = PATS.indexOf(pat) === -1 ? [pat].concat(PATS.slice(0, 2)) : PATS.slice(0, 3).concat(PATS.indexOf(pat) > 2 ? [pat] : []);
+    return { id: "sc-" + kid + "-" + card, image: CU + kid + (near ? "-glass" : "-far"), inset: M + card, badge: near ? "near" : "far",
+      parts: [gv("I like"), ch("Near or far?", "who", w, dem), ch("Pattern", "verb", pat, pats), ch("Thing", "more", noun, nouns)] };
+  }
+  PA.openZooGames["4t-u3-serve"] = oz({
+    title: "Serve the Customer!", instruction: "Look at the customer. What do they want? Build it!", panelTitle: "The customer says",
+    stars: STARS8, rounds: [
+      sc("grace", "Grace", "umbrella-striped", "striped", "umbrella", false, false, ["umbrella", "umbrellas", "hat"]),
+      sc("noah", "Noah", "hat-checked", "checked", "hat", true, false, ["hat", "hats", "cap"]),
+      sc("ella", "Ella", "key-ring-spotty", "spotty", "key ring", true, false, ["key ring", "key rings", "ring"]),
+      sc("arlo", "Arlo", "gloves-striped", "striped", "gloves", false, true, ["gloves", "glove", "belt"]),
+      sc("grace", "Grace", "earrings-spotty", "spotty", "earrings", true, true, ["earrings", "earring", "necklace"]),
+      sc("noah", "Noah", "cap-checked", "checked", "cap", false, false, ["cap", "caps", "hat"]),
+      sc("ella", "Ella", "bracelet-colourful", "colourful", "bracelets", false, true, ["bracelets", "bracelet", "watch"]),
+      sc("arlo", "Arlo", "sunglasses-striped", "striped", "sunglasses", true, true, ["sunglasses", "belt", "watch"])] });
+
+  /* ---------- G10 · Back to the Owner! (refet 17-12 amb les fileres; amos de tools/canon.json «4t-u3»)
+     La ventada s'ho ha endut: la cosa + la pista de l'amo → The striped belt is [Noah's]. [It's] [his]. ---------- */
+  var OWN = ["Grace's", "Noah's", "Arlo and Ella's"];
+  function bo(card, thing, clue, owner, start, word) {
+    return { id: "bo-" + card, image: M + card, prompt: clue, parts: [
+      gv(thing), ch("Whose?", "who", owner, OWN, "."), ch("It's / They're", "verb", start, ["It's", "They're"]), ch("his / hers / theirs", "more", word, ["his", "hers", "theirs"])] };
+  }
+  PA.openZooGames["4t-u3-back-to-owner"] = oz({
+    title: "Back to the Owner!", instruction: "The wind took everything! Read the clue. Whose is it?", panelTitle: "Back to the owner",
+    stars: [{ min: 6, stars: 3 }, { min: 4, stars: 2 }, { min: 2, stars: 1 }], rounds: [
+      bo("umbrella-spotty", "The spotty umbrella is", "Grace: «My umbrella is spotty.»", "Grace's", "It's", "hers"),
+      bo("wallet-brown", "The brown wallet is", "Noah: «My wallet is brown.»", "Noah's", "It's", "his"),
+      bo("rucksack-blue", "The blue rucksacks are", "Arlo and Ella: «Our rucksacks are blue.»", "Arlo and Ella's", "They're", "theirs"),
+      bo("ring-red", "The red ring is", "Grace: «My ring is red.»", "Grace's", "It's", "hers"),
+      bo("belt-striped", "The striped belt is", "Noah: «My belt is striped.»", "Noah's", "It's", "his"),
+      bo("key-ring-yellow", "The yellow key rings are", "Arlo and Ella: «Our key rings are yellow.»", "Arlo and Ella's", "They're", "theirs")] });
+})();
+
+</script>
+  <script>
+/* ============================================================
+   Word Blocks de 3r (17-12-2026, mestre: «no canviïs les caselles que hi ha: afegeix-ne més d'aquestes»).
+   A cada Grammar de 3r, 5 caselles noves abans del repàs (ordenar, buits, classificar, l'error, parelles)
+   i el repàs passa a Word Blocks barrejats NOMÉS de la seva unitat. Les activitats antigues del repàs
+   continuen registrades (skillActivities) però el mapa ja apunta a les noves.
+   Fets dels personatges: tools/canon.json i les teories de cada unitat. 3r: formes llargues (It is, They are).
+   Motor i format: js/views/word-blocks.js (vegeu js/data/grammar-4t-unit3.js).
+   ============================================================ */
+(function () {
+  var WB = PA.wordBlockGames = PA.wordBlockGames || {};
+  function stars(a, b, c) { return [{ min: a, stars: 3 }, { min: b, stars: 2 }, { min: c, stars: 1 }]; }
+  function more(r, m) { for (var k in m || {}) r[k] = m[k]; return r; }
+  function order(answer, extra, m) { return more({ kind: "order", answer: answer, extra: extra || [] }, m); }
+  function gap(text, extra, m) { return more({ kind: "gap", text: text, extra: extra || [] }, m); }
+  function fix(text, extra, tip) { return { kind: "fix", text: text, extra: extra || [], tip: tip }; }
+  function sort(a, wa, b, wb, m) { return more({ kind: "sort", boxes: [{ label: a, words: wa }, { label: b, words: wb }] }, m); }
+  function match(pairs, extra, tip) { return { kind: "match", pairs: pairs, extra: extra ? [extra] : [], tip: tip }; }
+  function wrongOrder(answer, wrong, tip) { return order(answer, [], { hint: "The words are in the wrong order. Put them in order!", task: wrong, taskKind: "wrong", tip: tip }); }
+  var I_ORDER = "Put the words in order. Some words are extra!";
+  var I_GAP = "Drag the right word into each gap.";
+  var I_SORT = "Drag each word into the right box.";
+  var I_FIX = "One word is wrong. Tap it, then drag the right word onto it.";
+  var I_MATCH = "Drag the right answer next to each question. One answer is wrong!";
+  /* el repàs: 10 rondes de tots els tipus, barrejades */
+  function review(id, theory, list) {
+    WB[id] = { theory: theory, title: "Grammar Review", shuffle: true, stars: stars(8, 6, 4), rounds: list };
+  }
+  /* les 5 caselles noves d'una unitat */
+  function five(pre, theory, ex, r) {
+    WB[pre + "-wb-order"] = { theory: theory, title: "Word Order", example: ex.order, instruction: I_ORDER, stars: stars(7, 5, 3), rounds: r.order };
+    WB[pre + "-wb-gap"] = { theory: theory, title: "Fill the Gap", example: ex.gap, instruction: I_GAP, stars: stars(7, 5, 3), rounds: r.gap };
+    WB[pre + "-wb-sort"] = { theory: theory, title: "Sort It Out!", example: ex.sort, instruction: I_SORT, stars: stars(4, 3, 2), rounds: r.sort };
+    WB[pre + "-wb-fix"] = { theory: theory, title: "Fix the Sentence", example: ex.fix, instruction: I_FIX, stars: stars(7, 5, 3), rounds: r.fix };
+    WB[pre + "-wb-match"] = { theory: theory, title: "Find the Answer", example: ex.match, instruction: I_MATCH, stars: stars(4, 3, 2), rounds: r.match };
+  }
+
+  /* =================== 3r U1 · Wild Coast Park: They are / aren't · They eat / don't eat =================== */
+  var T1 = { title: "What are they like? · What do they do?", head: ["question", "answer"], rows: [
+    { cells: ["What **are** the whales like?", "They ++are++ big."] },
+    { cells: ["**Are** the seals big?", "No, they **aren't**."] },
+    { cells: ["What **do** the pandas eat?", "They ++eat++ bamboo."] },
+    { cells: ["The seals **don't** ++eat++ bamboo.", "They ++eat++ fish."] }
+  ], note: "**aren't** = are not · **don't** = do not · they ++eat++ (no -s)" };
+  var U1 = {
+    order: [
+      order("What are the whales like?"),
+      order("They are dangerous.", ["is"], { task: "What are the tigers like?", taskKind: "from", tip: "They + are" }),
+      order("Are the seals big?"),
+      order("No, they aren't.", ["isn't"], { task: "Are the hippos small?", taskKind: "from", tip: "Are they…? → No, they aren't." }),
+      order("The pandas eat bamboo.", ["eats"], { tip: "the pandas = they → eat" }),
+      order("The seals don't eat bamboo.", ["doesn't"], { tip: "they → don't" }),
+      order("Where do the hippos live?", ["does"], { tip: "Where do they live?" }),
+      order("They sleep in a tree.", ["sleeps"], { task: "What do the pandas do?", taskKind: "from", tip: "they → sleep (no -s)" })
+    ],
+    gap: [
+      gap("The whales [are] big.", ["is", "am"], { tip: "the whales = they → are" }),
+      gap("Are the tortoises small? Yes, they [are].", ["is", "do"], { tip: "Are they…? → Yes, they are." }),
+      gap("Are the hippos small? No, they [aren't].", ["isn't", "don't"], { tip: "Are they…? → No, they aren't." }),
+      gap("The parrots [eat] fruit.", ["eats", "are"], { tip: "they → eat (no -s)" }),
+      gap("The pandas [don't] eat fish.", ["doesn't", "aren't"], { tip: "they → don't eat" }),
+      gap("Where [do] the hippos live?", ["does", "are"], { tip: "Where do they live?" }),
+      gap("What [are] the gorillas like?", ["is", "do"], { tip: "What are they like?" }),
+      gap("They [live] in a river.", ["lives", "are"], { tip: "they → live (no -s)" })
+    ],
+    sort: [
+      sort("They are…", ["big", "small", "lively"], "They eat…", ["fish", "bamboo", "grass"], { tip: "are + big / small · eat + food" }),
+      sort("What are they like?", ["They are big.", "They are lively."], "What do they eat?", ["They eat fish.", "They eat fruit."], { tip: "like? → They are… · eat? → They eat…" }),
+      sort("They are…", ["dangerous", "lively", "big"], "They eat…", ["fruit", "grass", "fish"], { tip: "are + dangerous · eat + fruit" }),
+      sort("Are they…?", ["Yes, they are.", "No, they aren't."], "Do they…?", ["Yes, they do.", "No, they don't."], { tip: "Are they…? → they are · Do they…? → they do" })
+    ],
+    fix: [
+      fix("The whales {is|are} big.", ["am", "be"], "the whales = they → are"),
+      fix("The seals {doesn't|don't} eat bamboo.", ["isn't", "not"], "they → don't"),
+      fix("The tortoises {eats|eat} grass.", ["eating", "is"], "they → eat (no -s)"),
+      fix("Are the tigers dangerous? Yes, they {is|are}.", ["do", "am"], "Are they…? → Yes, they are."),
+      fix("What {is|are} the gorillas like?", ["do", "am"], "What are they like?"),
+      fix("Where {are|do} the hippos live?", ["is", "does"], "Where do they live?"),
+      wrongOrder("They eat fruit.", "They fruit eat.", "They + eat + fruit"),
+      wrongOrder("Are the seals small?", "Are small the seals?", "Are + the seals + small?")
+    ],
+    match: [
+      match([["What are the whales like?", "They are big."], ["Are the seals big?", "No, they aren't."], ["What do the pandas eat?", "They eat bamboo."]], "Yes, they is.", "Are they…? → they are / aren't"),
+      match([["Are the tigers dangerous?", "Yes, they are."], ["Where do the hippos live?", "They live in a river."], ["What do the parrots eat?", "They eat fruit."]], "They eats fruit.", "they → eat (no -s)"),
+      match([["What are the gorillas like?", "They are lively."], ["Are the pandas lively?", "No, they aren't."], ["What do the tortoises eat?", "They eat grass."]], "No, they don't are.", "aren't = are not"),
+      match([["Are the hippos big?", "Yes, they are."], ["What do the seals eat?", "They eat fish."], ["What are the seals like?", "They are small."]], "They is small.", "What are they like? → They are…")
+    ]
+  };
+  five("u1", T1, { order: "the · whales · big · are · The → The whales are big.", gap: "The seals [are] small.", sort: "big → They are… · fish → They eat…", fix: "The whales is big. → The whales are big.", match: "Are the seals big? → No, they aren't." }, U1);
+  review("u1-wb-review", T1, [U1.order[1], U1.order[5], U1.gap[2], U1.gap[4], U1.sort[0], U1.fix[0], U1.fix[2], U1.match[1], U1.order[6], U1.gap[7]]);
+
+  /* =================== 3r U2 · School: the time · at · by · she lives / doesn't live =================== */
+  var T2 = { title: "Time · at · by · she lives", rows: [
+    { label: "time", cells: ["It is nine **o'clock**.", "It is **half past** nine."] },
+    { label: "timetable", cells: ["Maths is **at** ten o'clock.", "Music is **at** half past one."] },
+    { label: "school", cells: ["I go **by** bus.", "I go **by** scooter. · I walk."] },
+    { label: "she / he", cells: ["Ruby ++lives++ in a village.", "Oscar **doesn't** ++live++ in a village."] }
+  ], note: "she / he + ++lives++ · **doesn't** + ++live++ (no -s)" };
+  var U2 = {
+    order: [
+      order("What time is it?"),
+      order("It is half past four.", ["at"], { tip: "It is + half past + four" }),
+      order("What time is Maths?"),
+      order("Maths is at ten o'clock.", ["in"], { tip: "at + the time" }),
+      order("How do you get to school?"),
+      order("I go by bus.", ["on"], { tip: "I go by bus / by bike / by scooter." }),
+      order("Ruby lives in a village.", ["live"], { tip: "Ruby (she) → lives" }),
+      order("Oscar doesn't live in a village.", ["lives"], { tip: "doesn't + live (no -s)" })
+    ],
+    gap: [
+      gap("It is [half past] two.", ["o'clock", "at"], { tip: "half past + two" }),
+      gap("It is eleven [o'clock].", ["half past", "at"], { tip: "eleven + o'clock" }),
+      gap("Science is [at] half past eleven.", ["in", "on"], { tip: "at + the time" }),
+      gap("PE is [at] half past two.", ["by", "in"], { tip: "at + the time" }),
+      gap("I go to school [by] scooter.", ["at", "in"], { tip: "by bus · by bike · by scooter" }),
+      gap("Ruby [lives] in a village.", ["live", "living"], { tip: "Ruby (she) → lives" }),
+      gap("Oscar [doesn't] live in a village.", ["don't", "isn't"], { tip: "he / she → doesn't" }),
+      gap("She doesn't [like] English.", ["likes", "liking"], { tip: "doesn't + like (no -s)" })
+    ],
+    sort: [
+      sort("o'clock", ["9:00", "3:00", "11:00"], "half past", ["9:30", "4:30", "12:30"], { tip: ":00 → o'clock · :30 → half past" }),
+      sort("I …", ["live", "like", "walk"], "Ruby …", ["lives", "likes", "walks"], { tip: "she / he → -s" }),
+      sort("o'clock", ["2:00", "7:00", "10:00"], "half past", ["2:30", "7:30", "10:30"], { tip: ":00 → o'clock · :30 → half past" }),
+      sort("I …", ["don't live", "go", "play"], "Oscar …", ["doesn't live", "goes", "plays"], { tip: "he → doesn't live · goes · plays" })
+    ],
+    fix: [
+      fix("It is nine {o'clocks|o'clock}.", ["clock", "hour"], "o'clock (no -s)"),
+      fix("Maths is {in|at} ten o'clock.", ["on", "by"], "at + the time"),
+      fix("I go to school {in|by} bus.", ["at", "on"], "by bus · by bike"),
+      fix("Ruby {live|lives} in a village.", ["living", "is"], "Ruby (she) → lives"),
+      fix("Oscar {don't|doesn't} live in a village.", ["isn't", "not"], "he / she → doesn't"),
+      fix("She doesn't {likes|like} English.", ["liking", "is"], "doesn't + like (no -s)"),
+      wrongOrder("What time is it?", "What is it time?", "What time + is it?"),
+      wrongOrder("It is half past four.", "It is four half past.", "half past + four")
+    ],
+    match: [
+      match([["What time is it?", "It is half past four."], ["What time is Maths?", "Maths is at ten o'clock."], ["How do you get to school?", "I go by bus."]], "It is four half past.", "half past + the hour"),
+      match([["What time is PE?", "PE is at half past two."], ["How do you get to school?", "I walk."], ["What time is it?", "It is eleven o'clock."]], "PE is in half past two.", "at + the time"),
+      match([["What time is Music?", "Music is at half past one."], ["What time is lunch?", "Lunch is at half past twelve."], ["How do you get to school?", "I go by scooter."]], "I go in scooter.", "by scooter"),
+      match([["What time is Science?", "Science is at half past eleven."], ["What time is it?", "It is seven o'clock."], ["How do you get to school?", "I go by bike."]], "It is seven o'clocks.", "o'clock (no -s)")
+    ]
+  };
+  five("u2", T2, { order: "is · What · it · time → What time is it?", gap: "Maths is [at] ten o'clock.", sort: "9:00 → o'clock · 9:30 → half past", fix: "Maths is in ten o'clock. → Maths is at ten o'clock.", match: "What time is it? → It is half past four." }, U2);
+  review("u2-wb-review", T2, [U2.order[1], U2.order[7], U2.gap[0], U2.gap[4], U2.sort[0], U2.sort[1], U2.fix[1], U2.fix[3], U2.match[0], U2.gap[6]]);
+
+  /* =================== 3r U3 · Pizza Party: some / any · Would you like…? · Does she like…? =================== */
+  var T3 = { title: "some · any · Does she like…?", head: ["yes", "no / question"], rows: [
+    { cells: ["I have got **some** tomatoes.", "I **haven't** got **any** tuna."] },
+    { cells: ["**Would** you like **some** melon?", "Have you got **any** olives?"] },
+    { cells: ["Ruby ++likes++ chicken.", "Ruby **doesn't** ++like++ spinach."] },
+    { cells: ["**Does** Oscar ++like++ spinach?", "Yes, he **does**. · No, he **doesn't**."] }
+  ], note: "**some** in yes sentences · **any** in no sentences and questions · Would you like **some**…?" };
+  var U3 = {
+    order: [
+      order("I have got some tomatoes.", ["any"], { tip: "I have got + some" }),
+      order("I haven't got any tuna.", ["some"], { tip: "I haven't got + any" }),
+      order("Have you got any onions?", ["some"], { tip: "Have you got + any…?" }),
+      order("Would you like some melon?", ["any"], { tip: "Would you like + some…?" }),
+      order("Ruby likes chicken.", ["like"], { tip: "Ruby (she) → likes" }),
+      order("Oscar doesn't like lettuce.", ["likes"], { tip: "doesn't + like (no -s)" }),
+      order("Does Ruby like mayonnaise?", ["likes"], { tip: "Does + Ruby + like…?" }),
+      order("No, I haven't.", ["don't"], { task: "Have you got any tuna?", taskKind: "from", tip: "Have you got…? → No, I haven't." })
+    ],
+    gap: [
+      gap("I have got [some] olives.", ["any", "a"], { tip: "yes sentence → some" }),
+      gap("I haven't got [any] pineapple.", ["some", "a"], { tip: "no sentence → any" }),
+      gap("Have you got [any] peppers?", ["some", "an"], { tip: "Have you got any…?" }),
+      gap("Would you like [some] sandwiches?", ["any", "a"], { tip: "Would you like some…?" }),
+      gap("Have you got any tuna? No, I [haven't].", ["don't", "hasn't"], { tip: "Have you got…? → No, I haven't." }),
+      gap("Does Ruby like chicken? Yes, she [does].", ["do", "is"], { tip: "Does she…? → Yes, she does." }),
+      gap("Ruby [doesn't] like ketchup.", ["don't", "isn't"], { tip: "she → doesn't like" }),
+      gap("Oscar [likes] sandwiches.", ["like", "liking"], { tip: "Oscar (he) → likes" })
+    ],
+    sort: [
+      sort("… some", ["I have got", "Would you like", "Oscar has got"], "… any", ["I haven't got", "Have you got", "Ruby hasn't got"], { tip: "yes → some · no and questions → any" }),
+      sort("I …", ["like", "don't like", "have got"], "Ruby …", ["likes", "doesn't like", "has got"], { tip: "she → likes · doesn't like · has got" }),
+      sort("Would you like…?", ["Yes, please!", "No, thanks!"], "Have you got…?", ["Yes, I have.", "No, I haven't."], { tip: "Would you like…? → please / thanks" }),
+      sort("Does Ruby like…?", ["Yes, she does.", "No, she doesn't."], "Does Oscar like…?", ["Yes, he does.", "No, he doesn't."], { tip: "Ruby → she · Oscar → he" })
+    ],
+    fix: [
+      fix("I have got {any|some} tomatoes.", ["a", "an"], "yes sentence → some"),
+      fix("I haven't got {some|any} tuna.", ["a", "no"], "no sentence → any"),
+      fix("Ruby {like|likes} chicken.", ["liking", "is"], "Ruby (she) → likes"),
+      fix("Oscar {don't|doesn't} like lettuce.", ["isn't", "not"], "he → doesn't"),
+      fix("Does Ruby {likes|like} mayonnaise?", ["liking", "is"], "Does + like (no -s)"),
+      fix("Have you got any tuna? No, I {don't|haven't}.", ["hasn't", "not"], "Have you got…? → No, I haven't."),
+      wrongOrder("Would you like some melon?", "Would like you some melon?", "Would + you + like…?"),
+      wrongOrder("Does Oscar like spinach?", "Oscar does like spinach?", "Does + Oscar + like…?")
+    ],
+    match: [
+      match([["Would you like some trifle?", "Yes, please!"], ["Have you got any tuna?", "No, I haven't."], ["Does Ruby like chicken?", "Yes, she does."]], "Yes, she do.", "Does she…? → Yes, she does."),
+      match([["Does Oscar like lettuce?", "No, he doesn't."], ["Would you like some melon?", "No, thanks!"], ["Have you got any olives?", "Yes, I have."]], "No, I haven't got some.", "no sentence → any"),
+      match([["Does Ruby like spinach?", "No, she doesn't."], ["Does Oscar like sandwiches?", "Yes, he does."], ["Have you got any peppers?", "Yes, I have."]], "Yes, I does.", "Ruby → she · Oscar → he"),
+      match([["Would you like some sandwiches?", "Yes, please!"], ["Does Oscar like mayonnaise?", "No, he doesn't."], ["Have you got any pineapple?", "No, I haven't."]], "No, thanks you.", "No, thanks!")
+    ]
+  };
+  five("u3", T3, { order: "got · I · some · have · cheese → I have got some cheese.", gap: "I haven't got [any] tuna.", sort: "I have got → … some · Have you got → … any", fix: "I have got any olives. → I have got some olives.", match: "Would you like some melon? → No, thanks!" }, U3);
+  review("u3-wb-review", T3, [U3.order[1], U3.order[5], U3.gap[0], U3.gap[5], U3.sort[0], U3.sort[2], U3.fix[2], U3.fix[5], U3.match[0], U3.gap[3]]);
+
+  /* =================== 3r U4 · Park: Do you…? · What do you do at the weekend? · Can he / she…? =================== */
+  var T4 = { title: "Do you…? · Can she…?", head: ["question", "answer"], rows: [
+    { cells: ["**Do** you ride a bike?", "Yes, I **do**. · No, I **don't**."] },
+    { cells: ["What **do** you **do** at the weekend?", "I fly a kite."] },
+    { cells: ["**Can** Ruby skateboard?", "Yes, she **can**."] },
+    { cells: ["**Can** Oscar skateboard?", "No, he **can't**."] }
+  ], note: "**can** + verb (no -s): Oscar can ++paint++. · **can't** = cannot" };
+  var U4 = {
+    order: [
+      order("Do you ride a bike?", ["Does"], { tip: "Do + you + …?" }),
+      order("What do you do at the weekend?"),
+      order("I play football in the park.", ["plays"], { tip: "I + play (no -s)" }),
+      order("Can Ruby skateboard?", ["skateboards"], { tip: "Can + Ruby + skateboard?" }),
+      order("No, she can't.", ["doesn't"], { task: "Can Ruby play the piano?", taskKind: "from", tip: "Can she…? → No, she can't." }),
+      order("Oscar can take photos.", ["takes"], { tip: "can + take (no -s)" }),
+      order("Emma can't play the drums.", ["doesn't"], { tip: "can't + play" }),
+      order("Yes, I do.", ["can"], { task: "Do you fly a kite?", taskKind: "from", tip: "Do you…? → Yes, I do." })
+    ],
+    gap: [
+      gap("[Do] you read comics?", ["Does", "Are"], { tip: "Do you…?" }),
+      gap("Can Ruby skateboard? Yes, she [can].", ["does", "is"], { tip: "Can she…? → Yes, she can." }),
+      gap("Can Oscar skateboard? No, he [can't].", ["doesn't", "isn't"], { tip: "Can he…? → No, he can't." }),
+      gap("Do you play tennis? No, I [don't].", ["doesn't", "isn't"], { tip: "Do you…? → No, I don't." }),
+      gap("Emma can [jump] high.", ["jumps", "jumping"], { tip: "can + jump (no -s)" }),
+      gap("James [can't] play the guitar.", ["don't", "isn't"], { tip: "can't + play" }),
+      gap("What do you [do] at the weekend?", ["does", "can"], { tip: "What do you do…?" }),
+      gap("Can Emma fly a kite? Yes, she [can].", ["does", "is"], { tip: "Can she…? → Yes, she can." })
+    ],
+    sort: [
+      sort("Ruby can…", ["skateboard", "play the guitar", "play basketball"], "Ruby can't…", ["play the piano", "catch"], { tip: "Ruby can skateboard. She can't play the piano." }),
+      sort("Oscar can…", ["play the piano", "paint", "take photos"], "Oscar can't…", ["skateboard", "jump high"], { tip: "Oscar can paint. He can't skateboard." }),
+      sort("Do you…?", ["Yes, I do.", "No, I don't."], "Can she…?", ["Yes, she can.", "No, she can't."], { tip: "Do you…? → I do · Can she…? → she can" }),
+      sort("James can…", ["play the drums", "ride a bike", "play football"], "James can't…", ["play the guitar"], { tip: "James can play the drums. He can't play the guitar." })
+    ],
+    fix: [
+      fix("Ruby can {skateboards|skateboard}.", ["skating", "is"], "can + skateboard (no -s)"),
+      fix("Can Oscar skateboard? No, he {doesn't|can't}.", ["isn't", "not"], "Can he…? → No, he can't."),
+      fix("{Does|Do} you ride a bike?", ["Are", "Is"], "Do you…?"),
+      fix("Do you read comics? Yes, I {does|do}.", ["can", "am"], "Do you…? → Yes, I do."),
+      fix("Emma can {plays|play} catch.", ["playing", "is"], "can + play (no -s)"),
+      fix("What do you do {in|at} the weekend?", ["on", "by"], "at the weekend"),
+      wrongOrder("Can James play the drums?", "Can play James the drums?", "Can + James + play…?"),
+      wrongOrder("I ride a bike at the weekend.", "I a bike ride at the weekend.", "I + ride + a bike")
+    ],
+    match: [
+      match([["Do you ride a bike?", "Yes, I do."], ["Can Ruby skateboard?", "Yes, she can."], ["What do you do at the weekend?", "I fly a kite."]], "Yes, she does.", "Can she…? → Yes, she can."),
+      match([["Can Oscar jump high?", "No, he can't."], ["Do you play tennis?", "No, I don't."], ["Can James play the drums?", "Yes, he can."]], "No, I can't do.", "Do you…? → No, I don't."),
+      match([["Can Emma play the drums?", "No, she can't."], ["Can Oscar paint?", "Yes, he can."], ["Do you listen to music?", "Yes, I do."]], "Yes, he cans.", "can (no -s)"),
+      match([["Can Ruby play the piano?", "No, she can't."], ["Do you read comics?", "No, I don't."], ["What do you do at the weekend?", "I play computer games."]], "I plays football.", "I + play (no -s)")
+    ]
+  };
+  five("u4", T4, { order: "you · Do · comics · read → Do you read comics?", gap: "Can Ruby skateboard? Yes, she [can].", sort: "skateboard → Ruby can… · play the piano → Ruby can't…", fix: "Emma can plays catch. → Emma can play catch.", match: "Do you fly a kite? → Yes, I do." }, U4);
+  review("u4-wb-review", T4, [U4.order[2], U4.order[6], U4.gap[1], U4.gap[3], U4.sort[0], U4.sort[2], U4.fix[0], U4.fix[3], U4.match[0], U4.gap[4]]);
+
+  /* =================== 3r U5 · Theatre: Has he got…? · He is / isn't + -ing =================== */
+  var T5 = { title: "Has he got…? · What is he doing?", head: ["question", "answer"], rows: [
+    { cells: ["**Has** James **got** a beard?", "Yes, he **has**."] },
+    { cells: ["**Has** Ruby **got** glasses?", "No, she **hasn't**."] },
+    { cells: ["What **is** Emma do**ing**?", "She **is** pick**ing** up litter."] },
+    { cells: ["Oscar **isn't** pick**ing** up litter.", "He **is** dropp**ing** litter."] }
+  ], note: "plant → plant**ing** · save → sav**ing** · drop → dropp**ing** · **hasn't** = has not · **isn't** = is not" };
+  var U5 = {
+    order: [
+      order("Has James got a beard?", ["Have"], { tip: "Has + James + got…?" }),
+      order("Yes, he has.", ["have"], { task: "Has Oscar got big feet?", taskKind: "from", tip: "Has he got…? → Yes, he has." }),
+      order("Emma has got a mask.", ["have"], { tip: "Emma (she) → has got" }),
+      order("Ruby hasn't got glasses.", ["haven't"], { tip: "she → hasn't got" }),
+      order("What is Ruby doing?", ["do"], { tip: "What is + Ruby + doing?" }),
+      order("She is saving water.", ["save"], { tip: "is + saving" }),
+      order("James is planting a tree.", ["plant"], { tip: "is + planting" }),
+      order("Oscar is dropping litter.", ["drop"], { tip: "is + dropping" })
+    ],
+    gap: [
+      gap("[Has] Ruby got a crown?", ["Have", "Is"], { tip: "Has she got…?" }),
+      gap("Has Oscar got glasses? Yes, he [has].", ["have", "is"], { tip: "Has he got…? → Yes, he has." }),
+      gap("Has James got glasses? No, he [hasn't].", ["haven't", "isn't"], { tip: "Has he got…? → No, he hasn't." }),
+      gap("Emma [has] got a moustache.", ["have", "is"], { tip: "she → has got" }),
+      gap("What is Emma [doing]?", ["do", "does"], { tip: "What is she doing?" }),
+      gap("She is [picking] up litter.", ["pick", "picks"], { tip: "is + picking" }),
+      gap("James [is] planting a tree.", ["are", "has"], { tip: "he + is + planting" }),
+      gap("Pix is [wasting] water.", ["waste", "wastes"], { tip: "waste → wasting" })
+    ],
+    sort: [
+      sort("+ ing", ["planting", "picking", "painting"], "e → ing", ["saving", "wasting", "riding"], { tip: "save → saving: the e goes!" }),
+      sort("James has got…", ["a beard", "a cloak", "a wig"], "Emma has got…", ["a moustache", "a mask", "a ponytail"], { tip: "Look at the costumes!" }),
+      sort("Has he got…?", ["Yes, he has.", "No, he hasn't."], "What is he doing?", ["He is planting a tree.", "He is dropping litter."], { tip: "Has he got…? → he has · What is he doing? → He is …ing" }),
+      sort("Ruby has got…", ["a crown", "a cloak", "curly hair"], "Oscar has got…", ["big feet", "big ears", "glasses"], { tip: "Look at the costumes!" })
+    ],
+    fix: [
+      fix("Has Emma {get|got} a mask?", ["gets", "getting"], "Has she + got…?"),
+      fix("James {have|has} got a beard.", ["is", "having"], "he → has got"),
+      fix("Has Ruby got glasses? No, she {isn't|hasn't}.", ["haven't", "not"], "Has she got…? → No, she hasn't."),
+      fix("Emma is {pick|picking} up litter.", ["picks", "picked"], "is + picking"),
+      fix("What {are|is} Oscar doing?", ["do", "has"], "What is he doing?"),
+      fix("Ruby {hasn't|isn't} wasting water.", ["don't", "not"], "isn't + wasting"),
+      wrongOrder("What is James doing?", "What James is doing?", "What + is + James + doing?"),
+      wrongOrder("Has Oscar got big ears?", "Has got Oscar big ears?", "Has + Oscar + got…?")
+    ],
+    match: [
+      match([["Has James got a beard?", "Yes, he has."], ["What is Emma doing?", "She is picking up litter."], ["Has Ruby got glasses?", "No, she hasn't."]], "Yes, he have.", "Has he got…? → Yes, he has."),
+      match([["What is James doing?", "He is planting a tree."], ["Has Oscar got big feet?", "Yes, he has."], ["Has Emma got a crown?", "No, she hasn't."]], "He is plant a tree.", "is + planting"),
+      match([["What is Ruby doing?", "She is saving water."], ["What is Pix doing?", "He is wasting water."], ["Who is your favourite character?", "My favourite character is the wizard."]], "She saving water.", "She + is + saving"),
+      match([["Has Emma got a mask?", "Yes, she has."], ["What is Oscar doing?", "He is dropping litter."], ["Has James got glasses?", "No, he hasn't."]], "No, he hasn't got.", "No, he hasn't.")
+    ]
+  };
+  five("u5", T5, { order: "got · Has · a crown · Ruby → Has Ruby got a crown?", gap: "What is Ruby [doing]?", sort: "planting → + ing · saving → e → ing", fix: "James have got a beard. → James has got a beard.", match: "Has James got a beard? → Yes, he has." }, U5);
+  review("u5-wb-review", T5, [U5.order[2], U5.order[5], U5.gap[1], U5.gap[5], U5.sort[0], U5.sort[2], U5.fix[1], U5.fix[3], U5.match[0], U5.gap[7]]);
+
+  /* =================== 3r U6 · Pebble Bay: Is there a…? · Are there any…? · my / your / his / her =================== */
+  var T6 = { title: "Is there…? · Are there…? · his · her", head: ["one", "more than one"], rows: [
+    { cells: ["**Is** there **a** café?", "**Are** there **any** shops?"] },
+    { cells: ["Yes, there **is**. · No, there **isn't**.", "Yes, there **are**. · No, there **aren't**."] },
+    { cells: ["There **is** a library.", "There **are** two trees."] },
+    { label: "boy · girl", cells: ["**his** magnifying glass", "**her** phone · **Ruby's** scarf"] }
+  ], note: "next to · opposite · near · a boy → **his** · a girl → **her**" };
+  var U6 = {
+    order: [
+      order("Is there a café?", ["any"], { tip: "Is there + a…?" }),
+      order("Are there any trees?", ["a"], { tip: "Are there + any…?" }),
+      order("There is a library near here.", ["are"], { tip: "one → There is" }),
+      order("There are two trees.", ["is"], { tip: "more than one → There are" }),
+      order("The café is opposite the library.", ["of"], { tip: "opposite + the library" }),
+      order("The police station is next to the café.", ["of"], { tip: "next to + the café" }),
+      order("This is Ruby's scarf.", ["Ruby"], { tip: "Ruby's scarf = her scarf" }),
+      order("Where is my cap?", ["me"], { tip: "my cap" })
+    ],
+    gap: [
+      gap("[Is] there a cinema?", ["Are", "Has"], { tip: "one → Is there a…?" }),
+      gap("[Are] there any shops?", ["Is", "Have"], { tip: "more than one → Are there any…?" }),
+      gap("Is there a café? Yes, there [is].", ["are", "has"], { tip: "Is there…? → Yes, there is." }),
+      gap("Are there any trees? No, there [aren't].", ["isn't", "don't"], { tip: "Are there…? → No, there aren't." }),
+      gap("There [are] two trees.", ["is", "am"], { tip: "two → There are" }),
+      gap("There is [a] library near here.", ["any", "some"], { tip: "There is + a" }),
+      gap("Ruby is a girl. This is [her] scarf.", ["his", "she"], { tip: "a girl → her" }),
+      gap("Oscar is a boy. This is [his] magnifying glass.", ["her", "he"], { tip: "a boy → his" })
+    ],
+    sort: [
+      sort("Is there…?", ["a café", "a cinema", "a library"], "Are there any…?", ["shops", "trees", "houses"], { tip: "one → Is there a… · more → Are there any…" }),
+      sort("his", ["Oscar", "James", "Pix"], "her", ["Ruby", "Emma", "Grandma Pearl"], { tip: "a boy → his · a girl → her" }),
+      sort("There is…", ["a bus stop", "a park", "a river"], "There are…", ["two trees", "three shops", "some houses"], { tip: "one → There is · more → There are" }),
+      sort("Is there…?", ["Yes, there is.", "No, there isn't."], "Are there…?", ["Yes, there are.", "No, there aren't."], { tip: "Is → is / isn't · Are → are / aren't" })
+    ],
+    fix: [
+      fix("{Are|Is} there a café?", ["Has", "Have"], "one → Is there a…?"),
+      fix("Is there {any|a} cinema?", ["some", "the"], "Is there + a…?"),
+      fix("There {is|are} two trees.", ["am", "has"], "two → There are"),
+      fix("Are there any shops? No, there {isn't|aren't}.", ["don't", "not"], "Are there…? → No, there aren't."),
+      fix("Ruby has got {his|her} phone.", ["she", "him"], "a girl → her"),
+      fix("The police station is next {of|to} the café.", ["at", "in"], "next to"),
+      wrongOrder("Is there a bus stop?", "Is a there bus stop?", "Is + there + a…?"),
+      wrongOrder("Here is your cap!", "Here your is cap!", "Here is + your cap")
+    ],
+    match: [
+      match([["Is there a café?", "Yes, there is."], ["Are there any shops?", "No, there aren't."], ["Where is my cap?", "Here is your cap!"]], "Yes, there are a café.", "Is there…? → Yes, there is."),
+      match([["Are there any trees?", "Yes, there are."], ["Is there a cinema?", "No, there isn't."], ["Where is her phone?", "Here is her phone!"]], "No, there not.", "No, there isn't."),
+      match([["Is there a police station?", "Yes, there is."], ["Are there any houses?", "Yes, there are."], ["Where is the police station?", "It is next to the café."]], "It is next of the café.", "next to"),
+      match([["Is there a library?", "No, there isn't."], ["Are there any shops?", "Yes, there are."], ["Where is my bone?", "Here is your bone!"]], "Here is my bone you!", "my bone → your bone")
+    ]
+  };
+  five("u6", T6, { order: "there · Is · a café → Is there a café?", gap: "There [are] two trees.", sort: "a café → Is there…? · shops → Are there any…?", fix: "Are there a café? → Is there a café?", match: "Is there a café? → Yes, there is." }, U6);
+  review("u6-wb-review", T6, [U6.order[2], U6.order[4], U6.gap[0], U6.gap[6], U6.sort[0], U6.sort[1], U6.fix[2], U6.fix[4], U6.match[0], U6.gap[3]]);
+})();
+
+</script>
+  <script>
+/* ============================================================
+   Word Blocks de 4t U1-U2 (17-12-2026, mestre: «afegeix-ne més d'aquestes; el repàs, només la seva unitat
+   amb tipus barrejats»). 5 caselles noves abans del repàs + repàs nou. 4t: formes curtes (He's got, doesn't).
+   Horaris de la U2: tools/canon.json «4t-u2» (check_text avisa si una frase diu una altra hora).
+   Format: js/data/wb-3r.js i js/views/word-blocks.js.
+   ============================================================ */
+(function () {
+  var WB = PA.wordBlockGames = PA.wordBlockGames || {};
+  function stars(a, b, c) { return [{ min: a, stars: 3 }, { min: b, stars: 2 }, { min: c, stars: 1 }]; }
+  function more(r, m) { for (var k in m || {}) r[k] = m[k]; return r; }
+  function order(answer, extra, m) { return more({ kind: "order", answer: answer, extra: extra || [] }, m); }
+  function gap(text, extra, m) { return more({ kind: "gap", text: text, extra: extra || [] }, m); }
+  function fix(text, extra, tip) { return { kind: "fix", text: text, extra: extra || [], tip: tip }; }
+  function sort(a, wa, b, wb, m) { return more({ kind: "sort", boxes: [{ label: a, words: wa }, { label: b, words: wb }] }, m); }
+  function match(pairs, extra, tip) { return { kind: "match", pairs: pairs, extra: extra ? [extra] : [], tip: tip }; }
+  function wrongOrder(answer, wrong, tip) { return order(answer, [], { hint: "The words are in the wrong order. Put them in order!", task: wrong, taskKind: "wrong", tip: tip }); }
+  function five(pre, theory, ex, r) {
+    WB[pre + "-wb-order"] = { theory: theory, title: "Word Order", example: ex.order, instruction: "Put the words in order. Some words are extra!", stars: stars(7, 5, 3), rounds: r.order };
+    WB[pre + "-wb-gap"] = { theory: theory, title: "Fill the Gap", example: ex.gap, instruction: "Drag the right word into each gap.", stars: stars(7, 5, 3), rounds: r.gap };
+    WB[pre + "-wb-sort"] = { theory: theory, title: "Sort It Out!", example: ex.sort, instruction: "Drag each word into the right box.", stars: stars(4, 3, 2), rounds: r.sort };
+    WB[pre + "-wb-fix"] = { theory: theory, title: "Fix the Sentence", example: ex.fix, instruction: "One word is wrong. Tap it, then drag the right word onto it.", stars: stars(7, 5, 3), rounds: r.fix };
+    WB[pre + "-wb-match"] = { theory: theory, title: "Find the Answer", example: ex.match, instruction: "Drag the right answer next to each question. One answer is wrong!", stars: stars(4, 3, 2), rounds: r.match };
+  }
+  function review(id, theory, list) {
+    WB[id] = { theory: theory, title: "Grammar Review", shuffle: true, stars: stars(8, 6, 4), rounds: list };
+  }
+
+  /* =================== 4t U1 · Get Well Soon: What's the matter with him? · Have you got…? · What does she look like? =================== */
+  var T1 = { title: "What's the matter? · What does she look like?", head: ["question", "answer"], rows: [
+    { cells: ["What's the matter with **him**?", "**He's got** a cold."] },
+    { cells: ["What's the matter with **her**?", "**She's got** earache."] },
+    { cells: ["**Have** you **got** a cough?", "Yes, I **have**. · No, I **haven't**."] },
+    { cells: ["What does she look like?", "She**'s got** long, straight, fair hair. · She**'s** tall."] }
+  ], note: "a boy → **him** · a girl → **her** · hair: long / short → straight / curly → dark / fair / red" };
+  var U1 = {
+    order: [
+      order("What's the matter with him?", ["he"], { tip: "a boy → with him" }),
+      order("She's got a stomach-ache.", ["have"], { tip: "She's got = She has got" }),
+      order("Have you got a temperature?", ["Has"], { tip: "Have + you + got…?" }),
+      order("No, I haven't.", ["don't"], { task: "Have you got a cold?", taskKind: "from", tip: "Have you got…? → No, I haven't." }),
+      order("What does she look like?", ["looks"], { tip: "What does she + look like?" }),
+      order("He's got short, curly, red hair.", ["is"], { tip: "short → curly → red → hair" }),
+      order("She's got long, straight, dark hair.", ["has"], { tip: "long → straight → dark → hair" }),
+      order("He's tall and thin.", ["got"], { tip: "He's tall (no got!)" })
+    ],
+    gap: [
+      gap("What's the matter with [him]? He's got a cold.", ["her", "he"], { tip: "a boy → him" }),
+      gap("What's the matter with [her]? She's got earache.", ["him", "she"], { tip: "a girl → her" }),
+      gap("[She's] got a cut.", ["She", "Her"], { tip: "She's got = She has got" }),
+      gap("Have you got a cough? Yes, I [have].", ["has", "do"], { tip: "Have you got…? → Yes, I have." }),
+      gap("Have you got toothache? No, I [haven't].", ["hasn't", "don't"], { tip: "Have you got…? → No, I haven't." }),
+      gap("[Have] you got a headache?", ["Has", "Do"], { tip: "Have you got…?" }),
+      gap("He's [got] short, straight, fair hair.", ["is", "have"], { tip: "He's got … hair" }),
+      gap("What does he [look] like?", ["looks", "see"], { tip: "What does he look like?" })
+    ],
+    sort: [
+      sort("with him", ["Mark", "Ollie", "the boy"], "with her", ["Joanna", "the girl", "the woman"], { tip: "a boy → him · a girl → her" }),
+      sort("She's got…", ["long hair", "a cold", "earache"], "She's…", ["tall", "thin", "short"], { tip: "She's got + a thing · She's + tall / thin" }),
+      sort("1st: long / short", ["long", "short"], "2nd: straight / curly", ["straight", "curly"], { tip: "long → straight → dark → hair" }),
+      sort("He's got…", ["a headache", "a cut", "toothache"], "He's…", ["tall", "thin"], { tip: "He's got + a thing · He's + tall / thin" })
+    ],
+    fix: [
+      fix("What's the matter with {he|him}?", ["his", "her"], "a boy → with him"),
+      fix("{He|He's} got a cold.", ["His", "Him"], "He's got = He has got"),
+      fix("Have you got a cough? Yes, I {has|have}.", ["do", "am"], "Have you got…? → Yes, I have."),
+      fix("She {has|is} tall and thin.", ["got", "have"], "She's tall (no got!)"),
+      fix("Have you got a headache? No, I {don't|haven't}.", ["hasn't", "not"], "Have you got…? → No, I haven't."),
+      fix("{Has|Have} you got toothache?", ["Do", "Is"], "Have you got…?"),
+      wrongOrder("She's got long, straight, dark hair.", "She's got dark, straight, long hair.", "long → straight → dark → hair"),
+      wrongOrder("What's the matter with her?", "What's with her the matter?", "What's the matter + with her?")
+    ],
+    match: [
+      match([["What's the matter with him?", "He's got a cold."], ["What's the matter with her?", "She's got earache."], ["Have you got a cough?", "Yes, I have."]], "He've got a cold.", "He's got = He has got"),
+      match([["What does she look like?", "She's got long, fair hair."], ["Have you got a cut?", "No, I haven't."], ["What's the matter with you?", "I've got a headache."]], "She's long, fair hair.", "She's got … hair"),
+      match([["What does he look like?", "He's tall and thin."], ["What's the matter with her?", "She's got a stomach-ache."], ["Have you got toothache?", "Yes, I have."]], "He's got tall.", "He's tall (no got!)"),
+      match([["What's the matter with Ollie?", "He's got a temperature."], ["What does Mark look like?", "He's got short, curly hair."], ["Have you got earache?", "No, I haven't."]], "No, I don't.", "Have you got…? → No, I haven't.")
+    ]
+  };
+  five("4t-u1", T1, { order: "matter · What's · with her · the → What's the matter with her?", gap: "What's the matter with [him]?", sort: "Mark → with him · Joanna → with her", fix: "She has tall and thin. → She is tall and thin.", match: "Have you got a cough? → Yes, I have." }, U1);
+  review("4t-u1-wb-review", T1, [U1.order[1], U1.order[5], U1.gap[0], U1.gap[4], U1.sort[0], U1.sort[1], U1.fix[3], U1.fix[6], U1.match[0], U1.gap[6]]);
+
+  /* =================== 4t U2 · Wake Up, Mark!: he gets up · -s / -es · doesn't · Does he…? =================== */
+  var T2 = { title: "He gets up · He doesn't · Does he…?", head: ["I / you", "he / she"], rows: [
+    { cells: ["I ++get++ up at seven o'clock.", "Mark ++gets++ up at seven o'clock."] },
+    { cells: ["I ++watch++ TV.", "She ++watches++ TV."] },
+    { cells: ["I **don't** ++go++ to bed at seven.", "He **doesn't** ++go++ to bed at seven."] },
+    { cells: ["**Do** you get up early?", "**Does** he get up early? Yes, he **does**."] }
+  ], note: "watch → watch**es** · brush → brush**es** · go → go**es** · after **does / doesn't**: no -s!" };
+  var U2 = {
+    order: [
+      order("What time does Mark get up?", ["gets"], { tip: "What time does + Mark + get up?" }),
+      order("He gets up at seven o'clock.", ["get"], { tip: "he → gets" }),
+      order("Joanna eats breakfast at quarter to eight.", ["eat"], { tip: "she → eats" }),
+      order("Does Mark go to school at quarter to nine?", ["goes"], { tip: "Does + Mark + go (no -s)" }),
+      order("Yes, he does.", ["do"], { task: "Does Mark come home at half past four?", taskKind: "from", tip: "Does he…? → Yes, he does." }),
+      order("Mark doesn't go to bed at seven o'clock.", ["goes"], { tip: "doesn't + go (no -s)" }),
+      order("Joanna brushes her teeth at half past eight.", ["brush"], { tip: "brush → brushes" }),
+      order("What time does Joanna go to bed?", ["goes"], { tip: "What time does she + go…?" })
+    ],
+    gap: [
+      gap("Mark [gets] up at seven o'clock.", ["get", "getting"], { tip: "he → gets" }),
+      gap("Joanna [watches] TV at six o'clock.", ["watchs", "watch"], { tip: "watch → watches" }),
+      gap("Mark [goes] to school at quarter to nine.", ["gos", "go"], { tip: "go → goes" }),
+      gap("Joanna [brushes] her teeth at half past eight.", ["brushs", "brush"], { tip: "brush → brushes" }),
+      gap("Mark [doesn't] watch TV at nine o'clock.", ["don't", "isn't"], { tip: "he → doesn't" }),
+      gap("Joanna doesn't [eat] dinner at six o'clock.", ["eats", "eating"], { tip: "doesn't + eat (no -s)" }),
+      gap("[Does] Joanna get up at quarter past seven?", ["Do", "Is"], { tip: "Does + she…?" }),
+      gap("Does Mark eat lunch at half past one? Yes, he [does].", ["do", "is"], { tip: "Does he…? → Yes, he does." })
+    ],
+    sort: [
+      sort("+ s", ["gets", "eats", "comes"], "+ es", ["watches", "brushes", "goes"], { tip: "watch, brush, go → + es" }),
+      sort("I / you …", ["get up", "watch", "go"], "he / she …", ["gets up", "watches", "goes"], { tip: "he / she → -s / -es" }),
+      sort("+ s", ["plays", "comes", "eats"], "+ es", ["goes", "watches", "finishes"], { tip: "-ch, -sh, go → + es" }),
+      sort("after doesn't …", ["get up", "watch", "go"], "he / she ✓ …", ["gets up", "watches", "goes"], { tip: "He doesn't get up. · He gets up." })
+    ],
+    fix: [
+      fix("Mark {get|gets} up at seven o'clock.", ["getting", "is"], "he → gets"),
+      fix("Joanna {watchs|watches} TV at six o'clock.", ["watch", "watching"], "watch → watches"),
+      fix("Mark doesn't {goes|go} to bed at seven o'clock.", ["going", "is"], "doesn't + go (no -s)"),
+      fix("{Do|Does} Joanna go to bed at quarter past nine?", ["Is", "Are"], "Does + she…?"),
+      fix("Does Mark come home at half past four? Yes, he {do|does}.", ["is", "can"], "Does he…? → Yes, he does."),
+      fix("What time {do|does} Joanna get up?", ["is", "are"], "What time does she…?"),
+      wrongOrder("What time does Mark eat lunch?", "What time Mark does eat lunch?", "What time + does + Mark + eat…?"),
+      wrongOrder("Does Joanna watch TV at six o'clock?", "Joanna does watch TV at six o'clock?", "Does + Joanna + watch…?")
+    ],
+    match: [
+      match([["What time does Mark get up?", "He gets up at seven o'clock."], ["Does Joanna watch TV at six o'clock?", "Yes, she does."], ["Does Mark go to bed at seven o'clock?", "No, he doesn't."]], "Yes, she do.", "Does she…? → Yes, she does."),
+      match([["What time does Joanna go to bed?", "She goes to bed at quarter past nine."], ["Does Mark eat lunch at half past one?", "Yes, he does."], ["Does Joanna get up at six o'clock?", "No, she doesn't."]], "She go to bed at quarter past nine.", "she → goes"),
+      match([["What time does Mark come home?", "He comes home at half past four."], ["Does Joanna eat dinner at eight o'clock?", "Yes, she does."], ["Does Mark watch TV at nine o'clock?", "No, he doesn't."]], "No, he don't.", "he → doesn't"),
+      match([["What time does Joanna brush her teeth?", "She brushes her teeth at half past eight."], ["Does Mark play football at quarter past five?", "Yes, he does."], ["Does Joanna eat breakfast at six o'clock?", "No, she doesn't."]], "She brushs her teeth.", "brush → brushes")
+    ]
+  };
+  five("4t-u2", T2, { order: "up · Mark · gets · at seven o'clock → Mark gets up at seven o'clock.", gap: "Joanna [watches] TV at six o'clock.", sort: "gets → + s · watches → + es", fix: "Mark get up at seven o'clock. → Mark gets up…", match: "Does Mark get up at seven o'clock? → Yes, he does." }, U2);
+  review("4t-u2-wb-review", T2, [U2.order[1], U2.order[5], U2.gap[1], U2.gap[6], U2.sort[0], U2.sort[1], U2.fix[2], U2.fix[4], U2.match[0], U2.gap[5]]);
 })();
 
 </script>
