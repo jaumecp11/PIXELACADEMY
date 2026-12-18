@@ -3500,6 +3500,9 @@ span.letter-slot.is-filled {
   .pc-chip { width: clamp(64px, 11vw, 96px); }
 }
 @media (prefers-reduced-motion: reduce) { .pc-caller__img, .pc-chip.is-no { animation: none; } }
+/* 4t U3 · Ollie's Market Radio: la cara del client a la zona */
+.pc-day__pic { display: block; width: clamp(72px, 9vw, 124px); aspect-ratio: 1; margin: 0 auto; object-fit: contain; image-rendering: pixelated; }
+.pc-day__pic[hidden] { display: none; }
 /* PIXEL ACADEMY — Dress the Actor! (3r · Unit 5 · Vocabulary 7, 29-11-2026)
    Esquerra: el nen al mirall (escena pixel) amb les peces posades pel codi. Dreta: el penja-robes (8 peces). */
 .da-banner { grid-template-columns: auto 1fr; }
@@ -8190,7 +8193,7 @@ PA.courses = [
           { type: "vocabulary", image: "curs-4/unit-3/vocabulary", map: "market-vocabulary" },
           { type: "grammar",    image: "curs-4/unit-3/grammar",    map: "market-grammar" },
           { type: "reading",    image: "curs-4/unit-3/reading",    activities: "4t/unit-3/reading" },
-          { type: "listening",  image: "curs-4/unit-3/listening" }
+          { type: "listening",  image: "curs-4/unit-3/listening",  activities: "4t/unit-3/listening" }
         ]
       }
     ]
@@ -10719,7 +10722,8 @@ PA.skillStars = function (act, correct) {
  * 7-12-2026: 3r U1-U6 regravat amb el pla Starter (llicència comercial; els de 30-11 eren del pla gratuït →
  * assets/audio/_historic/pla-gratuit-2026-11-30/). Hi ha TROSSOS («Does Ruby like» + «chicken?»): speak() els enganxa
  * quan la frase no hi és sencera. Pla i números: docs/veus/regravacio-3r.md.
- * Pendent (30-12, quan es renovin els crèdits): 3r U6 L2 Which Street? i L4 Lighthouse Radio, per trossos (~1.300 crèdits).
+ * Pendent (30-12, quan es renovin els crèdits): 3r U6 L2 Which Street? i L4 Lighthouse Radio, per trossos (~1.300 crèdits),
+ * i 4t U3 L1-L4: 34 trossos, 549 caràcters (assets/source/audio/4t-u3-frases.txt) → paquet «4t-unit-3».
  */
 window.PA = window.PA || {};
 PA.voicePacks = {
@@ -15608,6 +15612,132 @@ PA.activitySets["4t/unit-2/listening"] = { screen: "listening", items: [
         pl("mark-watch-tv", "Mark watches TV at quarter to six.", 17, 45), pl("mark-go-to-bed", "Mark goes to bed at nine o'clock.", 21, 0)] }
     ],
     stars: [{ maxMistakes: 1, stars: 3 }, { maxMistakes: 3, stars: 2 }, { maxMistakes: 999, stars: 1 }]
+  };
+})();
+
+</script>
+  <script>
+/*
+ * PIXEL ACADEMY — DADES de Listening de 4t · Unit 3 «Ollie's Market Stall» (18-12-2026)
+ * Veu: George (ElevenLabs), paquet «4t-unit-3» (js/data/voices.js) — es grava a partir del 30-12.
+ * Mentre no hi sigui, sona la veu del navegador. Es grava per TROSSOS (assets/source/audio/4t-u3-frases.txt): speak() enganxa
+ * «The spotty» + «gloves!», «I like these» + «earrings.», «Grace buys…» + «Noah buys…». Màxim 600 crèdits (mestre).
+ *   L1 · Stall Statues          — les cartes ballen davant la parada; «The spotty gloves!» → tocar-la (cosa + estampat).
+ *   L2 · This or That?          — el client és a prop (toca el vidre) o lluny (assenyala); «I like these key rings.»
+ *                                 → quina paraula has sentit? this / that / these / those.
+ *   L3 · Whose Is It?           — la carta + «Whose is this wallet? It's Noah's.» → It's his. / It's hers. / It's theirs.
+ *   L4 · Ollie's Market Radio   — l'Ollie explica què compra cada client; s'arrossega cada cosa al client bo
+ *                                 (motor de la trucada de 3r, js/views/phone-call.js, amb clients per ronda).
+ * Fets (qui té què): tools/canon.json «4t-u3» i la Reading (R2-R4). Disseny: docs/jocs/curs-4/unitat-3.md §7.
+ */
+window.PA = window.PA || {};
+PA.activitySets = PA.activitySets || {};
+PA.statuesGames = PA.statuesGames || {};
+PA.skillActivities = PA.skillActivities || {};
+PA.callGames = PA.callGames || {};
+
+PA.activitySets["4t/unit-3/listening"] = { screen: "listening", items: [
+  { id: "1", title: "Stall Statues",        maxStars: 3, activity: "4t-u3-l1" },
+  { id: "2", title: "This or That?",        maxStars: 3, activity: "4t-u3-l2" },
+  { id: "3", title: "Whose Is It?",         maxStars: 3, activity: "4t-u3-l3" },
+  { id: "4", title: "Ollie's Market Radio", maxStars: 3, activity: "4t-u3-l4" }
+] };
+
+(function () {
+  var MKA = "assets/img/field-guides/market/", M = "field-guides/market/", CU = "skills/curs-4/unit-3/customers/";
+  var PATS = ["striped", "spotty", "checked", "colourful"];
+  function nm(id) {   /* «umbrella-striped» → «striped umbrella»; «key-ring-yellow» → «yellow key ring» */
+    var p = id.split("-"), last = p.pop(); return last + " " + p.join(" ");
+  }
+
+  /* L1 · Stall Statues — només paraigua, guants i cartera (12 variants + la llisa): s'ha d'escoltar la cosa I l'estampat */
+  var cards = {}, names = {};
+  ["umbrella", "gloves", "wallet"].forEach(function (t) {
+    PATS.forEach(function (p) { var id = t + "-" + p; cards[id] = MKA + id; names[id] = nm(id); });
+  });
+  ["umbrella-red", "gloves-red", "wallet-brown"].forEach(function (id) { cards[id] = MKA + id; names[id] = nm(id); });
+  function st(say, card) { return { say: say, card: card }; }
+  PA.statuesGames["4t-u3-l1"] = {
+    title: "Stall Statues",
+    prompt: "The things dance in front of Ollie's stall! When the music stops, listen: which thing and which pattern? Tap it. Quick!",
+    scene: "assets/img/skills/curs-4/unit-3/scenes/stall", sceneAlt: "Ollie's market stall with a glass counter, and the market behind it.",
+    floor: [16, 30, 68, 60],
+    cards: cards, names: names, perRound: 6, seconds: 9, danceMin: 2.6, danceMax: 4.8,
+    stars: [{ min: 8, stars: 3 }, { min: 6, stars: 2 }, { min: 3, stars: 1 }],
+    rounds: [st("The striped umbrella!", "umbrella-striped"), st("The spotty gloves!", "gloves-spotty"),
+             st("The checked wallet!", "wallet-checked"), st("The colourful umbrella!", "umbrella-colourful"),
+             st("The striped gloves!", "gloves-striped"), st("The spotty wallet!", "wallet-spotty"),
+             st("The checked umbrella!", "umbrella-checked"), st("The colourful gloves!", "gloves-colourful"),
+             st("The striped wallet!", "wallet-striped"), st("The checked gloves!", "gloves-checked")]
+  };
+
+  /* L2 · This or That? — el dibuix ajuda (a prop / lluny); l'orella diu si és un o més (this ≠ these, that ≠ those) */
+  function tt(img, say, ok) { return { sprite: CU + img, say: say, answer: ok, options: ["this", "that", "these", "those"], keepOrder: true }; }
+  PA.skillActivities["4t-u3-l2"] = {
+    title: "This or That?", kind: "choose", mode: "listen", bigSprite: true,
+    instruction: "Listen to the customer. Which word do you hear?",
+    stars: [5, 7, 9],
+    items: [
+      tt("grace-glass", "I like this ring.", "this"),
+      tt("noah-far", "I like that hat.", "that"),
+      tt("ella-glass", "I like these key rings.", "these"),
+      tt("arlo-far", "I like those rucksacks.", "those"),
+      tt("grace-far", "I like those umbrellas.", "those"),
+      tt("noah-glass", "I like this wallet.", "this"),
+      tt("ella-far", "I like that bracelet.", "that"),
+      tt("arlo-glass", "I like these gloves.", "these"),
+      tt("grace-glass", "I like these earrings.", "these"),
+      tt("noah-far", "I like that belt.", "that")
+    ]
+  };
+
+  /* L3 · Whose Is It? — se sent l'amo («It's Noah's.») i es tria el possessiu (his / hers / theirs) */
+  var ONE = ["It's his.", "It's hers.", "It's theirs."], MORE = ["They're his.", "They're hers.", "They're theirs."];
+  function wh(card, say, ok) { var more = /^They/.test(ok); return { sprite: M + card, say: say, answer: ok, options: more ? MORE : ONE, keepOrder: true }; }
+  PA.skillActivities["4t-u3-l3"] = {
+    title: "Whose Is It?", kind: "choose", mode: "listen", bigSprite: true,
+    instruction: "Listen. Whose is it? Choose his, hers or theirs.",
+    stars: [5, 7, 9],
+    items: [
+      wh("umbrella-spotty", "Whose is this? It's Grace's.", "It's hers."),
+      wh("wallet-brown", "Whose is this? It's Noah's.", "It's his."),
+      wh("key-ring-yellow", "Whose are these? They're Arlo and Ella's.", "They're theirs."),
+      wh("watch-green", "Whose is this? It's Mark's.", "It's his."),
+      wh("earrings-white", "Whose are these? They're Joanna's.", "They're hers."),
+      wh("belt-striped", "Whose is this? It's Noah's.", "It's his."),
+      wh("rucksack-blue", "Whose are these? They're Arlo and Ella's.", "They're theirs."),
+      wh("ring-red", "Whose is this? It's Grace's.", "It's hers."),
+      wh("bracelet-colourful", "Whose are these? They're Joanna's.", "They're hers."),
+      wh("cap-checked", "Whose is this? It's Mark's.", "It's his.")
+    ]
+  };
+
+  /* L4 · Ollie's Market Radio — 2 clients per ronda; 4 coses se senten i 2 no (es queden a la safata) */
+  var objects = {};
+  ["umbrella-striped", "umbrella-spotty", "umbrella-colourful", "gloves-spotty", "gloves-striped", "gloves-colourful",
+   "wallet-brown", "wallet-checked", "wallet-striped", "wallet-spotty", "hat-checked", "cap-checked", "key-ring-yellow",
+   "bracelet-colourful", "ring-red", "earrings-white", "watch-green", "sunglasses-spotty", "rucksack-blue", "belt-striped"]
+    .forEach(function (id) { objects[id] = { name: nm(id) }; });
+  function who(id, name) { return { name: name, img: "assets/img/" + CU + id + "-glass" }; }
+  PA.callGames["4t-u3-l4"] = {
+    title: "Ollie's Market Radio", callerName: "Ollie",
+    prompt: "Ollie is on Market Radio! Listen: what does each customer buy? Put the things on the right customer. Leave the things he doesn't say.",
+    caller: "assets/img/personatges/4t/ollie-explica", callerAlt: "Ollie talks on the radio.",
+    folder: MKA, objects: objects,
+    texts: { status: "Listen to Ollie. Who buys it?", ok: "Yes! {zone} buys the {thing}.", again: "Oops! Listen again: who buys it?",
+             next: "Next customers", unit: "rounds", pick: "Now tap {a} or {b}." },
+    stars: [{ stars: 3, maxMistakes: 1 }, { stars: 2, maxMistakes: 4 }, { stars: 1, maxMistakes: 999 }],
+    rounds: [
+      { zones: { sat: who("grace", "Grace"), sun: who("noah", "Noah") },
+        text: "Grace buys a striped umbrella and spotty gloves. Noah buys a checked hat and a brown wallet.",
+        sat: ["umbrella-striped", "gloves-spotty"], sun: ["hat-checked", "wallet-brown"], no: ["gloves-striped", "cap-checked"] },
+      { zones: { sat: who("arlo", "Arlo"), sun: who("ella", "Ella") },
+        text: "Arlo buys a key ring and a checked wallet. Ella buys a bracelet and a striped wallet.",
+        sat: ["key-ring-yellow", "wallet-checked"], sun: ["bracelet-colourful", "wallet-striped"], no: ["wallet-spotty", "ring-red"] },
+      { zones: { sat: who("ella", "Ella"), sun: who("noah", "Noah") },
+        text: "Ella buys sunglasses and earrings. Noah buys colourful gloves and a rucksack.",
+        sat: ["sunglasses-spotty", "earrings-white"], sun: ["gloves-colourful", "rucksack-blue"], no: ["gloves-striped", "watch-green"] }
+    ]
   };
 })();
 
@@ -25641,8 +25771,10 @@ PA.views.phoneCall = (function () {
     var zones = {};
     var dayEls = DAYS.map(function (d) {
       var list = h("div.pc-day__list");
-      var el = h("div.pc-day.pc-day--" + d, { role: "button", tabindex: "0", "aria-label": DAY_NAME[d] }, [h("span.pc-day__name", null, DAY_NAME[d]), list]);
-      zones[d] = { el: el, list: list };
+      var nameEl = h("span.pc-day__name", null, DAY_NAME[d]);
+      var pic = h("img.pc-day__pic", { alt: "", hidden: true, draggable: "false" });   /* 4t U3: la cara del client */
+      var el = h("div.pc-day.pc-day--" + d, { role: "button", tabindex: "0", "aria-label": DAY_NAME[d] }, [nameEl, pic, list]);
+      zones[d] = { el: el, list: list, name: nameEl, pic: pic };
       el.addEventListener("click", function () { if (picked) place(picked, d); });
       el.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && picked) { e.preventDefault(); place(picked, d); } });
       return el;
@@ -25694,7 +25826,15 @@ PA.views.phoneCall = (function () {
       countEl.textContent = (S.i + 1) + "/" + S.order.length;
       statusEl.textContent = (T.status || "Listen to " + WHO + ". Put the things on the right day!");
       callText.textContent = ""; say.textContent = ""; doneBtn.hidden = true;
-      DAYS.forEach(function (d) { zones[d].list.textContent = ""; zones[d].el.classList.remove("is-target"); });
+      DAYS.forEach(function (d) {
+        zones[d].list.textContent = ""; zones[d].el.classList.remove("is-target");
+        /* r.zones (4t U3, 18-12): cada ronda té les seves dues zones (nom i, si cal, imatge) */
+        var z = r.zones && r.zones[d];
+        if (z) {
+          DAY_NAME[d] = z.name; zones[d].name.textContent = z.name; zones[d].el.setAttribute("aria-label", z.name);
+          zones[d].pic.hidden = !z.img; if (z.img) zones[d].pic.src = PA.asset(z.img + "-400.webp");
+        }
+      });
       tray.textContent = "";
       var ids = shuffle(r.sat.concat(r.sun, r.no));
       chips = ids.map(function (id) {
@@ -25715,7 +25855,7 @@ PA.views.phoneCall = (function () {
       if (picked === c) { picked = null; dayEls.forEach(function (e) { e.classList.remove("is-target"); }); return; }
       picked = c; c.el.classList.add("is-picked");
       dayEls.forEach(function (e) { e.classList.add("is-target"); });
-      say.textContent = "Now tap " + DAY_NAME.sat + " or " + DAY_NAME.sun + ".";
+      say.textContent = (T.pick || "Now tap {a} or {b}.").replace("{a}", DAY_NAME.sat).replace("{b}", DAY_NAME.sun);
     }
 
     function place(c, d) {
@@ -25748,7 +25888,7 @@ PA.views.phoneCall = (function () {
       statusEl.textContent = S.roundMistakes === 0 ? "Perfect! You listened very well!" : "Well done! Read what " + WHO + " says.";
       say.textContent = "";
       doneBtn.hidden = false;
-      doneBtn.textContent = S.i + 1 >= S.order.length ? "See results" : "Next call";
+      doneBtn.textContent = S.i + 1 >= S.order.length ? "See results" : (T.next || "Next call");
       doneBtn.focus({ preventScroll: true });
     }
 
@@ -25792,7 +25932,7 @@ PA.views.phoneCall = (function () {
         message: item.title + ": " + stars + " of 3 stars. " + (res.changed && res.previousBest > 0 ? "New best score!" : "") });
       resStars.textContent = "";
       for (var s = 1; s <= 3; s++) resStars.appendChild(h("img.px-star" + (s <= stars ? ".is-earned" : ""), { src: PA.asset(STAR), alt: "", width: "69", height: "67" }));
-      resTitle.textContent = "Thank you for listening! " + S.perfect + " of " + S.order.length + " calls without mistakes.";
+      resTitle.textContent = "Thank you for listening! " + S.perfect + " of " + S.order.length + " " + (T.unit || "calls") + " without mistakes.";
       var best = Math.max(stars, res.previousBest || 0);
       resBest.textContent = "Mistakes: " + S.mistakes + " · Best score: " + best + (best === 1 ? " star" : " stars");
       setTimeout(function () { play.hidden = true; results.hidden = false; resTitle.focus({ preventScroll: true }); }, 300);
